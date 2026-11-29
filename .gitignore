@@ -2,5 +2,14 @@
 scripts/.changelog-cache/
 
 index.legacy.html
-.gitignore)
 
+# Local brand processing / preview leftovers (do not publish)
+assets/brand/_backup_old_geometric/
+assets/brand/_cutout-preview.png
+assets/brand/_preview-*.png
+assets/brand/_size-preview-*.png
+assets/brand/_process_new_logo.py
+assets/brand/_check_grain.py
+_serve_preview.cmd
+_git_*.cmd
+_patch_*.py

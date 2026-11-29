@@ -62,7 +62,23 @@
       background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px);
     }
     .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: min(100% - 2rem, 1080px); margin-inline: auto; }
-    .brand { color: var(--text); font-weight: 700; letter-spacing: .04em; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+    html[data-theme="dark"] .brand-mark {
+      filter: brightness(1.55) saturate(1.12);
+    }
     .brand:hover { text-decoration: none; opacity: .85; }
     .top-actions { display: flex; gap: .5rem; align-items: center; }
     .chip {
@@ -93,7 +109,10 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="./">← Weave</a>
+      <a class="brand" href="./index.html" aria-label="Weave 首页">
+        <img class="brand-mark" src="assets/brand/weave-mark-128.png" width="26" height="26" alt="" decoding="async" />
+        <span>Weave</span>
+      </a>
       <div class="top-actions">
         <button type="button" class="chip" id="btnZh" data-set-lang="zh">中文</button>
         <button type="button" class="chip is-active" id="btnEn" data-set-lang="en">EN</button>

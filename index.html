@@ -33,16 +33,16 @@
       --muted: #7a746c;
       --faint: #a39e95;
       --card: #ffffff;
-      --line: rgba(26, 26, 26, 0.1);
-      --shadow-card: 0 14px 40px rgba(40, 32, 24, 0.07), 0 2px 8px rgba(40, 32, 24, 0.04);
-      --shadow-nav: 0 1px 0 rgba(26, 26, 26, 0.06);
-      --radius-card: 22px;
-      --radius-btn: 12px;
+      --line: rgba(26, 26, 26, 0.08);
+      --shadow-card: 0 10px 32px rgba(40, 32, 24, 0.05);
+      --shadow-nav: 0 1px 0 rgba(26, 26, 26, 0.05);
+      --radius-card: 20px;
+      --radius-btn: 11px;
       --radius-pill: 999px;
       --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
       --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
       --max: 1120px;
-      --nav-h: 68px;
+      --nav-h: 88px;
       --suite-tint: #f3eef9;
       --suite-border: #d2c4e8;
       --suite-badge: #ebe3f5;
@@ -93,7 +93,7 @@
       /* No backdrop-filter: it clips overflowing dropdown menus in Chromium */
       height: var(--nav-h);
       overflow: visible;
-      background: color-mix(in srgb, var(--paper) 96%, #fff);
+      background: color-mix(in srgb, var(--paper) 94%, #fff);
       box-shadow: var(--shadow-nav);
     }
     .site-nav .wrap {
@@ -108,25 +108,27 @@
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       justify-self: start;
+      min-width: 0;
     }
     .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: var(--ink);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      width: 64px;
+      height: 64px;
+      flex: 0 0 auto;
+      display: block;
+      object-fit: contain;
+      background: transparent;
+      border-radius: 0;
+      transition: opacity 0.2s ease;
+    }
+    .brand:hover .brand-mark {
+      opacity: 0.82;
     }
     .brand-name {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.18em;
     }
     .nav-links {
       display: flex;
@@ -316,7 +318,7 @@
       min-height: clamp(420px, 56vh, 560px);
       background:
         url("./assets/website-landing/hero-study.jpg") center 42% / cover no-repeat;
-      box-shadow: 0 20px 50px rgba(40, 32, 24, 0.08);
+      box-shadow: 0 16px 40px rgba(40, 32, 24, 0.06);
     }
     .hero-stage::before {
       content: "";
@@ -324,11 +326,11 @@
       inset: 0;
       background:
         linear-gradient(180deg,
-          rgba(242, 240, 235, 0.28) 0%,
-          rgba(242, 240, 235, 0.18) 18%,
-          rgba(242, 240, 235, 0.45) 48%,
-          rgba(242, 240, 235, 0.88) 72%,
-          rgba(242, 240, 235, 0.98) 100%);
+          rgba(247, 244, 238, 0.22) 0%,
+          rgba(247, 244, 238, 0.16) 20%,
+          rgba(247, 244, 238, 0.42) 50%,
+          rgba(247, 244, 238, 0.9) 74%,
+          rgba(247, 244, 238, 0.98) 100%);
       pointer-events: none;
     }
     .hero-stage::after {
@@ -336,7 +338,7 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 70% 48% at 50% 62%, rgba(242, 240, 235, 0.72), transparent 72%);
+        radial-gradient(ellipse 68% 46% at 50% 64%, rgba(247, 244, 238, 0.68), transparent 74%);
       pointer-events: none;
     }
     .hero-copy {
@@ -344,46 +346,47 @@
       z-index: 1;
       max-width: 640px;
       margin: 0 auto;
-      padding: clamp(108px, 16vh, 156px) 28px 56px;
+      padding: clamp(100px, 15vh, 148px) 28px 56px;
       text-align: center;
     }
     .hero-eyebrow {
-      margin: 0 0 18px;
-      font-size: 12px;
+      margin: 0 0 16px;
+      font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.18em;
-      color: var(--ink-soft);
+      letter-spacing: 0.22em;
+      color: var(--muted);
     }
     .hero-title {
-      margin: 0 0 18px;
+      margin: 0 0 16px;
       font-family: var(--font-serif);
       font-size: clamp(36px, 5.2vw, 52px);
       font-weight: 600;
-      line-height: 1.2;
-      letter-spacing: 0.02em;
+      line-height: 1.18;
+      letter-spacing: 0.03em;
       color: var(--ink);
     }
     .hero-lead {
-      margin: 0 auto 28px;
-      max-width: 28em;
+      margin: 0 auto 30px;
+      max-width: 26em;
       font-family: var(--font-serif);
       font-size: clamp(14px, 1.8vw, 16px);
-      line-height: 1.7;
-      letter-spacing: 0.04em;
+      line-height: 1.85;
+      letter-spacing: 0.06em;
       color: var(--ink-soft);
+      font-weight: 500;
     }
     .hero-actions {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
     .hero-note {
       margin: 0;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--faint);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.06em;
     }
     .btn {
       display: inline-flex;
@@ -394,124 +397,111 @@
       border-radius: var(--radius-btn);
       font-size: 14px;
       font-weight: 500;
+      letter-spacing: 0.02em;
       white-space: nowrap;
       transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
     }
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.985); }
     .btn-primary {
       background: var(--ink);
       color: #fff;
     }
     .btn-primary:hover { background: #2a2a2a; }
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(26, 26, 26, 0.14);
+      background: rgba(255, 255, 255, 0.62);
+      border: 1px solid rgba(26, 26, 26, 0.12);
       color: var(--ink);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
     }
     .btn-ghost:hover {
-      background: #fff;
-      border-color: rgba(26, 26, 26, 0.22);
+      background: rgba(255, 255, 255, 0.9);
+      border-color: rgba(26, 26, 26, 0.2);
     }
     /* ---------- Suite feature overview ---------- */
     .suite-features {
-      padding: 8px 0 72px;
-      margin-top: -36px;
+      padding: 12px 0 80px;
+      margin-top: -28px;
       position: relative;
       z-index: 2;
     }
     .suite-features-intro {
       text-align: center;
-      max-width: 36em;
-      margin: 0 auto 36px;
+      max-width: 34em;
+      margin: 0 auto 40px;
     }
     .suite-features-title {
-      margin: 0 0 12px;
+      margin: 0 0 14px;
       font-family: var(--font-serif);
       font-size: clamp(26px, 3.4vw, 34px);
       font-weight: 600;
-      letter-spacing: 0.02em;
-      line-height: 1.25;
+      letter-spacing: 0.03em;
+      line-height: 1.28;
     }
     .suite-features-lead {
       margin: 0;
       font-size: 14px;
-      line-height: 1.75;
+      line-height: 1.8;
+      letter-spacing: 0.01em;
       color: var(--muted);
     }
     .suite-plugin-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
+      gap: 18px;
     }
     .suite-plugin-card {
       background: var(--card);
       border-radius: var(--radius-card);
       box-shadow: var(--shadow-card);
-      border: 1px solid rgba(26, 26, 26, 0.05);
-      padding: 26px 22px 20px;
+      border: 1px solid rgba(26, 26, 26, 0.06);
+      padding: 28px 24px 22px;
       display: flex;
       flex-direction: column;
       min-height: 100%;
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .suite-plugin-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 18px 48px rgba(40, 32, 24, 0.1), 0 4px 12px rgba(40, 32, 24, 0.05);
-    }
-    .suite-plugin-icon {
-      width: 40px;
-      height: 40px;
-      margin-bottom: 16px;
-      color: var(--ink-soft);
-    }
-    .suite-plugin-icon svg {
-      width: 100%;
-      height: 100%;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.55;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+      border-color: rgba(26, 26, 26, 0.12);
+      box-shadow: 0 12px 36px rgba(40, 32, 24, 0.07);
     }
     .suite-plugin-name {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       font-family: var(--font-serif);
       font-size: 22px;
       font-weight: 600;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.02em;
     }
     .suite-plugin-tagline {
-      margin: 0 0 18px;
+      margin: 0 0 20px;
       font-size: 13px;
-      line-height: 1.65;
+      line-height: 1.7;
       color: var(--muted);
     }
     .suite-plugin-bullets {
       list-style: none;
-      margin: 0 0 22px;
+      margin: 0 0 24px;
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
       flex: 1;
     }
     .suite-plugin-bullets li {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.55;
       color: var(--ink-soft);
     }
     .suite-plugin-bullets li::before {
       content: "";
-      width: 6px;
-      height: 6px;
-      margin-top: 7px;
-      border-radius: 50%;
-      background: var(--ink);
-      opacity: 0.55;
+      width: 12px;
+      height: 1px;
+      margin-top: 0.72em;
+      border-radius: 0;
+      background: var(--faint);
+      opacity: 1;
       flex-shrink: 0;
     }
     .suite-plugin-cta {
@@ -523,16 +513,17 @@
       min-height: 42px;
       padding: 0 16px;
       border-radius: var(--radius-btn);
-      border: 1px solid rgba(26, 26, 26, 0.14);
-      background: #faf9f6;
+      border: 1px solid rgba(26, 26, 26, 0.1);
+      background: transparent;
       color: var(--ink);
       font-size: 13px;
       font-weight: 500;
+      letter-spacing: 0.02em;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
     .suite-plugin-cta:hover {
-      background: #fff;
-      border-color: rgba(26, 26, 26, 0.24);
+      background: rgba(26, 26, 26, 0.03);
+      border-color: rgba(26, 26, 26, 0.18);
     }
     .suite-plugin-cta svg {
       width: 14px;
@@ -760,9 +751,12 @@
     }
     /* ---------- Site footer（纸面区，不叠山景） ---------- */
     .site-footer {
-      padding: 28px 0 40px;
+      padding: 36px 0 48px;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      border-top: 1px solid rgba(26, 26, 26, 0.06);
+      margin-top: 8px;
     }
     body.is-embed-view .site-footer { display: none; }
     .footer-inner {
@@ -1061,8 +1055,8 @@
       min-height: 100%;
     }
     .price-card.is-featured {
-      background: var(--suite-tint);
-      border-color: var(--suite-border);
+      background: color-mix(in srgb, var(--suite-tint) 78%, #fff);
+      border-color: color-mix(in srgb, var(--suite-border) 70%, #ddd5c8);
     }
     .price-badge {
       display: inline-flex;
@@ -1620,7 +1614,14 @@
   <header class="site-nav" id="siteNav">
     <div class="wrap">
       <a class="brand" href="#suite" data-view="suite" data-i18n-aria="nav.homeAria" aria-label="Weave 首页">
-        <span class="brand-mark" aria-hidden="true">W</span>
+        <img
+          class="brand-mark"
+          src="assets/brand/weave-mark-128.png"
+          width="64"
+          height="64"
+          alt=""
+          decoding="async"
+        />
         <span class="brand-name">WEAVE</span>
       </a>
 
@@ -1667,8 +1668,8 @@
           <div class="hero-stage">
             <div class="hero-copy">
               <p class="hero-eyebrow" data-i18n="hero.eyebrow">OBSIDIAN 阅读套件</p>
-              <h1 class="hero-title" data-i18n="hero.title">Weave 阅读插件系列</h1>
-              <p class="hero-lead" data-i18n="hero.lead">更从容的阅读方式，为长期思考者而设计。</p>
+              <h1 class="hero-title" data-i18n="hero.title">最佳插件系列</h1>
+              <p class="hero-lead" data-i18n="hero.lead">“更从容的阅读方式，为长期思考者而设计。”</p>
               <div class="hero-actions">
                 <button class="btn btn-primary" type="button" data-get-plugins data-i18n="hero.trial">安装试用</button>
                 <a class="btn btn-ghost" href="#pricing" data-view="pricing" data-i18n="hero.pricing">了解定价</a>
@@ -1688,13 +1689,6 @@
 
           <div class="suite-plugin-grid">
             <article class="suite-plugin-card">
-              <div class="suite-plugin-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M7 3.5h7.2L19 8.2V20a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 20V5A1.5 1.5 0 0 1 7 3.5Z"/>
-                  <path d="M14 3.5V8h4.8"/>
-                  <path d="M9 13.2h6M9 16.2h4.2"/>
-                </svg>
-              </div>
               <h3 class="suite-plugin-name">Weave Reader</h3>
               <p class="suite-plugin-tagline" data-i18n="suite.reader.tag">库内沉浸阅读与摘录，笔记与原文互相跳转。</p>
               <ul class="suite-plugin-bullets">
@@ -1710,13 +1704,6 @@
             </article>
 
             <article class="suite-plugin-card">
-              <div class="suite-plugin-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="7.4"/>
-                  <path d="M12 8.6v3.6l2.4 1.4"/>
-                  <path d="M4.8 19.2c1.4-1.8 3.6-3 7.2-3s5.8 1.2 7.2 3"/>
-                </svg>
-              </div>
               <h3 class="suite-plugin-name">Weave Review</h3>
               <p class="suite-plugin-tagline" data-i18n="suite.review.tag">FSRS 间隔复习与制卡，答案能回到语境。</p>
               <ul class="suite-plugin-bullets">
@@ -1732,13 +1719,6 @@
             </article>
 
             <article class="suite-plugin-card">
-              <div class="suite-plugin-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path d="M12 5.5c-1.8-1.4-4.3-1.8-6.5-.9A2.2 2.2 0 0 0 4 6.6v11.1c1.9-.8 4.2-.6 5.9.7L12 20"/>
-                  <path d="M12 5.5c1.8-1.4 4.3-1.8 6.5-.9A2.2 2.2 0 0 1 20 6.6v11.1c-1.9-.8-4.2-.6-5.9.7L12 20"/>
-                  <path d="M12 5.5V20"/>
-                </svg>
-              </div>
               <h3 class="suite-plugin-name">Incremental Reading</h3>
               <p class="suite-plugin-tagline" data-i18n="suite.ir.tag">把长材料拆成可调度的阅读点，日历续读。</p>
               <ul class="suite-plugin-bullets">
@@ -2015,9 +1995,10 @@
       <div class="get-plugin-grid">
         <a class="get-plugin-card" href="obsidian://show-plugin?id=weave-epub-reader">
           <span class="get-plugin-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 6.2c1.7-.9 3.8-.9 5.5 0L12 7l1.5-.8c1.7-.9 3.8-.9 5.5 0V18c-1.7-.9-3.8-.9-5.5 0L12 18.8 10.5 18c-1.7-.9-3.8-.9-5.5 0V6.2Z"/>
-              <path d="M12 7v11.8"/>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.6 6.4c1.9-1 4.2-.9 6 .4L12 7.8l1.4-1c1.8-1.3 4.1-1.4 6-.4v10.8c-2-.8-4.3-.6-6.1.7L12 19.3l-1.3-1c-1.8-1.3-4.1-1.5-6.1-.7V6.4Z"/>
+              <path d="M12 7.8v11.5"/>
+              <path d="M6.6 12.2h3.8M6.6 14.6h2.9"/>
             </svg>
           </span>
           <h3 class="get-plugin-name">Weave Reader</h3>
@@ -2027,10 +2008,13 @@
 
         <a class="get-plugin-card" href="obsidian://show-plugin?id=weave">
           <span class="get-plugin-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="6" y="5.5" width="12" height="13" rx="2"/>
-              <path d="M9 10h6M9 13h4.5"/>
-              <path d="m14.2 15.2 1.4 1.4 2.4-2.6"/>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7.2" y="4.2" width="11.2" height="13.6" rx="2"/>
+              <rect x="5" y="6.4" width="11.2" height="13.6" rx="2"/>
+              <path d="M7.8 11.2h5.6M7.8 13.7h4.2"/>
+              <circle cx="7.6" cy="17.4" r="0.85" fill="currentColor" stroke="none"/>
+              <circle cx="10.2" cy="17.4" r="0.85" fill="currentColor" stroke="none"/>
+              <circle cx="12.8" cy="17.4" r="0.85" fill="currentColor" stroke="none"/>
             </svg>
           </span>
           <h3 class="get-plugin-name">Weave Review</h3>
@@ -2040,9 +2024,12 @@
 
         <a class="get-plugin-card" href="obsidian://show-plugin?id=weave-incremental-reading">
           <span class="get-plugin-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M7 6.5h10M7 10h10M7 13.5h7"/>
-              <path d="M16.5 13.2V19l2-1.1 2 1.1v-5.8"/>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.8 7.2h14.4M4.8 10.6h14.4M4.8 14h8.2"/>
+              <rect x="13.2" y="12.6" width="6.2" height="6.2" rx="1.4"/>
+              <path d="M13.2 14.8h6.2"/>
+              <circle cx="15.1" cy="16.9" r="0.7" fill="currentColor" stroke="none"/>
+              <circle cx="17.5" cy="16.9" r="0.7" fill="currentColor" stroke="none"/>
             </svg>
           </span>
           <h3 class="get-plugin-name">Incremental Reading</h3>
@@ -2215,8 +2202,8 @@
           "plugin.reader": "Weave Reader",
           "plugin.ir": "Incremental Reading",
           "hero.eyebrow": "OBSIDIAN 阅读套件",
-          "hero.title": "Weave 阅读插件系列",
-          "hero.lead": "更从容的阅读方式，为长期思考者而设计。",
+          "hero.title": "最佳插件系列",
+          "hero.lead": "“更从容的阅读方式，为长期思考者而设计。”",
           "hero.trial": "安装试用",
           "hero.pricing": "了解定价",
           "hero.note": "支持离线激活 · 全平台使用",
@@ -2294,7 +2281,7 @@
           "footer.terms": "服务条款",
           "footer.privacy": "隐私政策",
           "footer.contact": "授权联系",
-          "title.suite": "Weave · 阅读插件系列",
+          "title.suite": "Weave · 最佳插件系列",
           "title.pricing": "Weave · 定价",
           "title.tutorials": "Weave · 教程",
           "title.changelog": "Weave · 更新日志"
@@ -2313,8 +2300,8 @@
           "plugin.reader": "Weave Reader",
           "plugin.ir": "Incremental Reading",
           "hero.eyebrow": "OBSIDIAN READING SUITE",
-          "hero.title": "Weave reading plugins",
-          "hero.lead": "A calmer way to read — for long-term thinkers.",
+          "hero.title": "The best plugin series",
+          "hero.lead": "“A calmer way to read — for long-term thinkers.”",
           "hero.trial": "Install & try",
           "hero.pricing": "See pricing",
           "hero.note": "Offline activation · All platforms",
@@ -2392,7 +2379,7 @@
           "footer.terms": "Terms of Service",
           "footer.privacy": "Privacy Policy",
           "footer.contact": "Licensing contact",
-          "title.suite": "Weave · Reading plugins",
+          "title.suite": "Weave · The best plugin series",
           "title.pricing": "Weave · Pricing",
           "title.tutorials": "Weave · Tutorials",
           "title.changelog": "Weave · Changelog"

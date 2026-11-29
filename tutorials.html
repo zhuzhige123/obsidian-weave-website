@@ -29,6 +29,9 @@
   </script>
   <title>Tutorials · Obsidian Weave Plugin Series</title>
   <meta name="description" content="User tutorials for the Obsidian Weave plugin series." />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/brand/favicon-48.png" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
   <style>
     @font-face {
       font-family: "JingHuaOldSong";
@@ -240,9 +243,25 @@
     }
     .brand {
       display: inline-flex;
-      align-items: baseline;
+      align-items: center;
       gap: 0.7rem;
       line-height: 1;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 56px;
+      height: 56px;
+      flex: 0 0 auto;
+      display: block;
+      object-fit: contain;
+      background: transparent;
+    }
+    /* Paper-ink mark is tuned for light site; lift on dark tutorial chrome */
+    html[data-theme="dark"] .brand-mark {
+      filter: brightness(1.55) saturate(1.12);
+    }
+    .brand:hover .brand-mark {
+      opacity: 0.88;
     }
     .brand-lockup {
       display: inline-flex;
@@ -1061,6 +1080,14 @@
   <header class="nav" id="nav">
     <div class="nav-inner">
       <a class="brand" href="index.html" id="brandHome" title="返回首页">
+        <img
+          class="brand-mark"
+          src="assets/brand/weave-mark-128.png"
+          width="56"
+          height="56"
+          alt=""
+          decoding="async"
+        />
         <span class="brand-lockup">
           <span class="brand-word"><span>W</span>eave</span>
           <span class="brand-series" data-i18n="brand.suffix">系列</span>
