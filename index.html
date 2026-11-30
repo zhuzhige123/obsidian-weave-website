@@ -908,19 +908,23 @@
       font-size: 11px;
     }
     .sponsors-anon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      margin: 0;
-      font-size: 13px;
-      color: var(--faint);
+      display: none;
     }
-    .sponsors-anon-icon {
-      width: 16px;
-      height: 16px;
-      color: var(--faint);
-      flex-shrink: 0;
+    .sponsor-pill.is-anon {
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.72);
+      border-style: dashed;
+      border-color: rgba(26, 26, 26, 0.14);
+      box-shadow: none;
+    }
+    .sponsor-pill.is-anon .sponsor-avatar {
+      background: #ebe7df !important;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1;
+    }
+    .sponsors-grid .sponsor-pill.is-anon {
+      box-shadow: none;
     }
     @media (prefers-reduced-motion: reduce) {
       .sponsors-marquee {
@@ -1740,23 +1744,15 @@
         <div class="wrap sponsors-all">
           <h2 class="sponsors-all-title" data-i18n="sponsors.title">感谢全部赞助者</h2>
           <p class="sponsors-note" role="note">
-            <span class="sponsors-note-badge" data-i18n="sponsors.noteBadge">示意数据</span>
-            <span data-i18n="sponsors.note">以下署名与数量为界面示意，并非真实赞助名单；正式名单正在收集中，上线后将替换为真实署名。</span>
+            <span class="sponsors-note-badge" data-i18n="sponsors.noteBadge">自愿署名</span>
+            <span class="sponsors-note-badge" data-i18n="sponsors.collectingBadge">收集用户署名中</span>
+            <span data-i18n="sponsors.note">以下为用户自愿填写的署名；虚线胶囊为明确选择匿名支持的赞助者。大量用户尚未更新插件并填写，名单仍在陆续补充。</span>
           </p>
           <div class="sponsors-grid" id="sponsorsGrid"></div>
-          <p class="sponsors-anon" id="sponsorsAnon">
-            <svg class="sponsors-anon-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 19v-1.2A3.8 3.8 0 0 0 12.2 14H7.8A3.8 3.8 0 0 0 4 17.8V19"/>
-              <circle cx="10" cy="8" r="3"/>
-              <path d="M20 19v-1.1a3.2 3.2 0 0 0-2.4-3.1"/>
-              <path d="M15 5.1a3 3 0 0 1 0 5.8"/>
-            </svg>
-            <span data-i18n="sponsors.anon">12 位匿名赞助者（示意）</span>
-          </p>
         </div>
 
         <div class="sponsors-stage">
-          <div class="sponsors-marquee" aria-label="示意署名（非真实赞助名单）">
+          <div class="sponsors-marquee" aria-label="赞助者署名">
             <div class="sponsors-track" id="sponsorsMarquee"></div>
           </div>
         </div>
@@ -2043,7 +2039,8 @@
   </div>
 
   <script>
-    /* Mock international sponsor names — UI placeholder only; replace with live signed names later */
+    /* Live opt-in sponsors: named nicknames + explicit anonymous placeholders only.
+       Unset users (not yet updated / never chose named|anonymous) are omitted. */
     (function initSponsors() {
       var track = document.getElementById("sponsorsMarquee");
       var grid = document.getElementById("sponsorsGrid");
@@ -2062,30 +2059,17 @@
       var AVATAR_COUNT = 20;
       var AVATAR_BASE = "./assets/website-landing/avatars/";
 
-      /* Mixed locales to reflect international users (mock only) */
-      var featured = [
-        "慕言", "민서", "はる", "Elena", "Арина", "林深", "지훈",
-        "Aurora", "陳默", "さくら", "Noah", "Иван", "山月", "수연"
-      ];
+      /* Earliest activation first — sponsor_display=named + sponsor_nickname */
       var names = [
-        /* zh / zh-TW */
-        "知许", "南栀", "望安", "清越", "北岛", "一苇", "禾川", "青禾", "远山", "半夏",
-        "辞镜", "渡舟", "飞白", "观止", "空庭", "流云", "拾光", "立雪", "留白", "晚晴",
-        /* ko */
-        "서연", "도윤", "하준", "예린", "준서", "채원", "현우", "소율", "우진", "예나",
-        /* ja */
-        "あおい", "ゆうと", "みゆき", "けんと", "ななみ", "りく", "かえで", "ひなた", "そら", "つばさ",
-        /* en */
-        "Maya", "Ethan", "Lila", "Owen", "Nora", "James", "Iris", "Hugo", "Clara", "Felix",
-        /* ru */
-        "Мария", "Дмитрий", "Ольга", "Сергей", "Анна", "Павел", "Наталья", "Алексей",
-        /* es / de / fr / pt / other */
-        "Sofía", "Luca", "Amélie", "Jonas", "Inês", "Mateo", "Noor", "Anders", "Priya", "Kenji"
+        "粗言细语", "张越", "Amos", "拾青", "苏菲大魔王", "连云港马哥", "刘书安",
+        "JunKO3", "rennie", "看见", "chenh'si", "二宝", "阿正", "程启杭",
+        "ro'x'x'x'x'y", "哲宇", "橘贰", "秋高气爽", "Rowan", "MerlyCZ", "YH",
+        "肥波那契", "Wells", "陈磊", "KonLaLe", "赫拉克勒斯", "xiaoyanxin"
       ];
-
-      featured.forEach(function (n) {
-        if (names.indexOf(n) === -1) names.unshift(n);
-      });
+      /* Explicit sponsor_display=anonymous only (not “unset”) */
+      var anonymousCount = 5;
+      var anonLabelZh = "匿名支持者";
+      var anonLabelEn = "Anonymous";
 
       function hashName(name) {
         var h = 0;
@@ -2109,57 +2093,127 @@
         return AVATAR_BASE + (idx < 10 ? "0" + idx : String(idx)) + ".svg";
       }
 
-      function makePill(name, dup) {
+      function isEnglishUi() {
+        return document.documentElement.getAttribute("lang") === "en";
+      }
+
+      function anonLabel() {
+        return isEnglishUi() ? anonLabelEn : anonLabelZh;
+      }
+
+      function makePill(name, options) {
+        options = options || {};
         var el = document.createElement("span");
-        el.className = "sponsor-pill";
-        if (dup) {
+        el.className = "sponsor-pill" + (options.anonymous ? " is-anon" : "");
+        if (options.dup) {
           el.setAttribute("data-dup", "1");
           el.setAttribute("aria-hidden", "true");
         }
-        var tone = AVATAR_TONES[hashName(name) % AVATAR_TONES.length];
+        if (options.anonymous) {
+          el.setAttribute("data-sponsor-anon", "1");
+        }
+
         var avatar = document.createElement("span");
         avatar.className = "sponsor-avatar";
-        avatar.style.background =
-          "linear-gradient(145deg, " + tone[0] + ", " + tone[1] + ")";
 
-        var img = document.createElement("img");
-        img.src = avatarSrc(name);
-        img.alt = "";
-        img.decoding = "async";
-        img.loading = "lazy";
-        img.addEventListener("error", function () {
-          if (img.parentNode) img.parentNode.removeChild(img);
-          avatar.textContent = initials(name);
-        });
-        avatar.appendChild(img);
+        if (options.anonymous) {
+          avatar.textContent = "🌸";
+          avatar.setAttribute("aria-hidden", "true");
+        } else {
+          var tone = AVATAR_TONES[hashName(name) % AVATAR_TONES.length];
+          avatar.style.background =
+            "linear-gradient(145deg, " + tone[0] + ", " + tone[1] + ")";
+
+          var img = document.createElement("img");
+          img.src = avatarSrc(name);
+          img.alt = "";
+          img.decoding = "async";
+          img.loading = "lazy";
+          img.addEventListener("error", function () {
+            if (img.parentNode) img.parentNode.removeChild(img);
+            avatar.textContent = initials(name);
+          });
+          avatar.appendChild(img);
+        }
 
         var label = document.createElement("span");
         label.textContent = name;
+        if (options.anonymous) label.setAttribute("data-i18n-anon-label", "1");
         el.appendChild(avatar);
         el.appendChild(label);
         return el;
       }
 
+      function shuffleInPlace(list) {
+        for (var i = list.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = list[i];
+          list[i] = list[j];
+          list[j] = tmp;
+        }
+        return list;
+      }
+
+      /* Named order reshuffles every refresh; anonymous are woven in evenly (never adjacent). */
+      function buildMixedEntries() {
+        var shuffled = shuffleInPlace(names.slice());
+        var result = [];
+        var anonLeft = anonymousCount;
+        if (anonLeft <= 0) {
+          return shuffled.map(function (n) {
+            return { name: n, anonymous: false };
+          });
+        }
+        var gap = shuffled.length / (anonLeft + 1);
+        var nextAt = gap;
+        var placed = 0;
+        for (var i = 0; i < shuffled.length; i++) {
+          if (placed < anonLeft && i + 0.5 >= nextAt) {
+            result.push({ anonymous: true });
+            placed += 1;
+            nextAt += gap;
+          }
+          result.push({ name: shuffled[i], anonymous: false });
+        }
+        while (placed < anonLeft) {
+          result.push({ anonymous: true });
+          placed += 1;
+        }
+        return result;
+      }
+
+      var mixedEntries = buildMixedEntries();
+
+      function appendSponsorSet(target, dup) {
+        mixedEntries.forEach(function (entry) {
+          if (entry.anonymous) {
+            target.appendChild(
+              makePill(anonLabel(), { anonymous: true, dup: dup })
+            );
+          } else {
+            target.appendChild(makePill(entry.name, { dup: dup }));
+          }
+        });
+      }
+
+      /* Repeat once inside each half so the strip stays dense with fewer live names. */
       var frag = document.createDocumentFragment();
-      names.forEach(function (name) {
-        frag.appendChild(makePill(name, false));
-      });
-      names.forEach(function (name) {
-        frag.appendChild(makePill(name, true));
-      });
+      appendSponsorSet(frag, false);
+      appendSponsorSet(frag, false);
+      appendSponsorSet(frag, true);
+      appendSponsorSet(frag, true);
       track.appendChild(frag);
 
-      var gridNames = featured.concat(
-        names.filter(function (n) {
-          return featured.indexOf(n) === -1;
-        })
-      ).slice(0, 28);
-
       var gridFrag = document.createDocumentFragment();
-      gridNames.forEach(function (name) {
-        gridFrag.appendChild(makePill(name, false));
-      });
+      appendSponsorSet(gridFrag, false);
       grid.appendChild(gridFrag);
+
+      window.__weaveRefreshSponsorAnonLabels = function () {
+        var text = anonLabel();
+        document.querySelectorAll("[data-i18n-anon-label]").forEach(function (node) {
+          node.textContent = text;
+        });
+      };
     })();
 
     (function () {
@@ -2241,9 +2295,9 @@
           "featSheet.legendPro": "高级支持",
           "featSheet.legendTrial": "限时开放 / 试用",
           "sponsors.title": "感谢全部赞助者",
-          "sponsors.noteBadge": "示意数据",
-          "sponsors.note": "以下署名与数量为界面示意，并非真实赞助名单；正式名单正在收集中，上线后将替换为真实署名。",
-          "sponsors.anon": "12 位匿名赞助者（示意）",
+          "sponsors.noteBadge": "自愿署名",
+          "sponsors.collectingBadge": "收集用户署名中",
+          "sponsors.note": "以下为用户自愿填写的署名；虚线胶囊为明确选择匿名支持的赞助者。大量用户尚未更新插件并填写，名单仍在陆续补充。",
           "pricing.eyebrow": "PRICING",
           "pricing.title": "定价",
           "pricing.lead": "一次购买，终身授权。无订阅。",
@@ -2339,9 +2393,9 @@
           "featSheet.legendPro": "Premium support",
           "featSheet.legendTrial": "Limited open / trial",
           "sponsors.title": "Thank you, supporters",
-          "sponsors.noteBadge": "Mock data",
-          "sponsors.note": "Names and counts below are UI placeholders, not a real supporter list. We are collecting signed acknowledgements and will replace this with live names.",
-          "sponsors.anon": "12 anonymous supporters (mock)",
+          "sponsors.noteBadge": "Opt-in names",
+          "sponsors.collectingBadge": "Collecting names",
+          "sponsors.note": "Names below were submitted voluntarily. Dashed pills are supporters who chose to stay anonymous. Many users have not updated the plugin or filled in a name yet—this list is still growing.",
           "pricing.eyebrow": "PRICING",
           "pricing.title": "Pricing",
           "pricing.lead": "One-time purchase. Lifetime license. No subscription.",
@@ -2805,6 +2859,9 @@
           if (key) el.setAttribute("alt", t(key));
         });
         applyPrices();
+        if (typeof window.__weaveRefreshSponsorAnonLabels === "function") {
+          window.__weaveRefreshSponsorAnonLabels();
+        }
         if (buyModal && !buyModal.hidden && buyProduct) fillBuyModal(buyProduct);
         if (featureSheet && !featureSheet.hidden) renderFeatureSheet(featurePlugin);
       }
