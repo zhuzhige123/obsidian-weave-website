@@ -1386,7 +1386,7 @@
       position: relative;
       z-index: 1;
       width: min(100%, 820px);
-      max-height: min(92dvh, 640px);
+      max-height: min(92dvh, 720px);
       overflow: auto;
       padding: 28px 28px 22px;
       border-radius: 22px;
@@ -1493,6 +1493,39 @@
       font-size: 12px;
       color: var(--faint);
       line-height: 1.5;
+    }
+    .get-modal-alt {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      margin: 0 0 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px dashed rgba(26, 26, 26, 0.14);
+      background: rgba(247, 244, 238, 0.65);
+      color: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .get-modal-alt:hover {
+      border-color: rgba(26, 26, 26, 0.28);
+      background: rgba(247, 244, 238, 0.95);
+    }
+    .get-modal-alt-label {
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+    }
+    .get-modal-alt-hint {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .get-modal-alt-cta {
+      margin-top: 2px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
     }
     @media (max-width: 720px) {
       .get-plugin-grid { grid-template-columns: 1fr; }
@@ -2034,7 +2067,18 @@
         </a>
       </div>
 
-      <p class="get-modal-foot" data-i18n="get.foot">跳转至 Obsidian 官方社区，搜索插件名即可安装</p>
+      <a
+        class="get-modal-alt"
+        href="https://my.feishu.cn/wiki/ES6wwOq6iijOT8k7oBKcRuvcngX"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span class="get-modal-alt-label" data-i18n="get.feishu.label">国内备用下载（飞书）</span>
+        <span class="get-modal-alt-hint" data-i18n="get.feishu.hint">社区市场或 GitHub 打不开时，下载最新安装压缩包</span>
+        <span class="get-modal-alt-cta" data-i18n="get.feishu.cta">打开飞书文档 →</span>
+      </a>
+
+      <p class="get-modal-foot" data-i18n="get.foot">优先通过 Obsidian 官方社区安装；网络受限时可用上方飞书备用下载</p>
     </div>
   </div>
 
@@ -2268,7 +2312,10 @@
           "get.review.desc": "间隔复习：闪卡与记忆曲线",
           "get.ir.desc": "增量阅读：拆分长文单元",
           "get.cta": "查看社区 →",
-          "get.foot": "跳转至 Obsidian 官方社区，搜索插件名即可安装",
+          "get.feishu.label": "国内备用下载（飞书）",
+          "get.feishu.hint": "社区市场或 GitHub 打不开时，下载最新安装压缩包",
+          "get.feishu.cta": "打开飞书文档 →",
+          "get.foot": "优先通过 Obsidian 官方社区安装；网络受限时可用上方飞书备用下载",
           "suite.title": "三款插件，一条阅读闭环",
           "suite.lead": "从阅读、摘录到间隔复习与渐进阅读，Weave 帮你把书中的知识真正变成自己的思考。",
           "suite.cta": "查看全部功能",
@@ -2366,7 +2413,10 @@
           "get.review.desc": "Spaced repetition: flashcards and memory curves",
           "get.ir.desc": "Incremental reading: split long texts into units",
           "get.cta": "Open community →",
-          "get.foot": "Opens the Obsidian community plugin page — search the plugin name to install",
+          "get.feishu.label": "China mirror (Feishu)",
+          "get.feishu.hint": "If the community directory or GitHub is unreachable, download the latest install zips",
+          "get.feishu.cta": "Open Feishu doc →",
+          "get.foot": "Prefer the Obsidian community directory; use the Feishu mirror above when the network is limited",
           "suite.title": "Three plugins, one reading loop",
           "suite.lead": "From reading and excerpts to spaced review and incremental reading — turn book knowledge into your own thinking.",
           "suite.cta": "View all features",
