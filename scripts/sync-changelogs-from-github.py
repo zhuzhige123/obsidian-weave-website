@@ -101,10 +101,6 @@ def ver_key(tag: str) -> tuple:
     return tuple(parts)
 
 
-def strip_prefix(text: str) -> str:
-    return PREFIX_RE.sub("", text).strip()
-
-
 def split_lang(body: str) -> tuple[str, str]:
     text = (body or "").replace("\r\n", "\n").replace("\r", "\n").strip()
     if not text:
