@@ -687,9 +687,140 @@
             github: "https://github.com/zhuzhige123/obsidian---Weave/releases",
             entries: [
               {
+                version: "1.3.0",
+                date: "2026-12-01",
+                latest: true,
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "牌组学习支持「树状图」视图，按父 / 子牌组层级浏览与学习",
+                        "涌现树「聚合标签学习」（高级功能），可多选标签节点后合并一次学习",
+                        "记忆牌组「优先级」高 / 中 / 低（高级功能），树表按优先级显示柔和分组底色，并与看板优先级列共用",
+                        "可将记忆牌组钉住到 Todo 插件「我的一天」（高级功能）；有可学卡片时自动出现在今日列表",
+                        "笔记中的 `weave-decks` Markdown 牌组学习小组件——把牌组学习嵌进 Obsidian 笔记宇宙；支持切换网格 / 看板 / 树状图、按名称或到期排序，右键与 ⋯ 菜单与主界面统一（含多语言命名），可直接学习、分析、钉住、设优先级与调整父子归属等",
+                        "卡片管理支持将文件夹与 Markdown 文件登记为试题来源并解析，用于管理 md 中的试题内容与测试数据",
+                        "与 Weave Reader 联动的「阅读器 AI 快捷指令」（高级功能）：选区菜单一键打开 AI，支持对照翻译、当前章节生成测试题，并可衔接 Weave Exam 与本插件闪卡复习（需安装阅读器并配置 AI）",
+                        "激活闸门与购买菜单支持「分享兑换激活码」，无法使用现有支付方式时可按说明分享后联系开发者兑换",
+                        "赞助人功能；激活时可选择公开署名或匿名支持",
+                      ],
+                      en: [
+                        "Deck Study supports a Tree view for browsing and studying parent / child decks",
+                        "Emergent-tree Aggregate tag study (Premium): multi-select tag nodes and study them in one session",
+                        "Memory deck priority High / Medium / Low (Premium), with soft group tints in the tree shared with Kanban priority columns",
+                        "Pin memory decks to the Todo plugin’s My Day (Premium); they appear when there are cards to study",
+                        "`weave-decks` Markdown deck-study embeds—bring deck study into Obsidian’s note universe; switch Grid / Kanban / Tree, sort by name or due, and use the same localized right-click / ⋯ menus as the main UI for study, analytics, pin, priority, parent/child, and more",
+                        "Card management can register folders and Markdown files as quiz sources and parse them, for managing quiz content and test data in md notes",
+                        "Reader AI shortcuts with Weave Reader (Premium): open AI from the selection menu for side-by-side translation and chapter quiz generation, with handoff to Weave Exam and this plugin’s flashcard review (requires the reader plus configured AI)",
+                        "Activation gate and purchase menu support “Redeem by sharing” for users who cannot use current payment options",
+                        "Sponsor support; choose public attribution or anonymous support on activation",
+                      ],
+                    }
+                  },
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "树状图层级虚线结构更清晰，显示性能更稳",
+                        "重构并重新设计基础功能与高级功能对比模态窗，权益分组与说明更清晰",
+                        "官网：上线新版插件官网，并公示赞助人昵称以感谢支持",
+                      ],
+                      en: [
+                        "Clearer dashed hierarchy guides in the Tree view, with more stable display performance",
+                        "Redesigned the Basic / Premium feature comparison modal with clearer benefit groups and descriptions",
+                        "Website: Launched the new official site, with public sponsor nicknames to thank supporters",
+                      ],
+                    }
+                  },
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "卡片管理界面的分组方式随考试拆分与 Markdown 试题来源改造而更新",
+                        "相关文案由「宣传」统一为「分享」，强调出于喜欢而分享",
+                        "面向国际用户完善多语言界面，并随 Obsidian 桌面端与移动端全平台可用",
+                        "插件主界面的考试题组入口与相关学习视图；考试能力已拆分为独立插件 Weave Exam",
+                        "卡片管理界面通过多选卡片「组建牌组 / 组建考试题组」的考试向入口；改由独立考试插件与 Markdown 试题来源承接",
+                        "主插件内旧版 `.qbank` 考试运行时；请改用规范多题 Markdown，并可在 Weave Exam 中迁移与开考（支持掌握度写回、管理试题来源等）",
+                        "「重要日程」视图；跨日待办请改用 Todo「我的一天」与牌组钉住",
+                      ],
+                      en: [
+                        "Card management grouping was updated for the exam split and Markdown quiz-source workflow",
+                        "Related wording now uses “sharing” instead of “promotion,” emphasizing sharing out of appreciation",
+                        "Multilingual UI is improved for international users; works with Obsidian on desktop and mobile",
+                        "Exam quiz-set entry and related study views from the main plugin UI; exam capability is now the standalone Weave Exam plugin",
+                        "Card-management multi-select “Build deck / Build exam set” exam workflow; use the standalone exam plugin and Markdown quiz sources instead",
+                        "Legacy `.qbank` exam runtime from the main plugin; use standards-compliant multi-question Markdown, with migration and exams in Weave Exam (including mastery write-back and quiz-source management)",
+                        "Important Schedule view; use Todo My Day with pinned decks instead",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "部分系统上嵌入编辑偶发丢失焦点、无法继续输入的问题",
+                        "`weave-decks` 小组件右键菜单在英文等界面下仍显示中文命名的问题",
+                      ],
+                      en: [
+                        "Embedded editors on some systems could lose focus and stop accepting input",
+                        "`weave-decks` context menus still showed Chinese labels in English and other UI languages",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.2.8",
+                date: "2026-11-30",
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "激活闸门与购买菜单支持「分享兑换激活码」，无法使用现有支付方式时可按说明分享后联系开发者兑换",
+                      ],
+                      en: [
+                        "Activation gate and purchase menu support “Redeem by sharing” for users who cannot use current payment options",
+                      ],
+                    }
+                  },
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "相关文案由「宣传」统一为「分享」，强调出于喜欢而分享",
+                      ],
+                      en: [
+                        "Related wording now uses “sharing” instead of “promotion,” emphasizing sharing out of appreciation",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.2.7",
+                date: "2026-11-29",
+                groups: [
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "英文界面下，移动端官方菜单中「打开主界面」「移动到侧边栏」等入口仍显示中文的问题",
+                        "英文界面下，记忆配置弹窗标题、菜单与提示仍显示中文的问题",
+                      ],
+                      en: [
+                        "On English UI, mobile official menu items such as Open main view and Move to sidebar still appeared in Chinese",
+                        "On English UI, the memory settings dialog title, menus, and notices still appeared in Chinese",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "1.2.6",
                 date: "2026-11-29",
-                latest: true,
                 groups: [
                   {
                     type: "added",
@@ -1618,9 +1749,37 @@
             github: "https://github.com/zhuzhige123/obsidian-weave-reader/releases",
             entries: [
               {
+                version: "1.1.11",
+                date: "2026-11-30",
+                latest: true,
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "激活闸门与购买菜单支持「分享兑换激活码」，无法使用现有支付方式时可按说明分享后联系开发者兑换",
+                      ],
+                      en: [
+                        "Activation gate and purchase menu support “Redeem by sharing” for users who cannot use current payment options",
+                      ],
+                    }
+                  },
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "相关文案由「宣传」统一为「分享」，强调出于喜欢而分享",
+                      ],
+                      en: [
+                        "Related wording now uses “sharing” instead of “promotion,” emphasizing sharing out of appreciation",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "1.1.10",
                 date: "2026-11-29",
-                latest: true,
                 groups: [
                   {
                     type: "added",
