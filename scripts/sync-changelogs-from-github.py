@@ -138,11 +138,15 @@ def parse_sections(block: str) -> dict[str, list[str]]:
                 groups[current] = []
             continue
         if line.startswith("- ") or line.startswith("* "):
-            item = strip_prefix(line[2:].strip())
+            # 官网时间轴分组标题之外，条目仍保留「新增：/优化：」等前缀，与 Release 文案一致。
+            item = line[2:].strip()
             if not item:
                 continue
             if not current:
-                current = "improved"
+                # 无二级标题时，用条目前缀推断分组；推断后仍保留原文前缀。
+                prefix_match = PREFIX_RE.match(item)
+                inferred = TYPE_MAP.get(prefix_match.group(1)) if prefix_match else None
+                current = inferred or "improved"
                 groups.setdefault(current, [])
             groups[current].append(item)
     return {k: v for k, v in groups.items() if v}
