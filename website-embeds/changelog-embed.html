@@ -687,9 +687,72 @@
             github: "https://github.com/zhuzhige123/obsidian---Weave/releases",
             entries: [
               {
+                version: "1.3.1",
+                date: "2026-12-02",
+                latest: true,
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：设置「数据管理」增加「自动备份设置」；提供 2 个手动槽位与 1 个自动槽位，备份库内记忆牌组（.wdeck），支持恢复与自动备份频率",
+                        "新增：牌组学习树状图支持长按牌组打开列表菜单；单击仍直接打开牌组学习",
+                        "新增：记忆学习顶栏官方多功能菜单增加「返回牌组主界面」；离开前确认是否中断本次会话",
+                        "新增：功能模式「牌组学习视图」分组，可分别关闭网格卡片 / 看板 / 树状图；「自动」始终保留",
+                      ],
+                      en: [
+                        "Added: Settings → Data Management includes “Automatic backup settings” with 2 manual slots and 1 auto slot for vault memory decks (.wdeck), including restore and auto-backup frequency",
+                        "Added: In Deck Study Tree view, long-press a deck to open its list menu; a single tap still opens the deck for study",
+                        "Added: Memory study’s official multifunction menu includes “Return to deck study,” with a confirm dialog before interrupting the session",
+                        "Added: Feature mode “Deck study views” group to turn Grid / Kanban / Tree off separately; Auto always stays available",
+                      ],
+                    }
+                  },
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：关闭的视图能力会同步隐藏顶栏多彩圆点与切换菜单；仅剩「自动」时不再显示空的切换入口",
+                        "优化：移动端主界面更多菜单与桌面端能力开关口径对齐，避免入口缺失或点了无反应",
+                        "优化：记忆牌组文件仅在内容实际变化时写入，减少 Easy Sync、Obsidian Sync 等云同步的无意义冲突",
+                        "优化：修改牌组设置时只更新主分卷，避免连带改写其它分片",
+                      ],
+                      en: [
+                        "Improved: Disabled view capabilities hide matching colorful header dots and switcher entries; the switcher is hidden when only Auto remains",
+                        "Improved: Mobile more-menu entries follow the same capability gates as desktop, so items are not missing or silently inert",
+                        "Improved: Memory deck files are written only when content actually changes, reducing false conflicts in Easy Sync, Obsidian Sync, and similar tools",
+                        "Improved: Deck setting changes update the primary segment only, without rewriting sibling shards",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：移动端主界面官方菜单缺少 AI 助手、树状图切换等入口",
+                        "修复：移动端卡片管理顶栏多彩圆点点击表格 / 看板等视图无反应",
+                        "修复：移动端将牌组钉到 Todo「我的一天」后列表不显示（桌面端正常）",
+                        "修复：部分菜单在英文等界面仍显示中文，或短暂露出翻译 key",
+                        "修复：功能模式关闭看板 / 表格 / 时间线后，多彩圆点仍残留显示",
+                        "修复：云同步留下的记忆牌组冲突副本可按卡片自动合并，减少整文件二选一",
+                        "修复：牌组学习树状图高 / 中优先级底色在官网等浅色主题下几乎看不见；并保证深色主题仍正常显示",
+                      ],
+                      en: [
+                        "Fixed: Mobile main-interface official menu missing AI Assistant, Tree switch, and related entries",
+                        "Fixed: Mobile card-management colorful dots did nothing when switching table / kanban views",
+                        "Fixed: Decks pinned to Todo My Day did not appear on mobile (desktop was fine)",
+                        "Fixed: Some menu labels still showed Chinese on English UI, or briefly showed translation keys",
+                        "Fixed: Colorful dots could remain after turning off kanban / table / timeline in Feature mode",
+                        "Fixed: Cloud-sync conflict copies of memory decks can be auto-merged by card, reducing whole-file keep-local / keep-cloud choices",
+                        "Fixed: High / medium priority deck backgrounds in Deck Study Tree were nearly invisible on the default light theme and similar themes; dark theme tinting remains visible",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "1.3.0",
                 date: "2026-12-01",
-                latest: true,
                 groups: [
                   {
                     type: "added",
@@ -3125,9 +3188,39 @@
             github: "https://github.com/zhuzhige123/Obsidian-Weave-incremental-reading/releases",
             entries: [
               {
+                version: "0.6.8",
+                date: "2026-12-02",
+                latest: true,
+                groups: [
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：专题文件仅在内容实际变化时写入，减少 Easy Sync、Obsidian Sync 等云同步的无意义冲突",
+                        "优化：标签组同步不再无故改写未变化的专题文件",
+                      ],
+                      en: [
+                        "Improved: Topic files are written only when content actually changes, reducing false conflicts in Easy Sync, Obsidian Sync, and similar tools",
+                        "Improved: Tag-group sync no longer rewrites unchanged topic files",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：云同步留下的专题冲突副本可按阅读点自动合并，减少整文件二选一",
+                      ],
+                      en: [
+                        "Fixed: Cloud-sync conflict copies of topic files can be auto-merged by reading point, reducing whole-file keep-local / keep-cloud choices",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "0.6.7",
                 date: "2026-11-29",
-                latest: true,
                 groups: [
                   {
                     type: "added",
