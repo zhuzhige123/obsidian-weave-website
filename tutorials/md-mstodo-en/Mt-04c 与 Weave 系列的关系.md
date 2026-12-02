@@ -1,4 +1,4 @@
-MS To Do Sync and Weave Review / EPUB Reader / Incremental Reading share a **developer**, but MS To Do Sync is **not** part of the Weave product bundle and has **no code dependency**. Install it alone. Details below:
+MS To Do Sync and Weave Review / Weave Reader / Incremental Reading share a **developer**, but MS To Do Sync is **not** part of the Weave product bundle and has **no code dependency**. Install it alone. Details below:
 
 ## 1. What “standalone” means
 1. Without any Weave plugin, MS To Do Sync still does login, two-way sync, inbound capture, and backlinks.
@@ -11,7 +11,7 @@ MS To Do Sync and Weave Review / EPUB Reader / Incremental Reading share a **dev
 3. Switch the top tab to **MS To Do Sync** to browse only this catalog; Weave tutorials are unaffected.
 
 ## 3. Optional overlap with reading / cards
-1. Write study tasks in EPUB Reader notes or any note, tag `#mtd-sync`, and execute them in To Do.
+1. Write study tasks in Weave Reader notes or any note, tag `#mtd-sync`, and execute them in To Do.
 2. Weave Review spaced repetition and To Do checklists are different jobs—no forced bridge.
 3. If you also use Tasks queries, follow `Mt-03c` line order.
 
@@ -19,7 +19,7 @@ MS To Do Sync and Weave Review / EPUB Reader / Incremental Reading share a **dev
 | Plugin | Typical folder |
 |---|---|
 | MS To Do Sync | `.obsidian/plugins/ms-todo-sync/` |
-| Weave EPUB Reader | `.obsidian/plugins/weave-epub-reader/` (confirm ID) |
+| Weave Reader | `.obsidian/plugins/weave-epub-reader/` (legacy plugin id; confirm on device) |
 | Weave Review | per community page / manifest |
 
 ## 5. Getting help

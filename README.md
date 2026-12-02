@@ -78,6 +78,9 @@ python -m http.server 8765
 | `scripts/build-tutorials.py` | 从 Markdown 生成 `tutorials-data.js` |
 | `scripts/sync-changelogs-from-github.py` | 从三款插件 GitHub Release 同步更新日志到 `website-embeds/changelog-embed.html` |
 | `scripts/post-changelogs-to-discord.py` | 按插件+语言分频道发 Discord 更新日志（Webhook：`.local/discord-changelog-webhook-{plugin}-{lang}.txt`） |
+| `scripts/pack-weave-series-releases.py` | 一键下载五款最新 Release、打 zip 到桌面；可选上传飞书云盘（`.local/feishu-*.txt`） |
+| `scripts/admin-release-hub-server.py` | 本机管理后台（安装包 + 日下载统计）；桌面「打开 Weave 管理后台.cmd」 |
+| `workers/download-counter/` | 官网短链计数 Cloudflare Worker（`/dl/*` + `/api/dl-stats`） |
 
 支持：中英切换、获取插件 / 购买弹窗、教程与更新日志嵌入。站点为浅色纸面主题（无深色模式）。
 

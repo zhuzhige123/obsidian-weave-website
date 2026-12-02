@@ -1,11 +1,13 @@
-Topics and reading points live in vault data. The plugin folder mainly holds settings and rebuildable cache. Back up the data root and every `.irdeck` first.
+## Reading points and topics live in vault data. The plugin folder mainly holds settings and rebuildable caches.
 
-## Two layers
-1. **Vault data** — topics, points, materials, registry — high backup priority.
-2. **Plugin folder** — `data.json`, cache, state — mostly rebuildable.
+When you back up or sync, protect the data root and every `.irdeck` first.
 
-## Vault data root
-Default folder name: `weave Incremental reading/` (change under Settings → Basic → Data folder). Typical layout:
+### Two layers
+1. **Vault data**: topics, reading points, materials, registry. High backup priority.
+2. **Plugin folder**: `data.json` settings, cache, state. Mostly rebuildable.
+
+### Vault data root
+Default folder name: `weave Incremental reading/`. Change it under `Settings` → `General` → `Data folder`. Typical layout:
 
 ```
 weave Incremental reading/
@@ -14,19 +16,25 @@ weave Incremental reading/
   registry/
   pdf-bookmark-tasks.json
   epub-bookmark-tasks.json
-  IR/                      # compatibility import folder
-  editor/                  # temp editor files when produced
+  IR/                      # legacy import folder
+  editor/                  # temp files for the paragraph workbench (if any)
 ```
 
-`IR/` is a legacy compatibility path—use Add link or Import for day-to-day capture.
+`IR/` is a legacy path. For daily capture, use `Add link` or `Import reading materials`.
 
-## `.irdeck` topic files
-Each topic is one `.irdeck`: metadata plus a points array (schedule, trace, relations, …). Treat `.irdeck` records as the source of truth across tools.
+### `.irdeck` topic files
+Each topic is one `.irdeck`: topic metadata plus a points array (schedule, resume, associations, and more). Across tools, treat `.irdeck` records as the single source of truth.
 
-## Plugin folder
-Usually `.obsidian/plugins/weave-incremental-reading/`. Uninstall does not auto-delete vault `.irdeck` data.
+### Plugin folder
+Usually:
 
-## Data management and backup
-Entry: Settings → Data management, or calendar More → Data management. Use it to inspect topics, unify formats, and handle duplicates. Migrate legacy Markdown point formats here—do not keep teaching legacy create paths.
+`.obsidian/plugins/weave-incremental-reading/`
 
-Back up the whole data root (including every `.irdeck`). Confirm the old folder is ready before changing the data root path.
+Uninstalling does not auto-delete vault `.irdeck` data.
+
+### Data management and backup
+Entry: calendar `More` → `Data management`, or matching commands.
+
+Use it for topic inspection, format unify, duplicate handling, and related maintenance. If old Markdown reading-point formats remain, migrate here. Do not keep creating in the legacy shape.
+
+Back up the whole data root (all `.irdeck` files). Confirm the old folder is ready before changing the data-root path. Prefer syncing the vault data root across devices. Plugin-folder caches can usually be rebuilt.

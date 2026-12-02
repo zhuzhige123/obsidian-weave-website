@@ -1,0 +1,16 @@
+name = "weave-download-counter"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+# 绑定到现有域名路径，例如：
+# routes = [{ pattern = "obsidian-weave.xyz/dl/*", zone_name = "obsidian-weave.xyz" }]
+# routes = [{ pattern = "obsidian-weave.xyz/api/dl-stats", zone_name = "obsidian-weave.xyz" }]
+
+[[kv_namespaces]]
+binding = "DOWNLOAD_STATS"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+preview_id = "REPLACE_WITH_KV_PREVIEW_ID"
+
+[vars]
+# 管理后台读取统计时使用的 Bearer Token（同时写入官网仓 .local/dl-stats-api-token.txt）
+# STATS_TOKEN 建议用 `wrangler secret put STATS_TOKEN` 设置，不要提交明文。

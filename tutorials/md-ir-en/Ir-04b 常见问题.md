@@ -1,31 +1,34 @@
-Find by symptom. If stuck, open a GitHub Issue with Obsidian version, plugin version, and platform.
+## Find by symptom. If it still fails, open a GitHub Issue with Obsidian version, plugin version, and platform.
 
-## Can’t find the calendar
-Command palette: Open incremental reading calendar. Confirm the plugin is enabled. Legacy “main reading” entries should redirect to the calendar—use the calendar as the only main UI.
+### Cannot find the incremental reading calendar
+Search the command palette for `Open incremental reading calendar`, and confirm the plugin is enabled. Any leftover “main reading view” entry should already redirect. Use the calendar as the only main surface.
 
-## New topic missing from search briefly
-Reopen the calendar sidebar; confirm the `.irdeck` is under the data root `points/`; use data management to verify readability.
+### New topic missing from search briefly
+Wait or reopen the calendar sidebar. Confirm the `.irdeck` is under `points/` in the current data root. You can also use data management to check readability.
 
-## Paste not recognized / import unavailable
-Check link completeness; don’t mix md/pdf/epub in one import batch. PDF/EPUB import needs premium; EPUB outlines need Weave EPUB Reader.
+### Paste not recognized / import entry unavailable
+Check the link is complete. Do not mix md/pdf/epub in one import batch. PDF/EPUB import needs premium. Book outline parsing needs Weave Reader.
 
-## Subscription ignores files or schedules oddly
-Confirm a Markdown folder, bound topic, and enabled rule; run Update subscribed folders manually. Distinguish Add to today vs Schedule normally—only the latter spreads due across the horizon.
+### Subscription misses items or schedules oddly
+Confirm the folder is Markdown, the rule is bound to a topic and enabled, then run `Update subscription folders` manually. Distinguish Add to today from Schedule normally—only the latter spreads due across the horizon.
 
-## Missing source / won’t open
-Check moves, renames, deletes; verify PDF++ / EPUB / Canvas node / block ID still valid. EPUB resume needs Weave EPUB Reader; highlights alone are not reading points.
+### Source missing / cannot open original
+Check moves, renames, and deletes. Check PDF++ / EPUB / Canvas node / block ID validity. Book resume needs Weave Reader enabled. Highlights do not become reading points by themselves.
 
-## PDF opens but not the selection
-Add via PDF++ selection/bookmark links; path-only points can’t restore a precise selection.
+### PDF opens the file but not the selection
+Add again with a PDF++ selection / bookmark link. Path-only points cannot restore a precise selection.
 
-## Rarely returns / returns too often
-Check Processing vs Reading list and interval-related settings; suspended or archived?; daily cap / time budget blocking release? This plugin is not FSRS—use Weave Review for spaced repetition.
+### After completion it returns too late or too often
+Check intervals under the unified default rhythm, daily caps, and time budget. Check suspend / archive state, and whether load deferral only affects the plan view. This scheduler is not FSRS—use Weave Review for spaced repetition. The old Process stream / Reading list choice was removed and migrated automatically.
 
-## Tag groups do nothing
-Still being improved—use topics, priority, and basic scheduling instead.
+### Paragraph workbench will not open / shows locked
+The paragraph reading workbench and random roam are premium. Activate under `Settings` → `License`, or confirm Weave Review inheritance and reload. On General, you can turn off “open materials list in paragraph workbench” to use native resume. Canvas / web / EPUB points do not enter the workbench by default.
 
-## Premium locked / Deck licensed but IR still locked
-Activate under Settings → License, or confirm Weave Review inheritance then reload plugins. Advanced preview shows entries; activation is still required to use them.
+### Tag groups do nothing
+Tag groups are still being improved. Prefer topics, priority, and basic scheduling.
 
-## Topics missing after machine switch
-Did you sync the data root (`weave Incremental reading/` by default)? Does the settings path match the real folder?
+### Premium locked / Weave Review activated but still unauthorized
+Activate under `Settings` → `License`, or confirm inheritance and reload. Advanced feature preview shows entries, but they stay locked until activated.
+
+### Topics gone after switching machines
+Did you sync the data-root folder (default `weave Incremental reading/`)? Does the settings path match the real folder?

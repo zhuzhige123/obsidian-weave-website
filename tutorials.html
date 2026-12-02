@@ -32,20 +32,9 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="assets/brand/favicon-48.png" />
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+  <!-- Complete CJK sans: incomplete decorative Song fonts cause single-glyph “bold” fallback. -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    @font-face {
-      font-family: "JingHuaOldSong";
-      src:
-        url("fonts/KingHwaOldSong.woff2") format("woff2"),
-        local("京华老宋体"),
-        local("京華老宋體"),
-        local("KingHwa OldSong"),
-        local("KingHwaOldSong");
-      font-weight: 400 700;
-      font-style: normal;
-      font-display: swap;
-    }
-
     :root, html[data-theme="dark"] {
       --bg: #1e1e1e;
       --bg-elev: #252525;
@@ -68,7 +57,7 @@
       --nav-h: 64px;
       --sidebar-w: 280px;
       --toc-w: 220px;
-      --font: "JingHuaOldSong", "京华老宋体", "Songti SC", "Noto Serif SC", "Times New Roman", serif;
+      --font: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
       --scrollbar-track: #2a2a2a;
       --scrollbar-thumb: #555555;
       --scrollbar-thumb-hover: #6a6a6a;
@@ -724,17 +713,24 @@
     }
     .doc-header h2 {
       margin: 0 0 0.55rem;
-      font-size: clamp(1.55rem, 3vw, 2rem);
-      font-weight: 650;
+      font-size: clamp(1.75rem, 3.2vw, 2.15rem);
+      font-weight: 600;
       line-height: 1.3;
-      letter-spacing: 0.02em;
+      letter-spacing: 0;
     }
     .doc-lead {
       margin: 0;
       color: var(--text-muted);
-      font-size: 1rem;
-      line-height: 1.75;
+      font-size: 1.05rem;
+      font-weight: 400;
+      line-height: 1.7;
       max-width: 42rem;
+    }
+    .doc-body {
+      max-width: 42rem;
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.75;
     }
     .doc-body h3,
     .doc-body h4 {
@@ -744,10 +740,10 @@
       margin: 2.25rem 0 0.85rem;
       padding-top: 1.5rem;
       border-top: 1px solid var(--border);
-      font-size: 1.22rem;
-      font-weight: 700;
+      font-size: 1.2rem;
+      font-weight: 600;
       line-height: 1.35;
-      letter-spacing: 0.015em;
+      letter-spacing: 0;
       color: var(--text);
     }
     .doc-body h3:first-child {
@@ -758,9 +754,9 @@
     .doc-body h4 {
       margin: 1.65rem 0 0.65rem;
       font-size: 1.05rem;
-      font-weight: 650;
+      font-weight: 600;
       line-height: 1.4;
-      color: color-mix(in srgb, var(--text) 92%, var(--accent));
+      color: var(--text);
     }
     .lang-fallback-note {
       margin: 0 0 1.25rem;
@@ -774,7 +770,7 @@
     }
     .doc-body p + ol,
     .doc-body p + ul { margin-top: 0.35rem; }
-    .doc-body strong { font-weight: 700; color: var(--text); }
+    .doc-body strong { font-weight: 600; color: var(--text); }
     .doc-body ol,
     .doc-body ul {
       margin: 0.35rem 0 1.35rem;
@@ -791,9 +787,8 @@
     }
     .doc-body li::marker {
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 500;
     }
-    .doc-body ol > li::marker { color: var(--accent); }
     .doc-body li > ul,
     .doc-body li > ol {
       margin: 0.45rem 0 0.25rem;
@@ -850,7 +845,7 @@
     }
     .doc-body th {
       background: var(--bg-soft);
-      font-weight: 650;
+      font-weight: 600;
     }
     .doc-body blockquote {
       margin: 1rem 0 1.25rem;
@@ -1685,7 +1680,10 @@
           }
         }
         document.getElementById("docTitle").textContent = localizedField(doc, "title");
-        document.getElementById("docLead").textContent = localizedField(doc, "lead");
+        var leadEl = document.getElementById("docLead");
+        var leadText = localizedField(doc, "lead");
+        leadEl.textContent = leadText;
+        leadEl.hidden = !leadText;
         document.getElementById("docBody").innerHTML = localizedBody(doc);
         document.getElementById("docMeta").innerHTML = renderDocMeta(doc);
         bindDocMetaEvents();

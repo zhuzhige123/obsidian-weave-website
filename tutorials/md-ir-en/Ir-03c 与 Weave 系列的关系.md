@@ -1,20 +1,24 @@
-Weave is a set of Obsidian plugins around read → capture → schedule → review. There are exactly three plugins. They compose; this plugin does not require Weave Review.
+## Weave is a small set of Obsidian knowledge-workflow plugins around read → remember → schedule → review.
 
-## Division of labor
-| Plugin | Responsibility |
+The series has exactly three plugins with separated, combinable roles. This plugin does not require Weave Review to run alone.
+
+### Division of labor
+| Plugin | Primary role |
 |--------|----------------|
-| **Weave Incremental Reading** (this) | Reading points, topics, calendar scheduling, resume |
-| **Weave Review** | Memory decks, quizzes, excerpt-to-card, FSRS review |
-| **Weave EPUB Reader** | In-vault EPUB reading, excerpts, chapter location |
+| **Weave Incremental Reading** (this plugin) | Reading points, topics, calendar scheduling, resume; optional paragraph workbench |
+| **Weave Review** | Memory decks, question banks, excerpt cards, FSRS review, and more |
+| **Weave Reader** | In-vault multi-format reading, excerpts, book anchors |
 
-## How to combine
-1. Queue only — this plugin alone.
-2. Also read/resume EPUB chapters — this plugin + Weave EPUB Reader.
-3. Also create cards and review — this plugin + Weave Review.
-4. Full loop (read → capture → schedule → review) — all three.
+### How to combine
+1. Incremental-reading queue only: install this plugin.
+2. Also need in-vault reading with chapter resume: this plugin + Weave Reader.
+3. Also need cards and review: this plugin + Weave Review.
+4. Full loop: install all three.
 
-## Outside the family (summary)
-PDF++, RSS clip folders via subscription, official Canvas / web viewer / selection hotkeys, Video Extended timestamp links, Excalidraw drawing links, and how they form one daily loop—see `Ir-00b 整体学习流程与协同`.
+### Outside the series (summary)
+PDF++, RSS clip-folder subscription, official Canvas / web viewer / selection hotkeys, Video Extended timestamp links, Excalidraw drawing links, and how they form one day with the calendar: see `Ir-00b 整体学习流程与协同`.
 
-## License inheritance
-If Weave Review is installed and activated, this plugin can inherit that license. Standalone activation remains under Settings → License.
+### License inheritance
+If Weave Review is installed and activated, this plugin can inherit that license. Standalone activation remains under `Settings` → `License`.
+
+Premium support is not sold separately. It ships with the Weave series activation code.

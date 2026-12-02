@@ -1,16 +1,43 @@
-Open Settings → Weave Incremental Reading. Typical tabs: Basic, Core scheduling, Advanced, License, About. Enable Show advanced feature preview on Basic to see locked premium entries.
+## Open `Settings` → `Weave Incremental Reading` to adjust interface, scheduling, tags, license, and about info.
 
-## Basic
-Language, advanced feature preview, data folder (vault data root), **Markdown focused reading** (free), data management entry, **Subscribe clipping folders** (premium). Back up before changing the data root.
+Common tabs: `General`, `Scheduling`, `Tag groups`, `License`, `About`.  
+On General, you can enable `Advanced feature preview` to inspect locked capabilities. Obsidian’s settings search can also jump to the matching tab when possible.
 
-## Core scheduling
-Daily time budget, daily reading-point cap, ahead window, interval-related options, **strategy** (Processing / Reading list), flow stretch, auto defer, cross-day smoothing, defaults for new points (e.g. inbox topic). Some deep strategy knobs may be license-gated.
+### General
+You will usually find:
 
-## Advanced
-Interleaving, bury/pull-back, auto postpone, priority half-life, and more; **Tag group manager** (premium, still being improved—not a daily workflow); tag ↔ YAML sync options.
+- Interface & reading preferences: language, advanced feature preview, Markdown focus reading, whether the materials list opens the paragraph workbench
+- Defaults for new reading points: for example an inbox topic
+- Paragraph random roam scope (premium)
+- Subscribe clip folder (premium)
+- Data folder: vault data root
 
-## License
-View status; activate standalone; inherit from an activated Weave Review when supported.
+Back up before changing the data root.
 
-## Calendar preferences
-Some options live under calendar More or list prefs: continuous reading, schedule preview, view modes, show timers/type/missing-source, hide completed/archived, background wall (premium). Follow your installed build’s menus.
+### Scheduling
+Toggles come first; fine parameters come later. For example:
+
+- Load & deferral (premium)
+- Interleaved learning (premium)
+- Load pull-back and auto postpone
+- Daily time budget and daily reading-point cap
+- Early-read window and interval-related options
+
+For the unified default rhythm, see `Ir-02b 调度与进度`.
+
+### Tag groups
+Markdown YAML tag sync is free to adjust.  
+`Tag group management` remains premium and still being improved—do not use it as the daily path.
+
+Without activation, you can still edit tag sync. Advanced feature preview shows the locked tag-group entry.
+
+### License
+Check activation status, or enter a code standalone. If Weave Review is already activated, this plugin can inherit the license. Locked premium cards can also jump to Activate license.
+
+### About
+Version info, open tutorial, website / changelog / community links.
+
+### Calendar preferences
+Some display options live under calendar `More` or list preferences instead of the settings page. Examples: continuous reading, schedule preview, view modes, timers / type badges / missing-source hints, hide completed or archived.
+
+Data management remains available via calendar More or commands. The settings page may no longer show that entry.

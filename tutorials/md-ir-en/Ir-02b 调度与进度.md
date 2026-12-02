@@ -1,29 +1,41 @@
-Scheduling decides when a reading point reappears on the calendar. It serves reading rhythm—not Weave Review’s FSRS reviews. Basic scheduling is part of the free main flow; deep strategy customization and interleaving are premium.
+## Scheduling decides when a reading point returns on the calendar. It serves reading rhythm—not Weave Review’s FSRS.
 
-## Two strategies
-Settings labels: **Processing** and **Reading list**.
+Basic scheduling is free. Load & deferral, interleaved learning, and similar depth knobs are premium.
 
-| Strategy | Tendency | Fits |
-|----------|----------|------|
-| **Processing** | Prefer active material; fewer context switches | Short-cycle work on the same theme |
-| **Reading list** | More “book list” feel; less repeated popping of the same chunk | Once-a-day, read-along pace |
+### Unified default rhythm
+The plugin uses one shared initial interval. Calendar `Intensive` / `Normal` / `Slow` is about **1 / 3 / 7 days**, shared with completion advance.
 
-Ship the add → resume → progress loop first, then tune.
+The old Process stream / Reading list choice is gone. Upgrades migrate automatically. After that, rhythm comes from calendar actions, settings such as time budget / daily cap / load deferral, and automatic calculation.
 
-## Common rhythm controls
-Under Settings → Core scheduling / Advanced: daily time budget, daily reading-point cap, flow stretch, auto defer under load, cross-day smoothing, ahead window and interval-related options. Calendar day-load summaries often show baseline, stretch ceiling, and assigned minutes.
+Run Add → resume → schedule first. Tune later by feel.
 
-## Point actions and states
-1. **Open / resume** — jump to source.
-2. **Mark progress** — compute next appearance by strategy.
-3. **Reschedule** — set or move the day.
-4. **Priority** — relative importance in the queue.
-5. **Suspend** — leave the main today queue; restore from continue-reading suggestions.
-6. **Archive** — end active scheduling; Markdown sources may get archive-related tags for vault filters.
-7. **Remove** — drop from topic/queue (confirm first).
+### Common rhythm controls
+Under `Settings` → `Scheduling`, you will usually see:
 
-## Subscription and “today” pins
-**Add to today** pins on today; **Schedule normally** spreads by horizon/load. Don’t confuse the two and assume a bug.
+- Daily time budget
+- Daily reading-point cap
+- Flow stretch
+- Automatic load deferral
+- Cross-day smoothing
+- Early-read window and interval-related options
 
-## Optional premium surfaces
-Scheduling strategy settings, interleaving, reading timer, and analytics are premium. **Tag groups** are still being improved—not a daily dependency.
+The calendar often shows a load summary: reasonable load · flow ceiling · minutes scheduled.
+
+### Point states and actions
+1. `Open / resume`: jump to the source
+2. `Mark progress`: compute the next appearance from the unified formula and current settings
+3. `Reschedule`: set or adjust the date manually
+4. `Priority`: relative importance in the queue
+5. `Suspend`: leave today’s main queue; restore from continue-reading suggestions
+6. `Archive`: end active scheduling
+7. `Remove`: drop from topic / queue (confirm first)
+
+### Subscription and “pin today”
+When importing from a subscription folder:
+- `Add to today`: pin on today
+- `Schedule normally`: spread by horizon and load
+
+Do not mix them up and assume the system misbehaved.
+
+### Premium (optional)
+Load & deferral, interleaved learning, reading timer, and analytics beyond activity trend are premium. **Tag groups** are still being improved—do not depend on them for the daily path.

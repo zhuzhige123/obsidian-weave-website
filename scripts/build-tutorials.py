@@ -86,6 +86,7 @@ LINK_MAP = {
     "Ir-02a 增量阅读日历": "ir-calendar",
     "Ir-02b 调度与进度": "ir-scheduling",
     "Ir-02c 来源与续读": "ir-source-resume",
+    "Ir-02d 段落阅读工作台": "ir-paragraph-workbench",
     "Ir-03a 设置说明": "ir-settings",
     "Ir-03b 数据与维护": "ir-data",
     "Ir-03c 与 Weave 系列的关系": "ir-weave-family",
@@ -231,6 +232,7 @@ READER_CATALOG = [
         "group": "start",
         "level": "beginner",
         "title": {"zh": "设计理念下的一些考虑", "en": "Design considerations"},
+        "lead_zh": "说明阅读器在 Obsidian 里为何做这些取舍。",
         "lead_en": "Why the reader makes certain choices in Obsidian.",
         "created": "2026-09-02",
         "layout": "essay",
@@ -635,6 +637,15 @@ IR_CATALOG = [
         "title": {"zh": "来源与续读", "en": "Source & resume"},
     },
     {
+        "file": "Ir-02d 段落阅读工作台.md",
+        "id": "ir-paragraph-workbench",
+        "code": "Ir-02d",
+        "plugin": "ir",
+        "group": "ir02",
+        "level": "intermediate",
+        "title": {"zh": "段落阅读工作台", "en": "Paragraph reading workbench"},
+    },
+    {
         "file": "Ir-03a 设置说明.md",
         "id": "ir-settings",
         "code": "Ir-03a",
@@ -688,6 +699,16 @@ def esc(text: str) -> str:
         .replace("<", "&lt;")
         .replace(">", "&gt;")
     )
+
+
+def plain_inline(text: str) -> str:
+    """Strip light markdown for plain-text leads shown via textContent."""
+    text = re.sub(r"<!--.*?-->", "", text)
+    text = re.sub(r"\s*\^[A-Za-z0-9_-]+\s*$", "", text)
+    text = re.sub(r"`([^`]+)`", r"\1", text)
+    text = re.sub(r"\*\*([^*]+)\*\*", r"\1", text)
+    text = re.sub(r"\*([^*]+)\*", r"\1", text)
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def inline(text: str) -> str:
@@ -874,10 +895,23 @@ def convert_markdown(md: str) -> tuple[str, str]:
             if m_h:
                 flush_para(para, html_parts)
                 flush_list()
-                seen_heading = True
                 level = len(m_h.group(1))
+                heading_text = m_h.group(2)
+                # Notion-style deck: first ## before body becomes page lead, not an h3.
+                if (
+                    is_first
+                    and not lead
+                    and not seen_heading
+                    and not html_parts
+                    and level == 2
+                ):
+                    lead = plain_inline(heading_text)
+                    seen_heading = True
+                    i += 1
+                    continue
+                seen_heading = True
                 tag = "h3" if level == 2 else f"h{level}"
-                html_parts.append(f"<{tag}>{inline(m_h.group(2))}</{tag}>")
+                html_parts.append(f"<{tag}>{inline(heading_text)}</{tag}>")
                 i += 1
                 continue
             if stripped.startswith(">"):
@@ -910,7 +944,7 @@ def convert_markdown(md: str) -> tuple[str, str]:
                 continue
             # Lead is only the first paragraph before any heading (tutorial intro style).
             if is_first and not lead and not seen_heading and not stripped.startswith("#"):
-                lead = re.sub(r"\s+", " ", stripped)
+                lead = plain_inline(stripped)
                 i += 1
                 continue
             flush_list()
@@ -1083,24 +1117,24 @@ IR_WELCOME = {
     "title": {"zh": "增量阅读教程导读", "en": "Incremental Reading guide & paths"},
     "lead": {
         "zh": "把「以后再看」变成可排期、可续读的阅读队列：阅读点、专题与增量阅读日历。",
-        "en": "Turn “read later” into a schedulable, resumable queue—reading points, topics, and the IR calendar.",
+        "en": "Turn “read later” into a schedulable, resumable queue: reading points, topics, and the IR calendar.",
     },
     "body": {
         "zh": """<div class="path-cards">
-<article class="path-card"><h4>设计与闭环</h4><p>队列哲学；三插件如何串成学习流。</p><a href="#ir-design" data-goto="ir-design">设计理念 → 整体学习流程与协同</a></article>
+<article class="path-card"><h4>设计与闭环</h4><p>为什么这样设计；三插件怎么串起来用。</p><a href="#ir-design" data-goto="ir-design">设计理念 → 整体学习流程与协同</a></article>
 <article class="path-card"><h4>15 分钟上手</h4><p>打开日历，用添加链接收入第一条。</p><a href="#ir-intro" data-goto="ir-intro">入门概览 → 添加阅读点</a></article>
-<article class="path-card"><h4>日常推进</h4><p>日历、调度、续读回跳。</p><a href="#ir-calendar" data-goto="ir-calendar">增量阅读日历 → 调度与进度</a></article>
-<article class="path-card"><h4>数据与排错</h4><p>设置、备份、最佳实践与 FAQ。</p><a href="#ir-settings" data-goto="ir-settings">设置 → 常见问题</a></article>
+<article class="path-card"><h4>日常推进</h4><p>日历、调度、段落工作台。</p><a href="#ir-calendar" data-goto="ir-calendar">增量阅读日历 → 调度与进度</a></article>
+<article class="path-card"><h4>数据与排错</h4><p>设置、备份、最佳实践与常见问题。</p><a href="#ir-settings" data-goto="ir-settings">设置 → 常见问题</a></article>
 </div>
 <h3>Ir-00～Ir-04 怎么读</h3>
-<p><strong>Ir-00</strong> 设计理念与<strong>整体学习流程与协同</strong>（系列 / 官方 / 社区插件衔接）；<strong>Ir-01</strong> 入门与添加 / 导入；<strong>Ir-02</strong> 日历、调度与来源续读；<strong>Ir-03</strong> 设置、数据与系列关系；<strong>Ir-04</strong> 最佳实践与常见问题。日常主路径是<strong>日历 + 添加链接</strong>。</p>""",
+<p><strong>Ir-00</strong> 先看设计理念与整体学习流程；<strong>Ir-01</strong> 入门、添加与导入；<strong>Ir-02</strong> 日历、调度、来源续读与段落阅读工作台；<strong>Ir-03</strong> 设置、数据与系列关系；<strong>Ir-04</strong> 最佳实践与常见问题。日常主路径是<strong>日历 + 添加链接</strong>。段落工作台是高级深度阅读入口。</p>""",
         "en": """<div class="path-cards">
-<article class="path-card"><h4>Design & loop</h4><p>Queue philosophy; how three plugins form one learning flow.</p><a href="#ir-design" data-goto="ir-design">Philosophy → Learning loop & integrations</a></article>
-<article class="path-card"><h4>15-minute start</h4><p>Open the calendar and Add link.</p><a href="#ir-intro" data-goto="ir-intro">Intro → Add reading points</a></article>
-<article class="path-card"><h4>Daily pace</h4><p>Calendar, scheduling, resume.</p><a href="#ir-calendar" data-goto="ir-calendar">Calendar → Scheduling</a></article>
-<article class="path-card"><h4>Data & FAQ</h4><p>Settings, backup, practices, FAQ.</p><a href="#ir-settings" data-goto="ir-settings">Settings → FAQ</a></article>
+<article class="path-card"><h4>Design and loop</h4><p>Why it is shaped this way; how the three plugins connect.</p><a href="#ir-design" data-goto="ir-design">Philosophy → Learning loop and integrations</a></article>
+<article class="path-card"><h4>15-minute start</h4><p>Open the calendar and add your first link.</p><a href="#ir-intro" data-goto="ir-intro">Intro → Add reading points</a></article>
+<article class="path-card"><h4>Daily pace</h4><p>Calendar, scheduling, paragraph workbench.</p><a href="#ir-calendar" data-goto="ir-calendar">Calendar → Scheduling</a></article>
+<article class="path-card"><h4>Data and FAQ</h4><p>Settings, backup, practices, and common questions.</p><a href="#ir-settings" data-goto="ir-settings">Settings → FAQ</a></article>
 </div>
-<p><strong>Ir-00</strong> design plus <strong>learning loop & integrations</strong> (Weave / built-ins / community); <strong>Ir-01</strong> intro / add / import; <strong>Ir-02</strong> calendar, scheduling, resume; <strong>Ir-03</strong> settings, data, family; <strong>Ir-04</strong> practices & FAQ. Daily path: <strong>calendar + Add link</strong>.</p>""",
+<p><strong>Ir-00</strong> covers design and the learning loop; <strong>Ir-01</strong> covers intro, add, and import; <strong>Ir-02</strong> covers calendar, scheduling, resume, and the paragraph reading workbench; <strong>Ir-03</strong> covers settings, data, and the Weave family; <strong>Ir-04</strong> covers practices and FAQ. The daily path is <strong>calendar + Add link</strong>. The paragraph workbench is a premium deep-reading entry.</p>""",
     },
 }
 
@@ -1142,7 +1176,11 @@ def rename_plugin_mentions(text: str) -> str:
     )
     text = re.sub(r"(?<![A-Za-z0-9_\-])weave(?![A-Za-z0-9_\-])", "\x00WEAVE_REVIEW\x00", text)
     for src, token in tokens:
-        restored = "Weave Reader" if src == "weave epub reader" else src
+        # Display name is Weave Reader (multi-format); never restore the old "EPUB" product name.
+        if token in ("\x00EPUB_READER\x00", "\x00epub_reader\x00"):
+            restored = "Weave Reader" if token == "\x00EPUB_READER\x00" else "weave reader"
+        else:
+            restored = src
         text = text.replace(token, restored)
     text = re.sub(r"(Weave Review)(?=[\u4e00-\u9fff])", r"\1 ", text)
     text = re.sub(r"(?<=[\u4e00-\u9fff])(Weave Review)", r" \1", text)
@@ -1182,11 +1220,9 @@ def copy_sources() -> None:
 
 
 def english_lead(item: dict, zh_lead: str) -> str:
+    """Prefer explicit lead_en; otherwise leave empty until English md supplies a lead."""
     if item.get("lead_en"):
         return item["lead_en"]
-    en_title = item.get("title", {}).get("en", "")
-    if en_title:
-        return f"Step-by-step guide to {en_title}."
     return zh_lead
 
 
@@ -1207,7 +1243,10 @@ def append_catalog(
             md = rename_plugin_mentions(md)
             path.write_text(md, encoding="utf-8", newline="\n")
         lead, body = convert_markdown(md)
-        lead_obj = {"zh": lead, "en": english_lead(item, lead)}
+        lead_obj = {
+            "zh": item.get("lead_zh") or lead,
+            "en": english_lead(item, lead),
+        }
         body_obj: dict[str, str] = {"zh": body}
         if md_en_dir is not None:
             en_path = md_en_dir / item["file"]

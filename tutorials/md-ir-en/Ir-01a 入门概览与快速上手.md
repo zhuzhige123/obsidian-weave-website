@@ -1,26 +1,30 @@
-Weave Incremental Reading is a standalone incremental-reading controller: turn Markdown, block refs, PDF, Canvas, web, and EPUB into schedulable, resumable reading points, driven by topics and a calendar. It does not require Weave Review.
+## Weave Incremental Reading turns scattered materials into schedulable, resumable reading points, then advances them with a calendar.
 
-## Three core concepts
+It is a standalone plugin. You can use it without Weave Review. Combine it with Weave Reader or Weave Review when you need them.
+
+### Three core concepts
 | Concept | Meaning |
 |---------|---------|
-| **Reading point** | One reading task with source tracing; jump back to the original location from the queue. |
-| **Topic (`.irdeck`)** | A container for reading points, stored as a topic file in your vault. |
-| **Incremental reading calendar** | Main view: browse pending, scheduled, and overdue items by date. |
+| **Reading point** | One to-read task with source tracing; open it to jump back. |
+| **Topic (`.irdeck`)** | A container for points, stored as a topic file in the vault. |
+| **Incremental reading calendar** | The main UI: pending, scheduled, and overdue items by date. |
 
-## Five-minute start
+### Five-minute start
 1. Install and enable the plugin (Obsidian ≥ 1.8.7).
-2. Open the **incremental reading calendar** (ribbon calendar icon, or command Open incremental reading calendar).
-3. Click **“+” / Add link**: paste source → name → topic → first day → save.
-4. Open today’s item, resume at the source, mark progress; scheduling picks the next appearance.
+2. Open the `incremental reading calendar` (ribbon calendar icon, or command Open incremental reading calendar).
+3. Click `+` / `Add link`: paste a source → name it → pick a topic → set the first reading day → save.
+4. Open today’s list, resume in the source, then mark progress so the next appearance is scheduled.
 
-Prefer **Add link** for daily capture; use Import reading materials for whole documents or books.
+For daily capture, prefer `Add link`. Use `Import reading materials` when you need to split a whole document or book.
 
-## Free vs premium (summary)
-**Free:** calendar and Markdown points, topic management, basic scheduling and resume, Add link, Markdown split import, continuous reading, Markdown focused reading, data management.
+### Free and premium (summary)
+**Free includes:** calendar and Markdown reading points, topic management, basic scheduling and resume, Add link, Markdown split import, Markdown focus reading, data management, Analytics · activity trend.
 
-**Premium:** PDF/EPUB chapter import, folder subscription, deep scheduling customization and interleaving, analytics, reading timer, calendar background wall, associated notes, and more. Tag groups are still being improved—do not rely on them yet.
+**Premium includes:** continuous reading, bulk actions, calendar list options; PDF/EPUB chapter import, folder subscription; paragraph reading workbench and random roam; load & deferral, interleaved learning; analytics beyond activity trend, reading timer, associated notes, and more. Tag groups are still being improved—do not rely on them as the daily path.
 
-If Weave Review is activated, this plugin can inherit that license. Standalone activation: Settings → Weave Incremental Reading → License.
+If Weave Review is already activated, this plugin can inherit the license. You can also activate under `Settings` → `Weave Incremental Reading` → `License`.
 
-## Data and privacy (summary)
-Points, topics, and schedules stay in the local vault by default. The plugin does not actively upload note bodies. Uninstall does not auto-delete `.irdeck` data.
+### Data and privacy (summary)
+Reading points, topics, and schedules stay in your local vault by default. The plugin does not upload note bodies. Uninstalling does not auto-delete existing `.irdeck` data.
+
+For folders and backups, see `Ir-03b 数据与维护`.

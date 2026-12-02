@@ -1,5 +1,8 @@
 .local/
 scripts/.changelog-cache/
+# Local-only admin UI mirror (canonical UI lives in weave prototypes/)
+admin-release-hub/
+
 
 index.legacy.html
 
@@ -13,3 +16,7 @@ assets/brand/_check_grain.py
 _serve_preview.cmd
 _git_*.cmd
 _patch_*.py
+
+__pycache__/
+*.pyc
+
