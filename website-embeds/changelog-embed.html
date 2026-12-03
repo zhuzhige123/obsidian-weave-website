@@ -1831,9 +1831,26 @@
             github: "https://github.com/zhuzhige123/obsidian-weave-reader/releases",
             entries: [
               {
+                version: "1.1.13",
+                date: "2026-12-03",
+                latest: true,
+                groups: [
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：书架「继续阅读」按钮改为扁平无凸起样式，去掉边框与阴影",
+                      ],
+                      en: [
+                        "Changed: Bookshelf “Continue reading” button is now flat—no raised border or shadow",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "1.1.12",
                 date: "2026-12-02",
-                latest: true,
                 groups: [
                   {
                     type: "fixed",
@@ -3226,9 +3243,49 @@
             github: "https://github.com/zhuzhige123/Obsidian-Weave-incremental-reading/releases",
             entries: [
               {
+                version: "0.7.2",
+                date: "2026-12-03",
+                latest: true,
+                groups: [
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：导入阅读材料时，预览列表每行显示「处理中 / 已完成」等状态，可逐条跟进进度，不再只有底部「导入中…」",
+                        "优化：EPUB / PDF 批量导入改为合并写盘，近千阅读点可在约一分钟内新建完成（此前逐条写入可达数十分钟）",
+                      ],
+                      en: [
+                        "Improved: Material import preview now shows per-row status (processing / done) so you can follow progress item by item, not only a footer “Importing…” message",
+                        "Improved: EPUB / PDF batch import writes in bulk, so nearly a thousand reading points can be created in about a minute (previously per-item writes could take tens of minutes)",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "0.7.1",
+                date: "2026-12-03",
+                groups: [
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：从阅读器选中文本添加到专题后，阅读点会立即出现在月历材料列表与检索中，无需再靠移除其他项触发刷新",
+                        "修复：EPUB 阅读点首次排期日写入失败（`nextRepDate` 被保留旧值），导致新点进不了 due 索引的问题",
+                        "修复：添加阅读点后的日程投影刷新不再被「完成阅读点后的 L1 保护窗」静默挡住",
+                      ],
+                      en: [
+                        "Fixed: Reading points added from the reader selection into a topic now show up immediately in the calendar materials list and search, without needing to remove another item to force a refresh",
+                        "Fixed: EPUB reading points no longer keep a zero first due date (`nextRepDate`), which previously kept them out of the due index",
+                        "Fixed: After adding a reading point, calendar projection refresh is no longer silently blocked by the post-completion L1 protection window",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "0.7.0",
                 date: "2026-12-02",
-                latest: true,
                 groups: [
                   {
                     type: "improved",
