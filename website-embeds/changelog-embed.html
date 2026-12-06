@@ -687,9 +687,113 @@
             github: "https://github.com/zhuzhige123/obsidian---Weave/releases",
             entries: [
               {
+                version: "1.3.4",
+                date: "2026-12-06",
+                latest: true,
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：卡片管理网格视图按题型预览（问答 / 挖空 / 选择题），与记忆学习预览同一套渲染",
+                        "新增：网格卡片右上角「显示答案 / 折叠答案」切换，默认折叠",
+                        "新增：网格卡片右键菜单「多选」，用于进入批量选择",
+                      ],
+                      en: [
+                        "Added: Card Management grid preview renders by question type (Q&A / cloze / multiple choice), reusing the same preview as Memory Study",
+                        "Added: Show answer / hide answer toggle on the grid card toolbar; answers stay collapsed by default",
+                        "Added: Multi-select item in the grid card context menu for batch selection",
+                      ],
+                    }
+                  },
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：网格题型预览改为管理态紧凑样式，选项为圆角条与圆形字母圈",
+                        "优化：选择题在网格中可点选；单选点选后自动显示答案",
+                      ],
+                      en: [
+                        "Improved: Grid question-type preview uses a compact management style, with pill option rows and circular letter badges",
+                        "Improved: Choice options are clickable in the grid; single-choice selection reveals the answer automatically",
+                      ],
+                    }
+                  },
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：桌面端单击网格卡片不再选中，避免与点选项、翻面冲突；进入多选后再单击可切换选中",
+                      ],
+                      en: [
+                        "Changed: On desktop, a single click no longer selects a grid card, so it does not fight option clicks or answer reveal; after multi-select starts, clicks toggle selection again",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：问答题显示答案后，正反面之间使用与学习界面一致的分隔线，并跟随主题",
+                        "修复：网格选择题不再显示「已选 N 项」提示",
+                        "修复：部分主题下主界面边缘与内容区底色不一致",
+                        "修复：挖空题在网格卡片中内容区与卡面边框区域色差",
+                      ],
+                      en: [
+                        "Fixed: When a Q&A answer is shown, the front/back divider matches the study view and follows the theme",
+                        "Fixed: Grid multiple-choice cards no longer show the “N selected” hint",
+                        "Fixed: In some themes, the main view edge no longer mismatches the content background",
+                        "Fixed: Cloze cards in the grid no longer show a color mismatch between the content area and the card frame",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.3.3",
+                date: "2026-12-05",
+                groups: [
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：AI 对话输入框边框更清晰，接近常见对话工具的圆角描边",
+                        "优化：对话输入区默认约三行高度，内容变长时可继续增高",
+                        "优化：阅读器「按章节出题」改为短意图加材料附件，不再把整章正文塞进气泡",
+                        "优化：对话助手头像改为机器人图标",
+                        "优化：卡片管理置于 Obsidian 侧栏或顶栏偏窄时，搜索先显示为图标，点击后再展开",
+                      ],
+                      en: [
+                        "Improved: AI chat composer border is clearer, closer to the familiar rounded outline of common chat tools",
+                        "Improved: Chat input defaults to about three lines tall and can grow as the draft gets longer",
+                        "Improved: Reader “quiz this chapter” now sends a short intent plus attached material instead of dumping the full chapter into the chat bubble",
+                        "Improved: Assistant avatar in chat uses a robot icon",
+                        "Improved: In Card Management, when Weave sits in the Obsidian sidebar or the toolbar is narrow, search collapses to an icon and expands on click",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：重新进入 AI 对话后模型选择会恢复上次使用的模型，不再总是回到默认",
+                        "修复：阅读器章节出题被误判为写笔记并调用创建笔记工具；现会走制卡流程",
+                        "修复：待批准工具不再额外浮出一条盖住输入框的底栏，只保留气泡内的确认操作",
+                        "修复：对话页顶部与输入区旁不再重复显示额度消耗圆形徽章，只保留输入区旁一处",
+                      ],
+                      en: [
+                        "Fixed: Reopening AI chat restores the last used model instead of always falling back to the default",
+                        "Fixed: Reader chapter quiz was misread as a note-writing request and called the create-note tool; it now follows the card-making flow",
+                        "Fixed: Pending tool approval no longer shows an extra bottom bar that covered the input; confirm actions stay in the message bubble",
+                        "Fixed: Duplicate token-usage badges no longer appear in both the top bar and beside the input; only the composer badge remains",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "1.3.2",
                 date: "2026-12-02",
-                latest: true,
                 groups: [
                   {
                     type: "fixed",
@@ -1831,9 +1935,125 @@
             github: "https://github.com/zhuzhige123/obsidian-weave-reader/releases",
             entries: [
               {
+                version: "1.1.17",
+                date: "2026-12-05",
+                latest: true,
+                groups: [
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：同章有多条相近或同位置高亮时，章节旁高亮标记条刷新不再导致阅读器崩溃",
+                      ],
+                      en: [
+                        "Fixed: The chapter highlight marker rail no longer crashes the reader when multiple nearby or same-position highlights refresh in the same chapter",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.1.16",
+                date: "2026-12-05",
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：打包迁移本书（独立高级功能，首次使用起 3 天限时体验）：可选导出文件夹、是否包含书籍副本、章节正文（高亮批注为脚注）或摘录笔记汇总、摘录模板、合并为一个 MD 或按章分多个 MD；导出结果分为「正文」「附件」两层，按章分文件时不另建章节文件夹",
+                        "新增：打包迁移支持勾选写入 Markdown 的 YAML 笔记属性（title / book / author / we_source），默认开启章节溯源链接",
+                        "新增：导出菜单支持将当前章节导出为 Markdown（高亮正文，批注转为脚注）；高级导出 Markdown 同步提供首次使用起 3 天限时体验",
+                      ],
+                      en: [
+                        "Added: Pack book for migration (separate premium feature with a 3-day trial from first use): choose export folder, optional book copy, chapter body with highlight footnotes or excerpt-notes summary, excerpt template, single MD or per-chapter MDs; output uses Content / Attachments folders without per-chapter parent folders",
+                        "Added: Pack migration can toggle YAML note properties written to Markdown (title / book / author / we_source), with chapter source links on by default",
+                        "Added: Export menu can export the current chapter to Markdown with highlights in the body and annotations as footnotes; Advanced Markdown export also gets a 3-day trial from first use",
+                      ],
+                    }
+                  },
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：打包迁移的摘录格式列表与设置中的导出笔记模板一致，并提供「管理模板」入口",
+                      ],
+                      en: [
+                        "Improved: Pack migration’s excerpt-format list matches export-note templates from settings, with a Manage templates entry",
+                      ],
+                    }
+                  },
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：打包迁移在高级功能清单中单独列出，不再并入「高级导出 Markdown」",
+                      ],
+                      en: [
+                        "Changed: Pack migration is listed as its own premium feature instead of being folded into Advanced Markdown export",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：在授权激活界面打开「分享兑换激活码」时，弹窗不再被挡在闸门背后",
+                      ],
+                      en: [
+                        "Fixed: The share-and-redeem activation-code dialog no longer opens behind the license activation gate",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.1.15",
+                date: "2026-12-03",
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：双页 / 单页阅读模式下显示侧边高亮标记聚合条，范围为当前章节",
+                      ],
+                      en: [
+                        "Added: In single- and dual-page reading modes, show a side highlight marker rail scoped to the current chapter",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：最后阅读位置标记会在任意界面都显示的问题",
+                      ],
+                      en: [
+                        "Fixed: Last-reading-position marker no longer appears on unrelated interfaces",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.1.14",
+                date: "2026-12-03",
+                groups: [
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：移除侧边栏中的热力图",
+                      ],
+                      en: [
+                        "Changed: Removed the heatmap from the sidebar",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "1.1.13",
                 date: "2026-12-03",
-                latest: true,
                 groups: [
                   {
                     type: "changed",
@@ -3243,9 +3463,81 @@
             github: "https://github.com/zhuzhige123/Obsidian-Weave-incremental-reading/releases",
             entries: [
               {
+                version: "0.7.3",
+                date: "2026-12-04",
+                latest: true,
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：设置下次复习时间改用与 Weave Todo 一致的浮动月历与时分步进器，点选日期即可写入，并可继续调整时间",
+                        "新增：材料列表可在「按知识树分组」与「到期队列」之间切换，按来源 / 父子结构展开相关阅读点（无需高级授权）",
+                      ],
+                      en: [
+                        "Added: “Set next review time” now uses the same floating month calendar and hour/minute steppers as Weave Todo; picking a day writes immediately, and you can keep adjusting the time",
+                        "Added: Materials list can switch between “Group by knowledge tree” and “Due queue” to expand related points by source / parent–child structure (no premium required)",
+                      ],
+                    }
+                  },
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：导入阅读材料时，预览列表逐条显示「等待中 / 处理中 / 已完成 / 已跳过」等状态，并可跟进当前 / 总数进度",
+                        "优化：EPUB / PDF 批量导入改为合并写盘，大批量新建阅读点显著更快",
+                        "优化：插件内教程同步当前产品：Weave Reader / Weave Review 命名、知识树分组与到期队列、段落工作台说明，并修正「通用」「标签组」等设置路径",
+                        "优化：教程去掉已下线的加工流 / 阅读清单表述",
+                        "优化：列表「按知识树分组 / 到期队列」等菜单文案补齐本地化，避免界面露出翻译键名",
+                      ],
+                      en: [
+                        "Improved: Material import preview shows per-row status (waiting / processing / done / skipped) with current / total progress",
+                        "Improved: EPUB / PDF batch import writes in bulk, so creating large batches of reading points is much faster",
+                        "Improved: In-plugin tutorial matches current product naming (Weave Reader / Weave Review), knowledge-tree grouping vs due queue, paragraph workbench, and current settings paths such as General / Tag groups",
+                        "Improved: Tutorial no longer mentions retired processing / reading-list modes",
+                        "Improved: Menu labels such as “Group by knowledge tree” / “Due queue” are fully localized so raw translation keys no longer appear in the UI",
+                      ],
+                    }
+                  },
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：移除文档关联阅读计时器（含材料行计时、日历底部计时条及相关高级入口）",
+                        "调整：高级功能不再提供「阅读计时器」「连续阅读」；月历不再出现「继续阅读建议」入口",
+                        "调整：阅读点信息中不再展示累计阅读时长",
+                        "调整：分析总览、材料构成与产出相关视图不再展示阅读小时 / 按时长构成 / 产出每小时等指标",
+                        "调整：监测摘要不再包含日均阅读分钟，仅保留安排、完成与决策闭环等指标",
+                        "调整：调度负载估算不再依据历史阅读时长，改为稳定默认分钟；投入加成改为按展示次数计算",
+                        "调整：知识树模式下，材料列表不再显示子阅读点完成度百分比徽章",
+                      ],
+                      en: [
+                        "Changed: Removed the document-linked reading timer (row timers, calendar footer timer, and related premium entry)",
+                        "Changed: Premium no longer lists “Reading timer” or “Continuous reading”; the calendar no longer shows the “Continue reading suggestions” entry",
+                        "Changed: Reading-point info no longer shows cumulative reading duration",
+                        "Changed: Analytics overview, material-type, and outcome views no longer show reading-hours / hours-share / outcomes-per-hour metrics",
+                        "Changed: Monitoring summary no longer includes daily reading minutes; it keeps scheduling, completion, and decision-loop metrics",
+                        "Changed: Schedule load estimates no longer use historical reading duration and use a stable default instead; engage boost is based on impression count",
+                        "Changed: In knowledge-tree mode, the materials list no longer shows child completion-percentage badges",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：材料列表分组切换相关文案在重新生成语言包后可正确显示，不再直接露出 i18n 键名",
+                      ],
+                      en: [
+                        "Fixed: Materials-list grouping labels display correctly after locale regeneration instead of showing raw i18n keys",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "0.7.2",
                 date: "2026-12-03",
-                latest: true,
                 groups: [
                   {
                     type: "improved",
