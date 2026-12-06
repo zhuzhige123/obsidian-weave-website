@@ -1935,9 +1935,50 @@
             github: "https://github.com/zhuzhige123/obsidian-weave-reader/releases",
             entries: [
               {
+                version: "1.1.18",
+                date: "2026-12-06",
+                latest: true,
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：想法模态窗支持拖拽边角自由调节宽高，尺寸会记住，设置中可恢复默认",
+                      ],
+                      en: [
+                        "Added: The thought modal can be freely resized by dragging its edges and corners; the size is remembered and can be reset in settings",
+                      ],
+                    }
+                  },
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：想法模态窗原文与想法编辑字号均为 Obsidian 正文字号的 85%",
+                      ],
+                      en: [
+                        "Changed: Thought modal quote and editor text size is 85% of Obsidian’s note body font size",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：多行高亮打开想法窗时，窗口不再盖住高亮的第一行（按整段高亮避让并锚定朝向边）",
+                        "修复：拖拽调节想法窗尺寸时不再被设置同步冲掉，可正常缩放并持久化",
+                      ],
+                      en: [
+                        "Fixed: Opening the thought modal on a multi-line highlight no longer covers the first highlighted line (clears the full highlight block and anchors to the facing edge)",
+                        "Fixed: Resizing the thought modal is no longer wiped by settings sync, so size changes stick and persist",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "1.1.17",
                 date: "2026-12-05",
-                latest: true,
                 groups: [
                   {
                     type: "fixed",
