@@ -687,9 +687,71 @@
             github: "https://github.com/zhuzhige123/obsidian---Weave/releases",
             entries: [
               {
+                version: "1.3.5",
+                date: "2026-12-07",
+                latest: true,
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：卡片管理顶栏「问题检查」，可勾选重复正文、重复 ID、空内容、缺正反面、缺源文档、孤儿卡后一键筛选",
+                        "新增：表格「问题」列显示质量标记；点击标记可筛选同组卡片，重复 ID 会附带冲突文件路径",
+                        "新增：记忆牌组优先级改为 P1–P10（P1 最高、默认 P10），列表按优先级排序，菜单用滑动轴设置",
+                        "新增：设置中可开关「显示牌组优先级」；关闭后隐藏列表序号与菜单入口，已保存的优先级仍保留",
+                      ],
+                      en: [
+                        "Added: Card Management toolbar Issue Check with selectable scans for duplicate content, duplicate IDs, empty content, missing front/back, missing source, and orphan cards",
+                        "Added: Table Issues column with quality markers; click a marker to filter peers, and duplicate IDs show conflicting file paths",
+                        "Added: Memory deck priority uses P1–P10 (P1 highest, default P10), with list sorting by priority and a slider in the menu",
+                        "Added: A settings toggle for Show deck priority; when off, list badges and the priority menu action are hidden, while saved values remain",
+                      ],
+                    }
+                  },
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：图片遮罩编辑器改为原生标题栏，工具栏置于标题下方并采用扁平样式",
+                        "优化：编辑预览中将图片遮罩原始注释折叠为简短占位文案，点击可查看或编辑",
+                      ],
+                      en: [
+                        "Improved: The image mask editor uses the native title bar, with a flat toolbar placed under the title",
+                        "Improved: In edit preview, raw image-mask comments fold into a short placeholder; click to view or edit",
+                      ],
+                    }
+                  },
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：数据管理不再提供「重复卡片」内容检查；同类问题改到卡片管理「问题检查」人工处理",
+                        "调整：图片遮罩编辑器移除提示条与设置入口，灵敏度改到工具栏；删光遮罩后可保存以清理笔记数据",
+                        "调整：牌组优先级不再使用高 / 中 / 低与列表底色；树状图仅顶层牌组在左侧显示 P 序号",
+                      ],
+                      en: [
+                        "Changed: Data Management no longer offers the Duplicate Cards content check; review those issues in Card Management Issue Check instead",
+                        "Changed: The image mask editor drops the hint bar and settings entry, moves sensitivity into the toolbar, and lets you save after clearing all masks to remove note data",
+                        "Changed: Deck priority no longer uses high / medium / low or list background colors; the tree shows a left P badge on top-level decks only",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：清除全部图片遮罩并保存后，编辑预览中的遮罩会立即消失",
+                      ],
+                      en: [
+                        "Fixed: After clearing all image masks and saving, masks disappear immediately in edit preview",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "1.3.4",
                 date: "2026-12-06",
-                latest: true,
                 groups: [
                   {
                     type: "added",
