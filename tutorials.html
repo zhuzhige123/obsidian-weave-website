@@ -32,8 +32,10 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="assets/brand/favicon-48.png" />
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
-  <!-- Complete CJK sans: incomplete decorative Song fonts cause single-glyph “bold” fallback. -->
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Complete CJK sans for long-form scanning. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root, html[data-theme="dark"] {
       --bg: #1e1e1e;
@@ -701,7 +703,7 @@
       margin-top: 0.08rem;
       color: var(--text-faint);
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 0.02em;
     }
     .tag-result-item.is-current .code {
@@ -938,7 +940,7 @@
       margin: 0 0 0.75rem;
       color: var(--text-faint);
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -975,7 +977,7 @@
     .path-card h4 {
       margin: 0 0 0.35rem;
       font-size: 0.95rem;
-      font-weight: 700;
+      font-weight: 600;
     }
     .path-card p {
       margin: 0 0 0.65rem;
@@ -1337,7 +1339,7 @@
         if (list.length) openTutorial(list[0].id, true);
         else renderSidebar();
         if (isEmbed() && window.parent !== window) {
-          window.parent.postMessage({ type: "weave-plugin-changed", plugin: plugin }, "*");
+          window.parent.postMessage({ type: "weave-plugin-changed", plugin: plugin }, location.origin);
         }
       }
 
@@ -1676,7 +1678,7 @@
           currentPlugin = doc.plugin;
           syncPluginNavUI();
           if (isEmbed() && window.parent !== window) {
-            window.parent.postMessage({ type: "weave-plugin-changed", plugin: currentPlugin }, "*");
+            window.parent.postMessage({ type: "weave-plugin-changed", plugin: currentPlugin }, location.origin);
           }
         }
         document.getElementById("docTitle").textContent = localizedField(doc, "title");
@@ -1775,15 +1777,19 @@
           e.stopPropagation();
         });
       }
+      function isTrustedParentMessage(e) {
+        if (e.origin !== location.origin) return false;
+        if (!isEmbed() || window.parent === window) return false;
+        return e.source === window.parent;
+      }
       window.addEventListener("message", function (e) {
-        if (!e.data) return;
+        if (!e.data || !isTrustedParentMessage(e)) return;
         if (e.data.type === "weave-set-plugin") {
           switchPlugin(e.data.plugin);
           return;
         }
         if (e.data.type === "weave-set-theme") {
-          var theme = isEmbed() ? "light" : (e.data.theme === "light" ? "light" : "dark");
-          applyTheme(theme, { animate: false, notifyParent: false });
+          applyTheme("light", { animate: false, notifyParent: false });
           return;
         }
         if (e.data.type === "weave-set-lang") {

@@ -34,17 +34,13 @@
   <link rel="canonical" href="https://obsidian-weave.xyz/privacy.html" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png" />
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    @font-face {
-      font-family: "JingHuaOldSong";
-      src: url("fonts/KingHwaOldSong.woff2") format("woff2"), local("京华老宋体"), local("KingHwaOldSong");
-      font-weight: 400 700;
-      font-style: normal;
-      font-display: swap;
-    }
     :root, html[data-theme="dark"] {
       --bg: #1e1e1e; --bg-elev: #252525; --text: #dadada; --text-muted: #999; --text-faint: #7a7a7a;
-      --border: rgba(255,255,255,.08); --accent: #a68cf5; --font: "JingHuaOldSong","京华老宋体","Songti SC","Noto Serif SC",serif;
+      --border: rgba(255,255,255,.08); --accent: #a68cf5; --font: "Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
       --max: 760px; --nav-h: 64px;
     }
     html[data-theme="light"] {
@@ -67,7 +63,7 @@
       align-items: center;
       gap: 0.5rem;
       color: var(--text);
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: .04em;
     }
     .brand-mark {

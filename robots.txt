@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /prototypes/
+Disallow: /uploads/
+Disallow: /sponsors-anon-avatar-prototype.html
+Disallow: /sponsors-anon-emoji-prototype.html
+Disallow: /index.legacy.html
 
 Sitemap: https://obsidian-weave.xyz/sitemap.xml
