@@ -52,7 +52,7 @@ The sidebar TOC moves you by chapter.
 
 1. Adjust layout and typography-related options (as shown in the app).
 2. Font, size, and background follow Obsidian theme and appearance settings—the plugin does not ship its own skin.
-3. Advanced users can enable **Regular reading translucency gradient** for chapter atmosphere; see `Er-03a 段落阅读与沉浸式全屏`.
+3. Advanced users can enable the **Paragraph reading ruler** (in-layout paragraph focus, with a 3-day trial) or **Regular reading translucency gradient**; see `Er-03a 段落阅读与沉浸式全屏`.
 
 ## 8. Other Sidebar Entries
 The same sidebar can switch to the bookshelf or excerpt timeline without closing the book.

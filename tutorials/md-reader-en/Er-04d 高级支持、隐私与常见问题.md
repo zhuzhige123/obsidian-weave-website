@@ -16,7 +16,7 @@ The free tier covers everyday reading, five-color highlights, thoughts, excerpt 
 4. Content-area home **Stats**, bookshelf activity heatmap (some capabilities may be time-limited or trial).
 5. Reading progress scale (dock / hairline, chapter nodes, resume pin; see `Er-03i`; may be time-limited).
 6. Precise bidirectional tracing.
-7. Regular reading translucency gradient, paragraph reading, immersive fullscreen.
+7. Regular reading translucency gradient, paragraph reading ruler (3-day trial from first use), paragraph reading mode (planned deprecation), immersive fullscreen.
 8. Body vocabulary marking, Pomodoro focus timer, remaining reading-time estimate (see `Er-03f` / `Er-03g`).
 9. Reading plan (TOC → Important schedule task lines; see `Er-03h`).
 10. Illustration marker highlight stroke (classic rectangle stays free).

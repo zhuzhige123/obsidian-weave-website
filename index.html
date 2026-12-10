@@ -2330,7 +2330,7 @@
           "suite.reader.b1": "多格式阅读、排版与书架主页",
           "suite.reader.b2": "高亮摘录、双向溯源与正文回显",
           "suite.reader.b3": "书签、阅读计划与进度刻度条",
-          "suite.reader.b4": "生词、番茄、段落阅读与公开 API",
+          "suite.reader.b4": "生词、番茄、段落阅读尺与公开 API",
           "suite.review.tag": "FSRS 间隔复习与制卡，答案能回到语境。",
           "suite.review.b1": "FSRS6 复习与多种题型",
           "suite.review.b2": "Markdown 制卡与多来源溯源",
@@ -2431,7 +2431,7 @@
           "suite.reader.b1": "Multi-format reading, typography, and shelf home",
           "suite.reader.b2": "Highlights, two-way tracing, and in-body echo",
           "suite.reader.b3": "Bookmarks, reading plans, and progress scale",
-          "suite.reader.b4": "Vocabulary, focus timer, paragraph mode, public API",
+          "suite.reader.b4": "Vocabulary, focus timer, paragraph reading ruler, public API",
           "suite.review.tag": "FSRS spaced review and card-making that returns to context.",
           "suite.review.b1": "FSRS6 review and multiple card types",
           "suite.review.b2": "Markdown card creation with multi-source tracing",
@@ -2624,9 +2624,10 @@
                 { text: { zh: "导入、封面、进度、搜索筛选与阅读状态", en: "Import, covers, progress, search/filter, status" }, tiers: ["basic"] },
                 { text: { zh: "内容区书架主页（书架 / 笔记）", en: "Main-area shelf homepage (Shelf / Notes)" }, tiers: ["basic"] },
                 { text: { zh: "多视图（跟随位置 / 阅读月历 / 卡片网格）与摘录统计", en: "Multi-view (follow / calendar / grid) and excerpt stats" }, tiers: ["basic"] },
-                { text: { zh: "主页「统计」（最爱书、画像、完成足迹与阅读足迹）", en: "Homepage Stats (favorite, profile, finish & reading footprint)" }, tiers: ["pro", "trial"] },
-                { text: { zh: "书架书单（含设为主页）、横幅卡片与仅看封面", en: "Playlists (set as home), banner cards, covers-only wall" }, tiers: ["pro"] },
-                { text: { zh: "活动热力（阅读 / 摘录 / 番茄；7 天试用）", en: "Activity heatmap (reading / excerpts / focus; 7-day trial)" }, tiers: ["pro", "trial"] }
+                { text: { zh: "主页「统计」（最爱书、画像、完成足迹与阅读足迹；限时开放）", en: "Homepage Stats (favorite, profile, finish & reading footprint; limited-time open)" }, tiers: ["pro", "trial"] },
+                { text: { zh: "书架书单（含设为主页）", en: "Bookshelf playlists (set as home)" }, tiers: ["pro"] },
+                { text: { zh: "横幅卡片与仅看封面（3 天试用）", en: "Banner cards and covers-only wall (3-day trial)" }, tiers: ["pro", "trial"] },
+                { text: { zh: "活动热力（阅读 / 摘录 / 番茄；3 天试用）", en: "Activity heatmap (reading / excerpts / focus; 3-day trial)" }, tiers: ["pro", "trial"] }
               ]
             },
             {
@@ -2636,9 +2637,10 @@
                 { text: { zh: "下划线 / 删除线 / 波浪线等样式标注", en: "Underline / strikethrough / wavy underline styles" }, tiers: ["basic"] },
                 { text: { zh: "自动摘录、截图摘录（可翻页续截）与卡片列表汇总", en: "Auto / screenshot excerpts and card list summary" }, tiers: ["basic"] },
                 { text: { zh: "摘录批量选择、导出、删除；双向溯源与脚注浮窗", en: "Batch select/export/delete; two-way tracing & footnote preview" }, tiers: ["basic"] },
-                { text: { zh: "插画级荧光笔笔触（水彩填色与浓淡）", en: "Illustration marker stroke (watercolor fill & intensity)" }, tiers: ["pro"] },
-                { text: { zh: "当前书摘录时间线（按日浏览；7 天试用）", en: "Current-book excerpt timeline (7-day trial)" }, tiers: ["pro", "trial"] },
-                { text: { zh: "行内摘录回显与全书架摘录时间线", en: "Inline excerpt echo and library-wide excerpt timeline" }, tiers: ["pro"] }
+                { text: { zh: "插画级荧光笔笔触（水彩填色与浓淡；3 天试用）", en: "Illustration marker stroke (watercolor fill & intensity; 3-day trial)" }, tiers: ["pro", "trial"] },
+                { text: { zh: "当前书摘录时间线（按日浏览；3 天试用）", en: "Current-book excerpt timeline (3-day trial)" }, tiers: ["pro", "trial"] },
+                { text: { zh: "行内摘录回显", en: "Inline excerpt echo" }, tiers: ["pro"] },
+                { text: { zh: "全书架摘录时间线（3 天试用）", en: "Library-wide excerpt timeline (3-day trial)" }, tiers: ["pro", "trial"] }
               ]
             },
             {
@@ -2646,7 +2648,8 @@
               items: [
                 { text: { zh: "当前页书签、书签目录与书签列表跳转", en: "Page bookmarks, bookmark folders, and list navigation" }, tiers: ["basic"] },
                 { text: { zh: "参考阅读点（记录 / 更新 / 跳转）", en: "Reading reference points (record / update / jump)" }, tiers: ["basic"] },
-                { text: { zh: "阅读进度刻度条（章节节点、接着读标记）", en: "Progress scale (chapter nodes, resume pin)" }, tiers: ["pro", "trial"] },
+                { text: { zh: "阅读进度刻度条（章节节点、接着读标记；限时开放）", en: "Progress scale (chapter nodes, resume pin; limited-time open)" }, tiers: ["pro", "trial"] },
+                { text: { zh: "侧边高亮标记（本章；3 天试用）", en: "Chapter side highlight markers (3-day trial)" }, tiers: ["pro", "trial"] },
                 { text: { zh: "目录侧栏全书地图密度条与章节标记", en: "TOC book-map density bar and chapter marks" }, tiers: ["pro"] },
                 { text: { zh: "阅读计划（生成 Weave 重要日程任务）", en: "Reading plan (tasks for Weave Important Schedule)" }, tiers: ["pro"] }
               ]
@@ -2655,7 +2658,8 @@
               title: { zh: "进阶阅读", en: "Advanced reading" },
               items: [
                 { text: { zh: "常规阅读透光渐变", en: "Reading background glow" }, tiers: ["pro"] },
-                { text: { zh: "段落阅读模式与沉浸式全屏", en: "Paragraph reading mode and immersive fullscreen" }, tiers: ["pro"] },
+                { text: { zh: "段落阅读尺（原书版式按段聚焦；3 天试用）", en: "Paragraph reading ruler (in-layout focus; 3-day trial)" }, tiers: ["pro", "trial"] },
+                { text: { zh: "段落阅读模式（抽出式；拟定弃用）与沉浸式全屏", en: "Extract-style paragraph mode (planned deprecation) and immersive fullscreen" }, tiers: ["pro"] },
                 { text: { zh: "剩余阅读时长估算（本章 / 全书）", en: "Remaining reading time (chapter / book)" }, tiers: ["pro"] },
                 { text: { zh: "生词标注（正文标注、双击查词、加入生词本）", en: "Vocabulary marking (in-text, lookup, vocabulary deck)" }, tiers: ["pro"] },
                 { text: { zh: "番茄专注计时（按真实阅读时长累计）", en: "Pomodoro focus timer (real reading time)" }, tiers: ["pro"] }
@@ -2667,7 +2671,7 @@
                 { text: { zh: "书籍数据页模板与导出笔记模板 / 预设", en: "Book data page templates and excerpt export presets" }, tiers: ["basic"] },
                 { text: { zh: "导出当前章正文为 Markdown；Canvas 绑定与自动写入节点", en: "Export chapter Markdown; Canvas binding & auto nodes" }, tiers: ["basic"] },
                 { text: { zh: "公开 API（当前章 / TOC 小节正文、摘录笔记等）", en: "Public API (chapter / TOC body, excerpt notes, etc.)" }, tiers: ["basic"] },
-                { text: { zh: "高级 Markdown 导出（全书 / 本章摘录笔记、带摘录标记章节）", en: "Advanced Markdown export (book/chapter excerpts with marks)" }, tiers: ["pro"] }
+                { text: { zh: "高级 Markdown 导出与打包迁移（3 天试用）", en: "Advanced Markdown export and pack-for-migration (3-day trial)" }, tiers: ["pro", "trial"] }
               ]
             }
           ]

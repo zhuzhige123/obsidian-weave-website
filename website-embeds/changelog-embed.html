@@ -623,9 +623,48 @@
             github: "https://github.com/zhuzhige123/obsidian---Weave/releases",
             entries: [
               {
+                version: "1.3.6",
+                date: "2026-12-09",
+                latest: true,
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：牌组学习界面支持按牌组标签分组筛选，并可在插件设置中启用或关闭",
+                      ],
+                      en: [
+                        "Added: Deck study supports filtering by deck tag groups, with an on/off switch in plugin settings",
+                      ],
+                    }
+                  },
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：多界面语言文案覆盖更完整",
+                      ],
+                      en: [
+                        "Improved: Broader multi-language coverage across plugin interfaces",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：部分界面语言翻译不全",
+                      ],
+                      en: [
+                        "Fixed: Incomplete translations on some screens",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "1.3.5",
                 date: "2026-12-07",
-                latest: true,
                 groups: [
                   {
                     type: "added",
@@ -1931,9 +1970,64 @@
             github: "https://github.com/zhuzhige123/obsidian-weave-reader/releases",
             entries: [
               {
+                version: "1.2.0",
+                date: "2026-12-10",
+                latest: true,
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：段落阅读尺（高级功能 · 首次使用起 3 天体验）——在常规翻页阅读版式上压暗其余区域，一次聚焦一个可见段落（含标题、图块与引注）",
+                        "新增：支持 ↑↓ 或 J/K 按段跳转；本页末段续翻下一页 / 下一章，并从新页首段继续",
+                        "新增：阅读子菜单与左侧工具栏可开关该模式；浮窗可调节压暗强度，点外部自动折叠为锁定图标",
+                        "新增：浮窗可启用段落随机漫游，一键跳到书中任意段落继续聚焦",
+                        "新增：与抽出式段落模式互斥——开启其一会自动关闭另一",
+                      ],
+                      en: [
+                        "Added: Paragraph reading ruler (Premium · 3-day trial from first use) — stay in the normal paginated layout, dim the rest, and focus one visible paragraph at a time (including headings, figures, and citations)",
+                        "Added: Move by paragraph with ↑↓ or J/K; at the end of a page continue to the next page / chapter and resume from its first paragraph",
+                        "Added: Toggle from the reading submenu and left toolbar; adjust dim strength in the float panel, which collapses to the lock icon when you click outside",
+                        "Added: Optional paragraph random roam from the float panel, then continue focusing in place",
+                        "Added: Mutually exclusive with extract-style paragraph mode — enabling one turns the other off",
+                      ],
+                    }
+                  },
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：抽出式段落模式入口与页面以多彩胶囊标注「拟定弃用」，说明正被段落阅读尺替代；若仍喜欢可邮件反馈并详述理由",
+                        "调整：目录「标记章节」以多彩胶囊标注「拟定弃用」，计划数个版本后移除；若仍需要可邮件反馈并详述理由",
+                        "调整：高级功能限时试用统一为首次使用起 3 天",
+                      ],
+                      en: [
+                        "Changed: Extract-style paragraph mode menus and page show a colorful capsule “planned deprecation” tag, noting replacement by the paragraph reading ruler; users who still prefer it can email detailed feedback",
+                        "Changed: TOC “Mark chapter” shows a colorful capsule “planned deprecation” tag; removal is planned in a few versions, with email feedback if still needed",
+                        "Changed: Premium time-limited trials are uniformly 3 days from first use",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：抽出式段落模式正文字体、字距与行高未跟随阅读器排版设置的问题",
+                        "修复：段落模式中章节图片无法显示（裂图）的问题",
+                        "修复：段落模式在深色主题下部分文字颜色未正确适配、对比不足的问题",
+                      ],
+                      en: [
+                        "Fixed: Extract-style paragraph mode ignored reader typography settings for body font, letter spacing, and line height",
+                        "Fixed: Chapter images failed to render (broken icons) in paragraph mode",
+                        "Fixed: Some paragraph-mode text colors were not adapted for dark themes, leaving poor contrast",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "1.1.20",
                 date: "2026-12-08",
-                latest: true,
                 groups: [
                   {
                     type: "fixed",
@@ -3545,9 +3639,52 @@
             github: "https://github.com/zhuzhige123/Obsidian-Weave-incremental-reading/releases",
             entries: [
               {
+                version: "0.7.4",
+                date: "2026-12-09",
+                latest: true,
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：从选区创建阅读点时可选择回写链接格式（完整路径 / 仅文件名），并记住上次选择",
+                      ],
+                      en: [
+                        "Added: Creating a reading point from selection lets you choose the wiki-link format written back into the source (full path vs filename only), and remembers the last choice",
+                      ],
+                    }
+                  },
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：添加阅读点、选区创建、材料导入、EPUB 排程等专题选择器会记住并优先回填上次选择的专题",
+                      ],
+                      en: [
+                        "Improved: Topic pickers for add reading point, selection create, material import, and EPUB scheduling remember and prefer the last selected topic",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：订阅文件夹批量入库按完整路径自然序写入导入序列，同优先级下同文件夹成块、文件夹内章节正序",
+                        "修复：列表优先级徽章不再出现冗长浮点噪声（如 P6.199999…），统一显示为一位小数",
+                        "修复：订阅「待放出」阅读点不再显示 2099 年占位日期，改为「待放出」",
+                      ],
+                      en: [
+                        "Fixed: Folder-subscription bulk intake assigns import sequence by natural full-path order, so same-priority items stay folder-contiguous with 01/02/03 chapter order",
+                        "Fixed: Priority badges no longer show floating-point noise such as P6.199999…; values display with one decimal place",
+                        "Fixed: Subscription “pending release” reading points show “Pending release” instead of a 2099 placeholder date",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "0.7.3",
                 date: "2026-12-04",
-                latest: true,
                 groups: [
                   {
                     type: "added",
