@@ -1970,9 +1970,62 @@
             github: "https://github.com/zhuzhige123/obsidian-weave-reader/releases",
             entries: [
               {
+                version: "1.2.1",
+                date: "2026-12-12",
+                latest: true,
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：书籍数据迁移——将原隐藏文件夹中的 JSON 拆为一书一个 Markdown；避免多数同步插件与官方同步漏掉隐藏目录，也避免库中留下不便正常编辑的 JSON",
+                        "新增：迁移时可把旧版自动创建的摘录笔记合并进对应书籍数据 Markdown（手动写到笔记 / Canvas 的内容不改动）；设置中可检测并执行，也可选择写入后清理源文件",
+                        "新增：正文高亮旁的引用来源角标对接 Obsidian 页面预览 / Hover Editor——悬停预览摘录对应的 Markdown 笔记，单击打开；仅一条来源时直接预览或打开，多条来源时打开列表，并可在列表行上悬停预览",
+                        "新增：滚动阅读时，章节旁高亮标记条的色标支持同样的悬停预览来源笔记",
+                        "新增：阅读窗格菜单可切换高亮标记条为「按高亮颜色」或「按来源文档」；按来源文档时以文档标记悬停预览对应笔记",
+                        "新增：在页面预览设置中注册 Weave Reader 为悬停链接来源（默认需按修饰键触发，与 Obsidian 其它来源一致）",
+                      ],
+                      en: [
+                        "Added: Book data migration — splits the former hidden-folder JSON into one Markdown file per book, so most sync plugins and Obsidian Sync no longer miss a hidden directory, and the vault no longer keeps hard-to-edit JSON for this data",
+                        "Added: Migration can merge older auto-created excerpt notes into the matching book-data Markdown (notes / Canvas you wrote by hand are left unchanged); detect and run from settings, with an option to remove sources after a successful write",
+                        "Added: Reference badges next to body highlights work with Obsidian Page Preview / Hover Editor — hover to preview the excerpt’s Markdown note, click to open; a single source previews or opens directly, multiple sources open a list with per-row hover preview",
+                        "Added: Color ticks on the chapter highlight marker rail (scrolled reading) support the same hover preview of source notes",
+                        "Added: The reading pane menu can switch the highlight marker rail between “by highlight color” and “by source document”; in source mode, document markers hover-preview the matching notes",
+                        "Added: Registers Weave Reader as a hover-link source in Page Preview settings (modifier key required by default, same as other Obsidian sources)",
+                      ],
+                    }
+                  },
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：基础设置分组——拆出书架、功能入口与摘录、正文标注、专注番茄、阅读库数据等分区，避免新设置堆在「界面可见性」或「阅读位置」下",
+                      ],
+                      en: [
+                        "Improved: Basic settings grouping — splits bookshelf, excerpts, body marks, focus timer, and library data into their own sections so new options are not piled under “Interface visibility” or reading position",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：部分书籍版式下（如中英混排）马克笔高亮相对正文偏下、多行时漂移的问题",
+                        "修复：标记另一本书为已读时，不再丢掉先前书籍的完成时间",
+                        "修复：仍位于旧默认目录「Weave EPUB Reader」下的书籍数据页可被纳入迁移备份",
+                      ],
+                      en: [
+                        "Fixed: Marker highlights sitting too low (and drifting on multi-line ranges) in some book layouts, such as mixed Chinese/English text",
+                        "Fixed: Marking another book finished no longer drops the prior book’s completed time",
+                        "Fixed: Book-data pages still under the old default folder “Weave EPUB Reader” are included in migration backups",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "1.2.0",
                 date: "2026-12-10",
-                latest: true,
                 groups: [
                   {
                     type: "added",
