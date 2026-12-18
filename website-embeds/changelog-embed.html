@@ -623,9 +623,71 @@
             github: "https://github.com/zhuzhige123/obsidian---Weave/releases",
             entries: [
               {
+                version: "1.3.8",
+                date: "2026-12-16",
+                latest: true,
+                groups: [
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：对话制卡输入 `@` 后继续打字时，会在全库笔记中匹配，不再只搜最近改过的一小部分文件",
+                        "优化：`@` 匹配列表每行右侧新增 `+`，可快捷加入关联材料并继续多选；已添加显示为勾选",
+                      ],
+                      en: [
+                        "Improved: After typing `@` in chat card creation, continued typing searches the whole vault—not only a small set of recently edited notes",
+                        "Improved: Each `@` match row now has a `+` on the right to quickly attach materials and keep multi-selecting; attached items show a check mark",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：对话制卡顶栏误显示解析预览的源文件选择；现仅解析预览显示文件/文件夹入口",
+                      ],
+                      en: [
+                        "Fixed: The chat card-creation top bar no longer shows the parse-preview source file picker; file/folder selection appears only in Parse Preview",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.3.7",
+                date: "2026-12-16",
+                groups: [
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：高级功能入口统一走浮层激活闸门；仅插件设置中的授权面板保留嵌入式激活表单（含 AI 助手等业务页）",
+                      ],
+                      en: [
+                        "Changed: Premium feature entries now use the unified floating activation gate; only the license panel in plugin settings keeps an embedded activation form (including AI Assistant and other product pages)",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：本地已有激活记录但高级功能仍被挡住时，会误开「激活授权」窗并显示设备已激活；现改为提示重新验证，不再弹激活窗",
+                        "修复：设置里已解锁、运行时状态未同步时，功能入口会错误拦截；现会先对齐授权状态再放行",
+                        "修复：全家桶激活后，相关界面与子插件授权状态刷新不及时",
+                      ],
+                      en: [
+                        "Fixed: When a local activation record exists but premium is still locked, the activate dialog no longer opens with a “device already activated” state; you get a re-verify notice instead",
+                        "Fixed: Feature gates no longer block incorrectly when settings already unlock premium but the runtime guard was stale; state is resynced before allowing access",
+                        "Fixed: After activating a suite license, related UI and child-plugin license state refresh more reliably",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "1.3.6",
                 date: "2026-12-09",
-                latest: true,
                 groups: [
                   {
                     type: "added",
@@ -1970,9 +2032,216 @@
             github: "https://github.com/zhuzhige123/obsidian-weave-reader/releases",
             entries: [
               {
+                version: "1.2.7",
+                date: "2026-12-17",
+                latest: true,
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：可将书架书籍钉到 TODO「我的一天」（最多 2 本）；需已安装并启用 TODO",
+                        "新增：书架右键提供「钉住 / 取消钉住到我的一天」；未检测到 TODO 时不显示入口",
+                        "新增：对外 Official API 提供钉住书籍列表与打开继续阅读",
+                      ],
+                      en: [
+                        "Added: pin bookshelf books to TODO My Day (up to 2); requires TODO installed and enabled",
+                        "Added: bookshelf context menu Pin / Unpin to My Day; hidden when TODO is not detected",
+                        "Added: Official API for pinned book list and open-to-continue-reading",
+                      ],
+                    }
+                  },
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：「我的一天」书籍卡对齐书架继续阅读信息卡（胶囊标签、进度环徽章、扁平继续阅读按钮）",
+                      ],
+                      en: [
+                        "Improved: My Day book cards match the continue-reading card (capsule chips, progress ring badge, flat continue button)",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.2.6",
+                date: "2026-12-16",
+                groups: [
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：高级功能入口统一走浮层激活闸门；仅插件设置中的授权面板保留嵌入式激活表单",
+                      ],
+                      en: [
+                        "Changed: Premium feature entries now use the unified floating activation gate; only the license panel in plugin settings keeps an embedded activation form",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：本地已有激活记录但高级功能仍被挡住时，会误开「激活授权」窗并显示设备已激活；现改为提示重新验证，不再弹激活窗",
+                        "修复：设置里已解锁、运行时状态未同步时，功能入口会错误拦截；现会先对齐授权状态再放行",
+                        "修复：主插件全家桶激活后，阅读器侧授权状态刷新不及时",
+                      ],
+                      en: [
+                        "Fixed: When a local activation record exists but premium is still locked, the activate dialog no longer opens with a “device already activated” state; you get a re-verify notice instead",
+                        "Fixed: Feature gates no longer block incorrectly when settings already unlock premium but the runtime guard was stale; state is resynced before allowing access",
+                        "Fixed: After activating a suite license in Weave Review, Reader license state refreshes more reliably",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.2.5",
+                date: "2026-12-15",
+                groups: [
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：正文高亮仅有一个摘录来源时不再显示「1」角标，阅读更干净；按住 Ctrl/Cmd 悬停高亮仍可预览对应笔记",
+                      ],
+                      en: [
+                        "Improved: Single-source highlights no longer show a “1” badge, so the page stays cleaner; Ctrl/Cmd-hover on the highlight still previews the linked note",
+                      ],
+                    }
+                  },
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：来源角标改为仅在有两个及以上摘录来源时显示；多来源仍点开列表，并在列表行悬停预览",
+                      ],
+                      en: [
+                        "Changed: Source badges appear only when a highlight has two or more excerpt sources; multi-source lists and row hover preview behave as before",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.2.4",
+                date: "2026-12-15",
+                groups: [
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：保存阅读进度、钉接着读位置时改为单书增量写入，避免整库重扫，提示与书架进度更快出现",
+                        "优化：书籍评分与书单归属变更时，只更新受影响的书籍信息页",
+                      ],
+                      en: [
+                        "Improved: Saving reading progress and pinning the resume position now updates a single book record instead of rescanning the whole library, so the notice and bookshelf progress appear sooner",
+                        "Improved: Book rating and playlist membership changes only rewrite the affected book-info notes",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.2.3",
+                date: "2026-12-13",
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：可为书籍设置评分（最高 10，支持小数如 8.7），写入书籍信息页 YAML；书架右键可改分，详情信息卡以胶囊展示",
+                        "新增：书架显示拆成「页面」与「卡片」两组——跟随位置 / 阅读月历，与详情信息 / 横幅卡片 / 仅看封面可分别勾选、互不抢占",
+                      ],
+                      en: [
+                        "Added: Book ratings (up to 10, free decimals such as 8.7) stored in the book-info YAML; set from the bookshelf context menu, shown as a capsule chip on detail cards",
+                        "Added: Bookshelf display split into page and card groups — Follow location / Reading calendar, and Detail cards / Banner cards / Covers only, each with its own checkmark",
+                      ],
+                    }
+                  },
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：侧栏详情信息卡随窗格宽度自动单列、双列或多列，避免整卡被无限拉宽",
+                        "优化：「继续阅读信息卡」在跟随位置、阅读月历及其它卡片样式下均可显示",
+                        "优化：继续阅读信息卡改用与详情信息卡相同的圆环进度徽章与胶囊标签，并展示作者、译者、出版社等书籍信息",
+                        "优化：继续阅读信息卡与下方书卡的左右边距对齐",
+                      ],
+                      en: [
+                        "Improved: Sidebar detail cards adapt to one, two, or more columns as the pane width changes, instead of stretching endlessly",
+                        "Improved: The Continue reading card can appear under Follow location, Reading calendar, and the other card styles",
+                        "Improved: Continue reading card now uses the same progress ring and capsule chips as detail cards, and shows author, translator, publisher, and related book info",
+                        "Improved: Continue reading card horizontal inset aligns with the book cards below",
+                      ],
+                    }
+                  },
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：移除与详情信息样式重复的「卡片网格」选项；已选网格的会迁到详情信息",
+                        "调整：「跟随位置」在侧栏改为扁平卡片墙；只有选「阅读月历」才使用按月时间线",
+                      ],
+                      en: [
+                        "Changed: Removed the Card grid option that duplicated Detail cards; existing grid settings migrate to Detail cards",
+                        "Changed: Follow location uses a flat card wall in the sidebar; only Reading calendar uses the monthly timeline",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：选择「跟随位置」时侧栏仍按阅读月历显示的问题",
+                      ],
+                      en: [
+                        "Fixed: Follow location still showing the reading calendar in the sidebar",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.2.2",
+                date: "2026-12-13",
+                groups: [
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：打开书籍时高亮加载更快、更稳，减少不必要的全量扫描",
+                        "优化：删除或改色 / 改样式 / 写想法后，正文与侧栏更快反映结果，不必干等库文件写完",
+                      ],
+                      en: [
+                        "Improved: Faster, more stable highlight loading when opening a book, with less unnecessary full rescans",
+                        "Improved: After delete, recolor, restyle, or editing a thought, the body and sidebar update sooner instead of waiting on vault writes",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：打开书籍时「正在加载高亮」提示偶发长时间卡住不消失",
+                        "修复：删除正文高亮后，下划线仍停留数秒才消失",
+                        "修复：通过 Weave 摘录接口删除且需选择删除方式时，确认后正文仍迟迟不清掉标注",
+                        "修复：在含摘录的笔记中连续打字时，阅读器跟着卡顿或闪烁",
+                      ],
+                      en: [
+                        "Fixed: The “loading highlights” tip sometimes staying stuck for a long time after opening a book",
+                        "Fixed: Body underlines lingering for several seconds after deleting a highlight",
+                        "Fixed: When Weave’s excerpt API asks how to delete, the body mark staying visible too long after you confirm",
+                        "Fixed: Typing in a note that contains excerpts no longer makes the reader stutter or flicker",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "1.2.1",
                 date: "2026-12-12",
-                latest: true,
                 groups: [
                   {
                     type: "added",
@@ -3692,9 +3961,60 @@
             github: "https://github.com/zhuzhige123/Obsidian-Weave-incremental-reading/releases",
             entries: [
               {
+                version: "0.7.6",
+                date: "2026-12-16",
+                latest: true,
+                groups: [
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：高级功能入口统一走浮层激活闸门；仅插件设置中的授权面板保留嵌入式激活表单",
+                      ],
+                      en: [
+                        "Changed: Premium feature entries now use the unified floating activation gate; only the license panel in plugin settings keeps an embedded activation form",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：本地已有激活记录但高级功能仍被挡住时，会误开「激活授权」窗并显示设备已激活；现改为提示重新验证，不再弹激活窗",
+                        "修复：设置里已解锁、运行时状态未同步时，功能入口会错误拦截；现会先对齐授权状态再放行",
+                        "修复：主插件全家桶激活后，增量阅读侧授权状态刷新不及时",
+                        "修复：日历等入口绕过统一闸门时，仍可能对已有激活记录误弹激活窗",
+                      ],
+                      en: [
+                        "Fixed: When a local activation record exists but premium is still locked, the activate dialog no longer opens with a “device already activated” state; you get a re-verify notice instead",
+                        "Fixed: Feature gates no longer block incorrectly when settings already unlock premium but the runtime guard was stale; state is resynced before allowing access",
+                        "Fixed: After activating a suite license in Weave Review, Incremental Reading license state refreshes more reliably",
+                        "Fixed: Calendar and similar entries no longer bypass the series gate and open the activate dialog when a locked local license record already exists",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "0.7.5",
+                date: "2026-12-15",
+                groups: [
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：从选区创建阅读点时，不再把标题再写入正文；文件名即为标题，避免正文顶部出现重复标题",
+                      ],
+                      en: [
+                        "Fixed: Creating a reading point from selection no longer injects a duplicate title heading into the note body; the filename is the title",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "0.7.4",
                 date: "2026-12-09",
-                latest: true,
                 groups: [
                   {
                     type: "added",
