@@ -1928,7 +1928,7 @@
       <div class="feature-sheet-legend" aria-label="图例">
         <span><span class="tier-tag is-basic" data-i18n="featSheet.tagBasic">基础</span> <span data-i18n="featSheet.legendBasic">基础免费</span></span>
         <span><span class="tier-tag is-pro" data-i18n="featSheet.tagPro">高级</span> <span data-i18n="featSheet.legendPro">高级支持</span></span>
-        <span><span class="tier-tag is-trial" data-i18n="featSheet.tagTrial">试用</span> <span data-i18n="featSheet.legendTrial">限时开放 / 试用</span></span>
+        <span id="featureSheetLegendTrial"><span class="tier-tag is-trial" data-i18n="featSheet.tagTrial">试用</span> <span data-i18n="featSheet.legendTrial">高级试用（首次使用起 3 天）</span></span>
       </div>
     </aside>
   </div>
@@ -2109,16 +2109,17 @@
       /* Earliest activation first — sponsor_display=named + sponsor_nickname */
       var names = [
         "粗言细语", "张越", "Amos", "拾青", "苏菲大魔王", "萧萧", "连云港马哥", "刘书安",
-        "JunKO3", "rennie", "看见", "chenh'si", "SLIM", "蕴和", "Simonccc", "二宝",
+        "JunKO3", "rennie", "nigo", "看见", "chenh'si", "SLIM", "蕴和", "Simonccc", "二宝",
         ".乐", "安提戈涅", "王海洋", "阿正", "小虾", "chunghsingyeh", "忆丞", "程启杭",
         "ro'x'x'x'x'y", "不二战", "哲宇", "橘贰", "逸久", "YH", "牛顿三定律", "Tyler.Wang",
         "秋高气爽", "此间的西瓜", "kong", "Rowan", "DCS", "Star", "Zyon", "陈一",
         "越屿集Nico", "无效字符", "MerlyCZ", "YH", "Lindsey", "肥波那契", "Wells", "陈磊",
-        "夜焱", "ll", "sheishie", "白舒", "irst", "开心加倍", "liukuu", "1111111匿名",
-        "lhc", "john", "Salty Wind", "dsglz", "KonLaLe", "dupe", "s k y", "浮云不白净",
-        "fggyggg", "赫拉克勒斯", "xiaoyanxin", "wenpoom", "一端", "YM'Leung", "Stefania 🙏", "Peter",
-        "如鹏", "鱼蛋", "Ola", "圈圈", "宝塔糖", "Ruobing", "wubentang", "Yt",
-        "tank", "Moisterio", "Glaz", "小北", "忘同书生", "tudou", "梳柳轻风"
+        "夜焱", "ll", "罗守一", "sheishie", "白舒", "irst", "开心加倍", "liukuu", "1111111匿名",
+        "lhc", "john", "Salty Wind", "星野天痕", "dsglz", "KonLaLe", "dupe", "s k y", "hopes9527",
+        "浮云不白净", "fggyggg", "Emma Zhou", "赫拉克勒斯", "xiaoyanxin", "wenpoom", "一端",
+        "YM'Leung", "Stefania 🙏", "Peter", "如鹏", "鱼蛋", "Ola", "圈圈", "宝塔糖", "Ruobing",
+        "wubentang", "Yt", "tank", "Moisterio", "Glaz", "小北", "忘同书生", "tudou", "梳柳轻风",
+        "cyan"
       ];
       /* Explicit sponsor_display=anonymous only (not “unset”) */
       var anonymousCount = 21;
@@ -2350,7 +2351,7 @@
           "featSheet.tagTrial": "试用",
           "featSheet.legendBasic": "基础免费",
           "featSheet.legendPro": "高级支持",
-          "featSheet.legendTrial": "限时开放 / 试用",
+          "featSheet.legendTrial": "高级试用（首次使用起 3 天）",
           "sponsors.title": "感谢全部赞助者",
           "sponsors.noteBadge": "自愿署名",
           "sponsors.collectingBadge": "收集用户署名中",
@@ -2451,7 +2452,7 @@
           "featSheet.tagTrial": "Trial",
           "featSheet.legendBasic": "Free essentials",
           "featSheet.legendPro": "Premium support",
-          "featSheet.legendTrial": "Limited open / trial",
+          "featSheet.legendTrial": "Premium trial (3 days from first use)",
           "sponsors.title": "Thank you, supporters",
           "sponsors.noteBadge": "Opt-in names",
           "sponsors.collectingBadge": "Collecting names",
@@ -2618,7 +2619,7 @@
                 { text: { zh: "EPUB / TXT / FB2 / FBZ / MOBI / AZW3 / CBZ 阅读（书架可导入 PDF）", en: "EPUB / TXT / FB2 / FBZ / MOBI / AZW3 / CBZ (PDF import to shelf)" }, tiers: ["basic"] },
                 { text: { zh: "目录跳转、双页阅读、单页连续滚动等模式", en: "TOC jump, dual-page, single-page continuous scroll" }, tiers: ["basic"] },
                 { text: { zh: "排版跟随 Obsidian、自定义正文字体字号、出版商样式", en: "Follow Obsidian typography, custom font/size, publisher styles" }, tiers: ["basic"] },
-                { text: { zh: "阅读进度持久化与书架进度", en: "Persistent reading progress on the bookshelf" }, tiers: ["basic"] }
+                { text: { zh: "阅读进度持久化、书架进度；自动记住上次阅读位置", en: "Persistent bookshelf progress; auto-remember last reading position" }, tiers: ["basic"] }
               ]
             },
             {
@@ -2627,10 +2628,9 @@
                 { text: { zh: "导入、封面、进度、搜索筛选与阅读状态", en: "Import, covers, progress, search/filter, status" }, tiers: ["basic"] },
                 { text: { zh: "内容区书架主页（书架 / 笔记）", en: "Main-area shelf homepage (Shelf / Notes)" }, tiers: ["basic"] },
                 { text: { zh: "多视图（跟随位置 / 阅读月历 / 卡片网格）与摘录统计", en: "Multi-view (follow / calendar / grid) and excerpt stats" }, tiers: ["basic"] },
-                { text: { zh: "主页「统计」（最爱书、画像、完成足迹与阅读足迹；限时开放）", en: "Homepage Stats (favorite, profile, finish & reading footprint; limited-time open)" }, tiers: ["pro", "trial"] },
+                { text: { zh: "主页「统计」（最爱书、画像、完成足迹、阅读足迹与活动热力等；高级试用 · 首次使用起 3 天）", en: "Homepage Stats (favorite, profile, finish & reading footprint, activity heatmap; premium trial · 3 days from first use)" }, tiers: ["pro", "trial"] },
                 { text: { zh: "书架书单（含设为主页）", en: "Bookshelf playlists (set as home)" }, tiers: ["pro"] },
-                { text: { zh: "横幅卡片与仅看封面（3 天试用）", en: "Banner cards and covers-only wall (3-day trial)" }, tiers: ["pro", "trial"] },
-                { text: { zh: "活动热力（阅读 / 摘录 / 番茄；3 天试用）", en: "Activity heatmap (reading / excerpts / focus; 3-day trial)" }, tiers: ["pro", "trial"] }
+                { text: { zh: "横幅卡片与仅看封面", en: "Banner cards and covers-only wall" }, tiers: ["pro"] }
               ]
             },
             {
@@ -2640,10 +2640,12 @@
                 { text: { zh: "下划线 / 删除线 / 波浪线等样式标注", en: "Underline / strikethrough / wavy underline styles" }, tiers: ["basic"] },
                 { text: { zh: "自动摘录、截图摘录（可翻页续截）与卡片列表汇总", en: "Auto / screenshot excerpts and card list summary" }, tiers: ["basic"] },
                 { text: { zh: "摘录批量选择、导出、删除；双向溯源与脚注浮窗", en: "Batch select/export/delete; two-way tracing & footnote preview" }, tiers: ["basic"] },
-                { text: { zh: "插画级荧光笔笔触（水彩填色与浓淡；3 天试用）", en: "Illustration marker stroke (watercolor fill & intensity; 3-day trial)" }, tiers: ["pro", "trial"] },
-                { text: { zh: "当前书摘录时间线（按日浏览；3 天试用）", en: "Current-book excerpt timeline (3-day trial)" }, tiers: ["pro", "trial"] },
+                { text: { zh: "Note Definitions 兼容（正文点线标注与单击浮窗）", en: "Note Definitions compatibility (dotted marks & click popovers)" }, tiers: ["basic"] },
+                { text: { zh: "插画级荧光笔笔触（水彩填色与浓淡；经典矩形始终免费；高级试用 · 首次使用起 3 天）", en: "Illustration marker stroke (watercolor; classic rectangles stay free; premium trial · 3 days from first use)" }, tiers: ["pro", "trial"] },
+                { text: { zh: "当前书摘录时间线（按日浏览；高级试用 · 首次使用起 3 天）", en: "Current-book excerpt timeline (browse by day; premium trial · 3 days from first use)" }, tiers: ["pro", "trial"] },
                 { text: { zh: "行内摘录回显", en: "Inline excerpt echo" }, tiers: ["pro"] },
-                { text: { zh: "全书架摘录时间线（3 天试用）", en: "Library-wide excerpt timeline (3-day trial)" }, tiers: ["pro", "trial"] }
+                { text: { zh: "全书架摘录时间线", en: "Library-wide excerpt timeline" }, tiers: ["pro"] },
+                { text: { zh: "正文仓库双链（按笔记名与别名点亮并打开）", en: "Body vault wikilinks (match note names/aliases and open)" }, tiers: ["pro"] }
               ]
             },
             {
@@ -2651,8 +2653,8 @@
               items: [
                 { text: { zh: "当前页书签、书签目录与书签列表跳转", en: "Page bookmarks, bookmark folders, and list navigation" }, tiers: ["basic"] },
                 { text: { zh: "参考阅读点（记录 / 更新 / 跳转）", en: "Reading reference points (record / update / jump)" }, tiers: ["basic"] },
-                { text: { zh: "阅读进度刻度条（章节节点、接着读标记；限时开放）", en: "Progress scale (chapter nodes, resume pin; limited-time open)" }, tiers: ["pro", "trial"] },
-                { text: { zh: "侧边高亮标记（本章；3 天试用）", en: "Chapter side highlight markers (3-day trial)" }, tiers: ["pro", "trial"] },
+                { text: { zh: "阅读进度刻度条（章节节点、接着读标记）", en: "Progress scale (chapter nodes, resume pin)" }, tiers: ["pro"] },
+                { text: { zh: "侧边高亮标记（本章；高级试用 · 首次使用起 3 天）", en: "Chapter side highlight markers (premium trial · 3 days from first use)" }, tiers: ["pro", "trial"] },
                 { text: { zh: "目录侧栏全书地图密度条与章节标记", en: "TOC book-map density bar and chapter marks" }, tiers: ["pro"] },
                 { text: { zh: "阅读计划（生成 Weave 重要日程任务）", en: "Reading plan (tasks for Weave Important Schedule)" }, tiers: ["pro"] }
               ]
@@ -2661,7 +2663,7 @@
               title: { zh: "进阶阅读", en: "Advanced reading" },
               items: [
                 { text: { zh: "常规阅读透光渐变", en: "Reading background glow" }, tiers: ["pro"] },
-                { text: { zh: "段落阅读尺（原书版式按段聚焦；3 天试用）", en: "Paragraph reading ruler (in-layout focus; 3-day trial)" }, tiers: ["pro", "trial"] },
+                { text: { zh: "段落阅读尺（原书版式按段聚焦）", en: "Paragraph reading ruler (in-layout focus)" }, tiers: ["pro"] },
                 { text: { zh: "段落阅读模式（抽出式；拟定弃用）与沉浸式全屏", en: "Extract-style paragraph mode (planned deprecation) and immersive fullscreen" }, tiers: ["pro"] },
                 { text: { zh: "剩余阅读时长估算（本章 / 全书）", en: "Remaining reading time (chapter / book)" }, tiers: ["pro"] },
                 { text: { zh: "生词标注（正文标注、双击查词、加入生词本）", en: "Vocabulary marking (in-text, lookup, vocabulary deck)" }, tiers: ["pro"] },
@@ -2674,7 +2676,13 @@
                 { text: { zh: "书籍数据页模板与导出笔记模板 / 预设", en: "Book data page templates and excerpt export presets" }, tiers: ["basic"] },
                 { text: { zh: "导出当前章正文为 Markdown；Canvas 绑定与自动写入节点", en: "Export chapter Markdown; Canvas binding & auto nodes" }, tiers: ["basic"] },
                 { text: { zh: "公开 API（当前章 / TOC 小节正文、摘录笔记等）", en: "Public API (chapter / TOC body, excerpt notes, etc.)" }, tiers: ["basic"] },
-                { text: { zh: "高级 Markdown 导出与打包迁移（3 天试用）", en: "Advanced Markdown export and pack-for-migration (3-day trial)" }, tiers: ["pro", "trial"] }
+                { text: { zh: "高级 Markdown 导出与打包迁移本书", en: "Advanced Markdown export and pack-for-migration" }, tiers: ["pro"] }
+              ]
+            },
+            {
+              title: { zh: "阅读器 AI", en: "Reader AI" },
+              items: [
+                { text: { zh: "阅读器 AI 快捷指令（选区菜单 → Weave AI；需 Weave Review AI）", en: "Reader AI shortcuts (selection menu → Weave AI; needs Weave Review AI)" }, tiers: ["pro"] }
               ]
             }
           ]
@@ -2859,6 +2867,14 @@
         return lang === "en" ? (node.en || node.zh || "") : (node.zh || node.en || "");
       }
 
+      function catalogHasTrial(catalog) {
+        return (catalog.groups || []).some(function (group) {
+          return (group.items || []).some(function (item) {
+            return (item.tiers || []).indexOf("trial") !== -1;
+          });
+        });
+      }
+
       function renderFeatureSheet(pluginKey) {
         var catalog = FEATURE_CATALOG[pluginKey] || FEATURE_CATALOG.reader;
         featurePlugin = pluginKey;
@@ -2868,6 +2884,8 @@
           tab.classList.toggle("is-active", active);
           tab.setAttribute("aria-selected", active ? "true" : "false");
         });
+        var legendTrial = document.getElementById("featureSheetLegendTrial");
+        if (legendTrial) legendTrial.hidden = !catalogHasTrial(catalog);
         if (!featureSheetBody) return;
         var html = "";
         catalog.groups.forEach(function (group) {
