@@ -1,36 +1,81 @@
-The reader finishes books and keeps excerpts. Spaced-repetition cards, Incremental Reading schedules, and AI splitting are handled by other Weave-family plugins. These integrations do not consume the reader’s own premium license slot, but require the matching plugins installed; AI also needs your own API keys configured. Details below:
+# Er-04c Weave Review cards, Incremental Reading, and AI
 
-## 1. Excerpt to Card
-1. Select a passage in the book.
-2. On the toolbar, choose **Create card**—content fills Weave Review’s memory card creation flow.
-3. After save, cards can carry reader traces to jump back from study UI.
-4. Without Weave Review installed, the entry is unavailable or prompts missing capability.
+## Overview
 
-## 2. Incremental Reading
-If the separate Incremental Reading plugin is installed:
+### What is Weave-family collaboration?
 
-1. From a chapter menu in the TOC, choose **Add to Incremental Reading**.
-2. On success, the chapter enters Incremental Reading tasks—not just a reader bookmark.
-3. If not installed or service not ready, you are told the feature is unavailable and nothing is written to tasks.
+The reader finishes books and keeps excerpts. Spaced-repetition cards, Incremental Reading schedules, and AI splitting are handled by other Weave-family plugins. These integrations do not consume the reader’s own premium license slot, but require the matching plugins.
 
-## 3. AI Panel and Selection Search
-1. The reader offers selection search, AI panel, and similar entries (Help / tools menu—per UI).
-2. Custom AI splitting depends on split features configured on the Weave Review side.
-3. With no split feature available, you are told nothing is configured.
-4. AI sends your selection to third-party models you configure—do not send text that must stay private.
+### Three collaboration paths
 
-> Note: Reader AI is not blocked by **reader premium** alone; without Weave Review and API keys, the panel cannot help.
+| Goal | Action | Host |
+|---|---|---|
+| Excerpt → card | Select text → toolbar **Create card** → Weave Review card flow | Weave Review |
+| Chapter → queue | TOC chapter menu **Add to Incremental Reading** | Incremental Reading plugin |
+| Selection → model | Help / tools: selection search, AI panel | Weave Review split config + your API key |
 
-## 4. Vocabulary List
-Adding selections to the vocabulary deck and body vocabulary marking: see `Er-03b 生词标注与词汇表`. Word-list management and review still happen in Weave Review (no separate reader sidebar vocabulary list).
+### How do the links behave?
 
-## 5. How Licensing Works
-1. Reader premium: Timeline, precise bidirectional tracing, paragraph mode, reading lists, etc.—reader activation code, or inherit from activated Weave Review.
-2. Cards / Incremental Reading / AI: Do not separately deduct reader premium slots, but each plugin’s own requirements still apply.
-3. Reader only, no Weave Review: Integration entries lack a host.
+- Saved cards can carry reader traces for jump-back from study UI.
+- Successful Incremental Reading push puts the chapter into IR tasks—not just a bookmark; missing host prompts and writes nothing.
+- Custom AI splitting needs Weave Review split features configured; otherwise you are told nothing is configured.
+- AI sends selections to third-party models you configure—do not send private text.
+- Reader AI entries are not blocked by reader premium alone; without Weave Review and keys, the panel cannot help.
 
-## 6. Recommended Combinations
-1. **Read and take notes only**: Reader + Markdown / Canvas—Weave Review optional.
-2. **Read and spaced review**: Reader + Weave Review—highlight to card or collect vocabulary.
-3. **Long books chapter by chapter**: Reader + Incremental Reading plugin—send chapters from TOC.
-4. **All three**: Install all—reader as entry, the other two as processing layers.
+## Vocabulary
+
+Add selections to the vocabulary deck and body marks: Er-03b. List management and review stay in Weave Review.
+
+## Note Definitions glossary
+
+Dotted body marks, click popovers, and add-card from selection: Er-04e. Free collaboration; requires that plugin.
+
+## TODO My Day
+
+If TODO is installed and enabled:
+
+1. Bookshelf context menu **Pin / Unpin to My Day** (up to 2 books).
+2. Entry is hidden when TODO is not detected.
+3. Official API can list pins and open continue-reading; update the TODO plugin so My Day shows book cards.
+
+## Page Preview / Hover Editor
+
+Hover-previewing excerpt sources from badges and side ticks: Er-02h. Hover Editor is recommended for editable floating previews.
+
+## How licensing works
+
+| Item | Billing |
+|---|---|
+| Reader premium (timeline, precise backlinks, reading ruler, playlists, side markers, vault wikilinks, …) | Reader code, or inherit activated Weave Review; some features have a 3-day trial |
+| Cards / Incremental Reading / AI | Do not deduct reader premium slots; each host’s rules still apply; reader AI shortcuts are listed as premium and need Weave Review AI |
+| Note Definitions / Finger / TODO pin | Free on the reader side; depend on those plugins |
+| Reader only, no Weave Review | Card / AI entries lack a host |
+
+## Recommended combinations
+
+| Need | Stack |
+|---|---|
+| Read and note only | Reader + Markdown / Canvas |
+| Spaced review | Reader + Weave Review |
+| Long books chapter by chapter | Reader + Incremental Reading |
+| In-vault glossary | Reader + Note Definitions (Er-04e) |
+| Today’s reading queue | Reader + TODO My Day |
+| Full loop | Install all—reader as entry, others as processors |
+
+## FAQ
+
+**Create card or AI panel unavailable?**
+
+Missing host or config: cards need Weave Review; AI needs Weave Review split config plus your API key.
+
+**Does a failed Incremental Reading push leave a half-written task?**
+
+No. Missing install or service prompts unavailable and writes nothing.
+
+**Do integrations consume reader premium slots?**
+
+Cards, Incremental Reading, Note Definitions, and TODO pin do not; each plugin’s own requirements still apply.
+
+---
+
+Previous: Er-04b Settings and data sync · Next: Er-04d Premium, privacy, and FAQ

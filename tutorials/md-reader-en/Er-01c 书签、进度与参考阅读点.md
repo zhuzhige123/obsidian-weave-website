@@ -1,61 +1,108 @@
-The reader remembers where you left off and lets you pin two kinds of positions: a current-page bookmark, and a **paragraph-level resume** spot. Progress suits **continue where I stopped**; bookmarks suit multiple marks within a chapter; resume suits selecting body text to pin an exact paragraph so reopen locates with a brief highlight, or stepping away to check earlier text and jumping back. Details below:
+# Er-01c Bookmarks, progress, and resume pins
 
-## 1. Where Reading Progress Is Saved
-Each book’s progress, bookmarks, timers, and bookshelf membership live in `library-state.json` under the book data folder (commonly `Weave Reader`); covers are cached under matching `covers/`.
+## Overview
 
-1. Closing the reader or switching books generally saves the last reading position.
-2. The bookshelf shows reading progress percentage and prompts such as **Continue reading**.
-3. This data lives in the Vault and can sync to other devices with your Vault sync.
+### What is the reading-position system?
 
-> Note: Older versions created a `data_*.md` page per book. If leftovers remain, the plugin may prompt migration into `library-state.json` and cleanup; your excerpts in Markdown / Canvas files are unchanged.
+The reader remembers where you left off and also lets you pin positions manually. Four mechanisms serve different jobs and do not replace each other:
 
-## 2. Auto-Save Reading Position
-Enable **Auto-save reading position** in settings. It serves **continuous forward reading**, not treating every backlink jump as resume.
+| Mechanism | What it pins | Typical use |
+|---|---|---|
+| Auto last position (local cache) | Where you actually stopped before switching / closing | Reopen where you were reading |
+| Bookshelf progress | Overall progress for that book | Progress ring / continue-reading info on shelf cards |
+| Current-page bookmarks | This page / this spot; many allowed | Several marks in one chapter |
+| Paragraph-level resume pin | The paragraph of selected text; one at a time | Exact return to a sentence; not overwritten by lookup |
 
-1. After reading continuously for a set number of pages, the current position is saved automatically.
-2. Page count has min/max bounds; defaults are described on the settings page.
-3. Even with auto-save off, closing the reader or switching books still saves the last position.
-4. If you care more about **not overwriting resume while checking sources**, prefer the paragraph-level resume pin—see the next section and `Er-00a 设计理念下的一些考虑`.
+### Why separate “progress” from “last viewed”?
 
-## 3. Current-Page Bookmarks
-Bookmarks pin **this page / this spot**; you can keep multiple in one book.
+Output-oriented reading jumps back into the book from backlinks often. Treating every jump as resume would rewrite the real resume point again and again. The reader therefore treats **reading-progress position** and **last-viewed position** as two objects—rationale in Er-00a.
 
-1. At a position you want to remember, click **Add current-page bookmark** at the top, or use the matching menu item.
-2. On success you are notified the bookmark was added; if the page already has one, you are told it exists.
-3. Open the bookmark list in the sidebar to jump to a bookmark or delete it.
-4. An empty list prompts: click the top bookmark button to save the current position.
+### Where is reading progress stored?
 
-## 4. Paragraph-Level Resume Position
-Resume usually keeps one resume anchor at a time, and supports **paragraph-precise locate after selecting text** (free tier).
+Each book has one **book-info Markdown** (frontmatter with a stable `id`; identity is not the filename). Progress, bookmarks, shelf membership, ratings, and similar live in that file and can sync with the vault; cover cache is under `covers/`.
 
-1. Select the sentence or paragraph you want to resume at, then tap **Pin as resume** on the selection toolbar, or use the matching menu / toolbar action.
-2. You can also record the current position from the toolbar without a selection; for best accuracy, prefer selecting text first.
-3. After pinning, use **Jump to resume position** to return instantly; reopening the book also tries to locate that paragraph with a brief highlight.
-4. Continuous paging and source-link browsing **do not** auto-overwrite this pin; to update it, select text and pin again.
-5. When no longer needed, **Clear resume position**.
-6. The top bar may show a badge or sticker; the bottom progress scale can show a resume pin when the scale is on. See `Er-03i 阅读进度刻度条`.
+- Closing the reader or switching books saves related position info.
+- The shelf shows progress percent and continue-reading hints.
+- Older builds used a hidden `library-state.json` or `data_*.md`; settings can detect and migrate to one MD per book (Er-04b). Excerpts stay in their original Markdown / Canvas and are unaffected.
 
-> Note: The paragraph pin means “back to this sentence.” It is not the same as “last browse position saved on close,” which may still update when you close or switch books. The pin protects the resume sentence you chose.
+### How do the two “autos” differ?
 
-## 5. Progress, Bookmarks, and Resume—How to Choose
-Use them for different goals; they do not replace each other.
+Do not conflate them:
 
-1. **Resume at an exact paragraph**: select text and pin paragraph-level resume; **Continue reading** from the bookshelf also tries to honor that pin.
-2. **Several spots in this chapter to revisit**: use current-page bookmarks and jump from the sidebar list.
-3. **Check an earlier sentence, then return to this one**: pin resume first, then browse.
-4. **Mostly linear reading with little pinning**: rely on close-time save or continuous-reading auto-save; still pin paragraph resume at important breaks.
-5. **Finished the whole book**: you can **Mark as finished**; resume rules above still apply—marking does not automatically clear bookmarks.
+1. **Auto last position (local cache)**: reopen after switching books returns to where you actually stopped; separate from the manual resume pin and shelf progress.
+2. **Setting “Auto-record reading position”**: serves **continuous forward reading**—writes position after reaching a set page count; does not treat every backlink jump as resume.
 
-## 6. PDF Special Case
-PDF appears on the bookshelf but opens in Obsidian’s built-in viewer.
+If you care more about “not overwritten by lookup,” prefer the paragraph-level resume pin—rationale in Er-00a.
 
-1. Open the PDF first.
-2. From the bookshelf book menu, choose **Remember current position**, or run **Remember PDF reading position** (exact command name in the palette).
-3. On success you may see page number and progress percentage.
-4. Trying to remember position without opening the PDF prompts you to open the file first.
+## Current-page bookmarks
 
-## 7. Common Prompts
-1. **No resume position pinned yet**: select text and pin first, then jump.
-2. **Current page already has a bookmark**: no need to add again on the same page.
-3. **Bookmark does not exist or was deleted**: list refreshed—just add again.
-4. If the source file is lost, the bookshelf may remove the book; excerpt notes remain in their original Markdown files.
+Bookmarks pin “this page / this spot”; a book can hold many.
+
+1. Click top **Add current-page bookmark**, or the matching menu item. Success prompts; if the page already has one, you are told it exists.
+2. Sidebar bookmark list can jump to an entry or delete it.
+3. Empty list prompt: tap the top bookmark button to save the current position.
+
+## Paragraph-level resume
+
+Usually only **one** resume anchor at a time, with paragraph-precise location after selecting text.
+
+| Action | Result |
+|---|---|
+| Select sentence / paragraph → selection bar **Pin as resume** | Pins an exact anchor (most precise) |
+| No selection; record current position from toolbar | Records current position; less precise than selection pin |
+| **Jump to resume position** | Returns to the anchor immediately |
+| Reopen this book | Tries to locate that paragraph and briefly highlight |
+| **Clear resume position** | Removes the anchor |
+
+Rules:
+
+- Continuous page turns and backlink lookup **do not** rewrite the pin; to update, select text and pin again.
+- Top may show a badge or sticker; with the progress scale on, a resume thumbtack also appears on the scale (Er-03i).
+- The paragraph pin solves “return to this sentence”; last browse position saved on close is a different object. The latter may still update on close / switch; the former protects the resume sentence you pinned by hand.
+
+## Scenario examples
+
+#### Example 1: Check a sentence earlier, then return
+
+First select the current sentence and **Pin as resume**, then flip away to check; when back, **Jump to resume position** returns to the exact sentence.
+
+#### Example 2: Several spots in one chapter
+
+Add current-page bookmarks for each spot; jump from the sidebar list.
+
+#### Example 3: Only linear reading forward
+
+Rely on save-on-close, or enable continuous-reading auto-save in settings; still pin paragraphs at important breaks.
+
+### Which of the four for which goal?
+
+| Goal | Choice |
+|---|---|
+| Exact return to a sentence | Select text and pin paragraph-level resume; shelf **Continue reading** also tries that pin |
+| Several spots in this chapter | Current-page bookmarks; jump from the sidebar list |
+| Check a sentence earlier, then return | Pin resume first, then flip away |
+| Only linear reading forward | Save-on-close or continuous-reading auto-save; still pin paragraphs at important breaks |
+| Finished the whole book | Mark finished; bookmarks and resume anchors are not auto-cleared |
+
+## PDF special case
+
+PDF is on the shelf, but the body opens in Obsidian’s built-in viewer, so position recording needs an explicit trigger.
+
+1. Open that PDF first.
+2. In the book menu choose **Remember current position**, or run **Remember PDF reading position** (trust the command palette name).
+3. Success prompts page number and progress percent.
+
+Running without the PDF open prompts you to open the file first.
+
+## Common prompts
+
+| Prompt | Meaning / action |
+|---|---|
+| No resume position pinned yet | Select text and pin before jumping |
+| Current page already has a bookmark | No need to add again on the same page |
+| Bookmark missing or deleted | List refreshed; add again |
+| Removed from shelf | Source file lost; excerpt notes still in their Markdown (etc.) |
+
+---
+
+Previous: Er-01b Reader UI and reading modes · Next: Er-01d Bookshelf playlists

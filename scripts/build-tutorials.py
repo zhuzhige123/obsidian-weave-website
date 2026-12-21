@@ -54,7 +54,10 @@ LINK_MAP = {
     "Er-02e Canvas 脑图摘录": "reader-canvas-excerpt",
     "Er-02f 截图摘录": "reader-screenshot-excerpt",
     "Er-02g 行内摘录回显": "reader-inline-excerpt-echo",
+    "Er-02h 侧边高亮标记与悬停预览": "reader-side-markers-hover",
+    "Er-02i 正文仓库双链": "reader-body-vault-wikilinks",
     "Er-03a 段落阅读与沉浸式全屏": "reader-paragraph-immersive",
+
     "Er-03b 生词标注与词汇表": "reader-vocabulary",
     "Er-03c 目录标记与全书地图": "reader-toc-map",
     "Er-03e 脚注与隐藏文本": "reader-footnotes",
@@ -66,7 +69,9 @@ LINK_MAP = {
     "Er-04b 阅读器设置与数据同步": "reader-settings-sync",
     "Er-04c 与 Weave 制卡、增量阅读、AI 联动": "reader-weave-integration",
     "Er-04d 高级支持、隐私与常见问题": "reader-faq",
+    "Er-04e Note Definitions 释义词条": "reader-note-definitions",
     "Mt-00a 这是什么、适合谁": "mtd-intro",
+
     "Mt-01a 安装与登录": "mtd-install-login",
     "Mt-01b 同步范围与第一条任务": "mtd-first-task",
     "Mt-02a 任务写法与字段映射": "mtd-task-format",
@@ -335,8 +340,27 @@ READER_CATALOG = [
         "plugin": "reader",
         "group": "er02",
         "level": "intermediate",
-        "badge": "new",
         "title": {"zh": "行内摘录回显", "en": "Inline excerpt echo"},
+    },
+    {
+        "file": "Er-02h 侧边高亮标记与悬停预览.md",
+        "id": "reader-side-markers-hover",
+        "code": "Er-02h",
+        "plugin": "reader",
+        "group": "er02",
+        "level": "intermediate",
+        "badge": "new",
+        "title": {"zh": "侧边高亮标记与悬停预览", "en": "Side markers & hover preview"},
+    },
+    {
+        "file": "Er-02i 正文仓库双链.md",
+        "id": "reader-body-vault-wikilinks",
+        "code": "Er-02i",
+        "plugin": "reader",
+        "group": "er02",
+        "level": "intermediate",
+        "badge": "new",
+        "title": {"zh": "正文仓库双链", "en": "Body vault wikilinks"},
     },
     {
         "file": "Er-03a 段落阅读与沉浸式全屏.md",
@@ -347,6 +371,7 @@ READER_CATALOG = [
         "level": "intermediate",
         "title": {"zh": "段落阅读与沉浸式全屏", "en": "Paragraph & immersive mode"},
     },
+
     {
         "file": "Er-03b 生词标注与词汇表.md",
         "id": "reader-vocabulary",
@@ -449,6 +474,16 @@ READER_CATALOG = [
         "group": "er04",
         "level": "beginner",
         "title": {"zh": "高级支持、隐私与常见问题", "en": "Premium, privacy & FAQ"},
+    },
+    {
+        "file": "Er-04e Note Definitions 释义词条.md",
+        "id": "reader-note-definitions",
+        "code": "Er-04e",
+        "plugin": "reader",
+        "group": "er04",
+        "level": "beginner",
+        "badge": "new",
+        "title": {"zh": "Note Definitions 释义词条", "en": "Note Definitions glossary"},
     },
 ]
 
@@ -847,8 +882,53 @@ def is_sep(cells: list[str]) -> bool:
     return all(re.fullmatch(r":?-{3,}:?", c.replace(" ", "")) for c in cells if c)
 
 
+# Guide-style section titles must stay as headings (never stolen as page lead).
+GUIDE_SECTION_HEADINGS = {
+    "概述",
+    "Overview",
+    "按目标选路径",
+    "Paths by goal",
+    "模块划分",
+    "Modules",
+    "全篇目录",
+    "Full index",
+    "常见问题",
+    "FAQ",
+    "常见情况",
+    "Common cases",
+    "常见提示",
+    "Common prompts",
+    "错误处置",
+    "Troubleshooting",
+}
+
+
+def preprocess_guide_markdown(md: str) -> str:
+    """Normalize vault 指南风格 drafts for the website converter."""
+    lines_out: list[str] = []
+    for line in md.replace("\r\n", "\n").split("\n"):
+        stripped = line.strip()
+        # Page title comes from the catalog; drop Obsidian H1.
+        if re.match(r"^#\s+[^#]", stripped):
+            continue
+        # Drop vault-only wiki index links in footers / cross-lang pointers.
+        if re.fullmatch(r"\[\[[^\]]+\]\]", stripped):
+            continue
+        cleaned = stripped
+        cleaned = re.sub(r"\s*·\s*\[\[[^\]]+\]\]", "", cleaned)
+        cleaned = re.sub(r"英文目录：\s*\[\[[^\]]+\]\]", "", cleaned)
+        cleaned = re.sub(r"Chinese index:\s*\[\[[^\]]+\]\]", "", cleaned, flags=re.I)
+        cleaned = re.sub(r"Back to index:\s*\[\[[^\]]+\]\]", "", cleaned, flags=re.I)
+        cleaned = cleaned.strip()
+        if not cleaned and stripped.startswith("[["):
+            continue
+        lines_out.append(cleaned if cleaned != stripped else line)
+    return "\n".join(lines_out)
+
+
+
 def convert_markdown(md: str) -> tuple[str, str]:
-    md = md.replace("\r\n", "\n").strip()
+    md = preprocess_guide_markdown(md).strip()
     md = re.sub(r"<!-- weave-test-stats:.*?-->", "", md)
     parts = re.split(r"(```[\s\S]*?```)", md)
     lead = ""
@@ -891,26 +971,42 @@ def convert_markdown(md: str) -> tuple[str, str]:
                 i += 1
                 continue
             flush_table()
+            # Obsidian media embeds belong in the body, never as page lead.
+            if re.fullmatch(r"!\[\[[^\]]+\]\]", stripped):
+                flush_para(para, html_parts)
+                flush_list()
+                media_html = inline(stripped)
+                if media_html:
+                    html_parts.append(media_html)
+                i += 1
+                continue
             m_h = re.match(r"^(#{2,4})\s+(.+)$", stripped)
             if m_h:
                 flush_para(para, html_parts)
                 flush_list()
                 level = len(m_h.group(1))
                 heading_text = m_h.group(2)
+                heading_plain = plain_inline(heading_text)
                 # Notion-style deck: first ## before body becomes page lead, not an h3.
+                # Guide-style 「概述 / Overview」 must remain a real section heading.
                 if (
                     is_first
                     and not lead
                     and not seen_heading
                     and not html_parts
                     and level == 2
+                    and heading_plain not in GUIDE_SECTION_HEADINGS
                 ):
-                    lead = plain_inline(heading_text)
+                    lead = heading_plain
                     seen_heading = True
                     i += 1
                     continue
                 seen_heading = True
-                tag = "h3" if level == 2 else f"h{level}"
+                # Page title sits outside .doc-body. Map Markdown down one level:
+                # ## section → h3 (gets section rules / TOC), ### Q&A → h4 (no divider).
+                # Previously `h3 if level==2 else f"h{level}"` made ### also h3, so
+                # guide-style「概述」looked empty above a divider before its first Q.
+                tag = {2: "h3", 3: "h4", 4: "h5"}.get(level, f"h{level}")
                 html_parts.append(f"<{tag}>{inline(heading_text)}</{tag}>")
                 i += 1
                 continue
@@ -942,7 +1038,9 @@ def convert_markdown(md: str) -> tuple[str, str]:
                     list_items.append(("ul", 0, m_ul.group(1)))
                 i += 1
                 continue
-            # Lead is only the first paragraph before any heading (tutorial intro style).
+            # Classic intro: first paragraph before any heading becomes lead.
+            # Guide-style drafts start at ## 概述 / Overview — do not invent a
+            # duplicate lead from the first Q&A answer.
             if is_first and not lead and not seen_heading and not stripped.startswith("#"):
                 lead = plain_inline(stripped)
                 i += 1
@@ -1048,16 +1146,19 @@ READER_WELCOME = {
 <article class="path-card"><h4>设计理念</h4><p>手动书架、接着读与摘录落点怎么选。</p><a href="#reader-design" data-goto="reader-design">设计理念下的一些考虑</a></article>
 <article class="path-card"><h4>第一次打开</h4><p>安装插件，把书放进书架。</p><a href="#reader-install-shelf" data-goto="reader-install-shelf">安装与打开书架</a></article>
 <article class="path-card"><h4>边读边记</h4><p>摘录写入笔记并跳回原文。</p><a href="#reader-excerpt-workflow" data-goto="reader-excerpt-workflow">摘录工作流 → 双向溯源</a></article>
+<article class="path-card"><h4>本章色标与悬停</h4><p>侧边高亮标记、页面预览 / Hover Editor。</p><a href="#reader-side-markers-hover" data-goto="reader-side-markers-hover">侧边高亮标记与悬停预览</a></article>
 <article class="path-card"><h4>专注与进度</h4><p>番茄、剩余时长、刻度条与阅读计划。</p><a href="#reader-pomodoro" data-goto="reader-pomodoro">番茄 · 时长 · 刻度 · 计划</a></article>
 </div>
 <h3>Er-00～Er-04 怎么读</h3>
-<p><strong>Er-00</strong> 设计理念；<strong>Er-01</strong> 入门与界面；<strong>Er-02</strong> 摘录与高亮；<strong>Er-03</strong> 阅读增强；<strong>Er-04</strong> 导出、设置与系列联动。正文来自产品库 <code>obsidian weave epub reader 教程</code>。</p>""",
+<p><strong>Er-00</strong> 设计理念；<strong>Er-01</strong> 入门与界面；<strong>Er-02</strong> 摘录与高亮（含侧边色标、仓库双链）；<strong>Er-03</strong> 阅读增强；<strong>Er-04</strong> 导出、设置、Note Definitions 与系列联动。</p>""",
         "en": """<div class="path-cards">
 <article class="path-card"><h4>Design</h4><p>Manual shelf, manual progress, excerpts where you choose.</p><a href="#reader-design" data-goto="reader-design">Design considerations</a></article>
 <article class="path-card"><h4>First open</h4><p>Install and add books.</p><a href="#reader-install-shelf" data-goto="reader-install-shelf">Install & bookshelf</a></article>
 <article class="path-card"><h4>Read & excerpt</h4><p>Notes with bidirectional links.</p><a href="#reader-excerpt-workflow" data-goto="reader-excerpt-workflow">Excerpt workflow</a></article>
+<article class="path-card"><h4>Chapter ticks & hover</h4><p>Side markers, Page Preview / Hover Editor.</p><a href="#reader-side-markers-hover" data-goto="reader-side-markers-hover">Side markers & hover preview</a></article>
+<article class="path-card"><h4>Focus & pace</h4><p>Pomodoro, remaining time, scale, plan.</p><a href="#reader-pomodoro" data-goto="reader-pomodoro">Pomodoro · time · scale · plan</a></article>
 </div>
-<p>Er-00 design, Er-01 setup, Er-02 excerpts, Er-03 reading features, Er-04 export & integration.</p>""",
+<p>Er-00 design, Er-01 setup, Er-02 excerpts (incl. side markers & vault wikilinks), Er-03 reading features, Er-04 export, Note Definitions & integration.</p>""",
     },
 }
 

@@ -1,60 +1,101 @@
-The reader settings page covers UI language, default bookshelf display, auto progress save, book data directory, and export template directory. When syncing, distinguish **books and notes in the Vault** from **plugin cache**. Details below:
+# Er-04b Reader settings and data sync
 
-## 1. Open Settings
-1. Click **Settings** on the bookshelf toolbar, or open Weave Reader under Obsidian settings.
-2. Common tabs: Basic, Vocabulary, License, About.
-3. **About** shows version, supported formats, platform, and contact info.
+## Overview
 
-## 2. Interface Language
-1. Default is **Follow Obsidian**.
-2. You can also pick Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Russian, German, Spanish, French, Arabic, and more individually.
-3. After specifying a language, the plugin UI may not revert to English when you change Obsidian’s language.
+### What do settings cover?
 
-## 3. Default Bookshelf Display
-**Default display mode for Weave Reader** matches bookshelf menu modes: follow location, reading calendar, card grid; banner cards and covers-only need premium. See `Er-01a 安装与打开书架`.
+Settings cover UI language, default bookshelf display, progress auto-save, book data directory, and export template directory. Open from the bookshelf toolbar **Settings**, or Obsidian settings → Weave Reader. Common tabs: Basic, Vocabulary, License, About. **About** shows version, formats, platform, and contact info.
 
-## 4. Auto-Save Reading Position
-1. Toggle **Auto-save reading position**.
-2. Set how many pages of continuous reading trigger a save.
-3. Closing the reader or switching books still saves last position. See `Er-01c 书签、进度与参考阅读点`.
-4. Design trade-offs (why every jump is not treated as resume) are in `Er-00a 设计理念下的一些考虑`.
+### What is the core sync rule?
 
-## 5. Auto-Write Book Excerpt Notes on Highlight
-1. Toggle **Auto-write book excerpt notes on highlight** (on by default).
-2. When on: with top **Auto insert** off, highlights create or append a per-book Markdown excerpt in the default new-note folder.
-3. When off: highlights no longer auto-create that per-book note; top **Auto insert** and Canvas are unaffected.
-4. Workflow details: `Er-02a 摘录笔记工作流`.
+Separate **books and notes in the vault** from **plugin cache**—sync the former; skip the latter. Excerpts, book-info notes, and book files live in the vault; reading cache and indexes can stay local per device.
 
-## 6. Book Data Directory
-Reading progress, bookmarks, and bookshelf membership default to `library-state.json` under a Vault folder (commonly `Weave Reader`); covers live under matching `covers/`.
+### Where does book data live?
 
-1. You can change this directory in settings.
-2. On change, `library-state.json`, covers, and related data migrate to the new location when possible.
-3. Same-name files at the destination are skipped to avoid overwrite.
-4. New directory cannot be a child or parent of the current directory.
+Progress, bookmarks, shelf membership, and ratings default to **book-info Markdown** under the book data folder (one note per book; stable id in frontmatter). Covers live under `covers/`. Identity is the frontmatter id, never the filename—rename freely after migration.
 
-> Note: If legacy `data_*.md` book pages remain, follow the plugin prompt to migrate into `library-state.json` and clean up; excerpt notes are unaffected.
+## Interface language
 
-## 7. Export Template Directory
-Specifies which folder export templates are loaded from. If changing directory fails, move files manually per prompt. See `Er-04a 导出笔记与模板`.
+Default is **Follow Obsidian**. You can also pick Simplified Chinese, Traditional Chinese, English, Japanese, Korean, Russian, German, Spanish, French, Arabic, and more. After specifying a language, the plugin UI may not follow Obsidian’s language change.
 
-## 8. What to Sync
-**Recommended to sync with Vault:**
+## Default bookshelf display
 
-1. Original book files (epub, pdf, etc.), including copies imported from outside the vault.
-2. Your Markdown excerpts (including auto-created per-book excerpt notes), Canvas, Weave Review.
-3. `library-state.json` and `covers/` in the book data directory.
+**Default display mode** matches bookshelf menu modes: follow location, reading calendar, detail cards; banner cards and covers-only need premium (Er-01a).
 
-**Usually no need to sync across devices:**
+## Auto-save reading position
+
+- Toggle **Auto-save reading position**.
+- Set how many continuous pages trigger a write.
+- Closing or switching books still saves last position (Er-01c).
+- Why every jump is not treated as resume: Er-00a.
+
+## Auto-write book excerpt notes on highlight
+
+On by default.
+
+| State | Result |
+|---|---|
+| On | With top **Auto insert** off, highlights create/append a per-book Markdown excerpt |
+| Off | No auto per-book note; top **Auto insert** and Canvas are unaffected |
+
+Workflow: Er-02a.
+
+## Book data directory and one Markdown per book
+
+When changing the directory: migrate existing notes and covers; skip destination conflicts; new path cannot be a child or parent of the current path.
+
+### JSON → Markdown migration
+
+Older builds kept progress in hidden-folder JSON (or early `data_*.md`) that some sync tools miss.
+
+1. In settings, enable detect-on-startup or run **Detect and migrate book data**.
+2. Choose copy-only, or migrate-delete (remove sources only after a successful write).
+3. Older auto-created excerpt notes can merge into the matching book-info note; hand-written notes / Canvas stay untouched.
+4. Identity is the frontmatter id, never the filename—rename freely after migration.
+
+**Repair misplaced excerpts** moves EPUB callouts that landed on the wrong book-info note (wording follows settings).
+
+## Export template directory
+
+Chooses which folder export templates load from. If changing fails, move files manually (Er-04a).
+
+## What should sync?
+
+**Sync with the vault**
+
+1. Original book files (epub, pdf, …), including copies imported into the vault.
+2. Markdown excerpts (including auto per-book notes), book-info Markdown, Canvas, Weave Review decks.
+3. Book-info notes and `covers/` under the book data directory.
+
+**Usually skip across devices**
 
 1. Reading cache and indexes.
 2. Other local state under the plugin directory.
-3. Do not treat the whole `.obsidian/plugins/weave-epub-reader/` folder as **notes** to sync.
+3. Do not sync the whole `.obsidian/plugins/weave-epub-reader/` folder as “notes.”
 
-> Note: Multi-device use relies on Vault sync. On a new computer, confirm books and notes exist before opening the bookshelf.
+On a new machine, confirm books and notes exist before opening the bookshelf.
 
-## 9. Premium Preview Toggle
-**Show premium feature preview** is on by default. Basic UI shows locked premium entries; click for tier explanation. Turn off for less clutter—the choice is remembered.
+## Two diagnostic toggles
 
-## 10. Diagnostics
-Development and diagnostic switches are for troubleshooting only. Keep them off during everyday reading to avoid log noise.
+| Toggle | Default | Notes |
+|---|---|---|
+| Show premium feature preview | On | Locked premium entries with explanations; turn off for less clutter |
+| Development / diagnostics | Off | Keep off for everyday reading |
+
+## FAQ
+
+**Progress missing on a new device?**
+
+Confirm book-info notes under the book data directory synced with the vault; older JSON may have been missed by some sync tools—migrate to one Markdown per book as above.
+
+**Cannot pick a new directory?**
+
+New path cannot be a child or parent of the current path; conflicting destination files are skipped.
+
+**Excerpts landed on the wrong book note?**
+
+Use **Repair misplaced excerpts** to move EPUB callouts back to the correct book-info note.
+
+---
+
+Previous: Er-04a Export notes and templates · Next: Er-04c Weave Review cards, Incremental Reading, and AI

@@ -1,49 +1,125 @@
-### Why add books to the bookshelf deliberately, instead of auto-scanning the vault and adding every book?
+# Er-00a Design considerations
 
-Books on the bookshelf are ones you intend to read carefully—deep reading. That choice is yours. You can add them by scanning the Vault and checking items, importing files from outside the vault, or opening a supported file then launching the reader. If you need a full library catalog, use the official Bases database or another plugin’s database features: add an attachment path or book link, and opening it can default to this reader plugin.
+## Overview
 
-### Why isn’t auto-saving reading position the default design?
+### What does this article explain?
 
-This reader is not like a standalone ebook app. Many choices are different inside Obsidian. Using it here leans toward output: Markdown, Canvas, Excalidraw, Weave Review, and other plugins. You often jump from excerpt backlinks into different places in the book to check the source text. Treating every jump as “last reading position” easily overwrites the resume point by mistake. Reading progress and last viewed location should not be mixed up.
+Weave Reader’s defaults include a set of deliberate trade-offs: capabilities that are standard in standalone readers are intentionally left out of the default path here. This article explains those choices one by one. When a “missing” capability looks like a defect, read this article fully before deciding whether an external tool should take over.
 
-A closer match to a physical bookmark is pinning a **resume** spot: select a paragraph, pin an exact anchor, and reopen to locate with a brief highlight. Current-page bookmarks suit multiple marks in one chapter. For steady forward reading, you can still enable “auto-save after N continuous pages” in settings—that serves linear reading, not backlink browsing.
+### What is an output-oriented reader?
 
-### Excerpts on highlight: why create a per-book Markdown by default, while still allowing free destinations?
+In Obsidian, finishing a book is rarely the end—producing reusable content is. Weave Reader’s default path is therefore:
 
-Ordinary readers often have only a built-in highlight store. In Obsidian you usually need both: a highlight that leaves a backlinkable note immediately, and the freedom to write excerpts into any article, Canvas, or deck.
+**Read → excerpt → land in vault files → cross-link with Markdown, Canvas, Excalidraw, and Weave Review.**
 
-So the reader splits the paths:
+Any design that weakens this path stays out of default behavior, even when it is table stakes in other standalone readers.
 
-1. **Auto-write book excerpt notes on highlight** (settings, on by default): With top **Auto insert** off, highlighting creates (or appends to) a Markdown excerpt named after the book in Obsidian’s default new-note folder, with book backlinks and body re-highlight. Good for “mark first, organize later.”
-2. **Top Auto insert**: When on, highlights prefer the **currently** open Markdown cursor (or a bound Canvas)—your chosen workflow. Good for writing into a specific note while reading.
-3. You can still create any Markdown, multi-file reading journals, or mind-map Canvas; the reader gathers scattered excerpts and re-highlights them in the book. Turn off **Auto-write book excerpt notes on highlight** if you do not want automatic per-book notes.
+### Why these “won’t do” choices?
 
-Free destinations did not go away; default per-book notes only make the first highlight stick.
+They protect different things:
 
-### Integrate AI?
+- They protect your choice. The bookshelf holds books you are reading or deep-reading; it needs an explicit selection, not a full-vault scan.
+- They protect your resume point. Frequent backlink jumps would overwrite the real resume position, so automatic recording is not the default.
+- They protect reading rhythm. Auto-parse, summarize, and chat-style assist usually interrupt deep thinking, so AI is not built in.
+- They protect honest data. Looking things up and writing notes would be wrongly counted as reading time, so there is no wall-clock duration dashboard.
 
-At this stage, we do not plan to embed AI in the reader. The vision is a clean, immersive reading environment in Obsidian, with natural interactions and a comfortable text experience. We do not aim to meet needs like auto-parse, summary, or chat-style assistance through AI inside the reader. In most cases that would disrupt reading pace, split attention, and interrupt deep thinking.
+## Six trade-offs at a glance
 
-If you need those capabilities, copy text, export the current chapter as Markdown, or use the plugin API for chapter content and excerpts, then work with other AI-capable plugins for custom automation. The reader’s API is designed for that.
+| Topic | Conclusion | Judgment |
+|---|---|---|
+| Bookshelf source | User adds manually; no full-vault scan | The shelf holds books you are reading or deep-reading; it needs an explicit choice |
+| Reading position | Automatic recording is not the default | Frequent backlink jumps would overwrite the real resume point |
+| Resume anchor | Paragraph-level “resume reading” first; current-page bookmarks second | Matches “dog-ear” vs “bookmark” on a physical book |
+| Excerpt destination | Default per-book excerpt note, while keeping free destinations | First highlight can land somewhere without locking the workflow |
+| AI | Not built in; API and selection entry points only | Auto-parse interrupts reading rhythm |
+| Reading duration | No dashboard; pomodoro and remaining time only | Lookup and note-writing would inflate wall-clock reading time |
 
-### Why isn’t a “reading-time dashboard” the core?
+## Trade-offs in detail
 
-As above, some habits of ordinary readers do not fit Obsidian’s note environment. Ordinary readers often assume a calm, continuous session and treat wall-clock duration as the main metric. In Obsidian, pausing on a page to write a note is common; so is jumping from an excerpt link in a Markdown file back into the book to check one sentence, then leaving again. Counting every stay as “time spent reading” easily mixes browsing, note-taking, and focused reading.
+### Why doesn’t the bookshelf auto-scan the vault?
 
-So the reader does not chase a heavier duration dashboard. For focus rhythm, use the in-reader Pomodoro focus timer (accumulated from real reading time). For “how long left in this chapter / book,” use the remaining reading-time sticker. For reviewing footprints, the content-area bookshelf home **Stats** view and activity heatmap cover common retrospectives. Richer metrics can still be built with Dataview or official Bases.
+Books on the shelf are ones you need to read or deep-read—you choose them. There are only three ways to add, and each needs a check action:
 
-### Why not built-in audiobook / TTS?
+- Scan the vault, then check items;
+- Import files from outside the vault;
+- Open a supported format in the file explorer, then hand it to the reader.
 
-Full-book listen mode and the reader’s main path—read, excerpt, note—do not fit together cleanly: listening while selecting, writing thoughts, and tracing backlinks rarely stays natural. Shipping a TTS / audiobook stack also pulls the reader toward a media player and away from focused text and output.
+If you need a “library catalog” of the whole vault, use official Bases or another plugin’s database: store attachment paths or book links in the vault, and let this reader open them by default. **The bookshelf and a catalog serve different purposes**; conflating them weakens both.
 
-If you need it, use system selection speech, export the current chapter as Markdown, or hand chapter text to another TTS / audiobook plugin via the public API.
+### Why isn’t automatic position recording the default?
 
-### Why not built-in RSS?
+With this plugin in Obsidian you tend to produce content, and you often jump back into the book from excerpt notes to check the original. If every jump became the “last reading position,” the resume point would be rewritten again and again. **Reading-progress position and last-viewed position must not be mixed.**
 
-RSS is feed intake and subscription management—a different product line from opening a book, immersive reading, and writing excerpts. Packing feeds, unread queues, and refresh into the reader would dilute the bookshelf and body experience, and would rarely beat a dedicated RSS tool.
+A better match to a physical book is to pin a resume spot deliberately:
 
-If you want subscriptions inside Obsidian, we recommend [qiaomu AI RSS](https://github.com/joeseesun/qiaomu-ai-rss) or similar specialized plugins; materials you want to read deeply can then be imported or connected to this reader and Incremental Reading workflows.
+| Scenario | Means |
+|---|---|
+| Return exactly to a passage | Select the paragraph and pin an anchor; reopen locates and briefly highlights |
+| Several marks in one chapter | Current-page bookmarks |
+| Linear reading with little fuss | In settings, enable “auto-save after continuous reading reaches N pages” |
 
-### What else is deliberately not built in?
+The third option serves steady forward reading—not treating lookup jumps as resume. See Er-01c.
 
-The boundary stays on focused reading and excerpts; extensions go to better-fitting tools. For example: dictionaries to Finger and similar look-up plugins; deep PDF annotation to Obsidian’s built-in viewer or PDF++ (the bookshelf can still catalog PDFs); skins and background colors follow Obsidian themes and CSS snippets. The public API, Markdown export, and collaboration with Canvas / Excalidraw / Weave Review / Incremental Reading are the extension surface—re-implementing what the ecosystem already does well is not the direction.
+### Why default to per-book md, yet keep free destinations?
+
+Conventional readers often offer only a built-in highlight library. Obsidian users need both ends: a highlight that immediately becomes a linkable note, and the freedom to write excerpts into any article, Canvas, or deck.
+
+So the paths split into three, without excluding each other:
+
+1. **Highlights auto-write into the book’s excerpt note** (settings item, on by default). With top **Automation** off, body highlights create or append an excerpt Markdown named after the book in Obsidian’s default new-note folder, with book backlinks and body echo. Good for “highlight first, organize later.”
+2. **Top Automation**. When on, highlights prefer the cursor in the open Markdown, or a bound Canvas—excerpts in your chosen workflow. Good for writing into a specific note while reading.
+3. **Fully free destinations**. Any md, multi-file reading notes, mind-map Canvas; the reader aggregates scattered excerpts and echoes them in the original. If you do not want auto-created notes, turn off item 1 in settings.
+
+Free destinations did not go away. Defaulting to per-book notes only fills in “the first highlight can land somewhere.” See Er-02a.
+
+### Why no built-in AI?
+
+The goal is a clean, immersive reading environment, fluid interaction, and comfortable text editing. Auto-parse, summarize, and chat-style assist usually break rhythm, scatter focus, and interrupt deep thinking while reading.
+
+When you need AI, three paths stay out of the body:
+
+| Path | Use |
+|---|---|
+| Copy content | Hand to any external tool |
+| Export current chapter as MD | When you need whole-chapter context |
+| Public API for chapter content and excerpt notes | Collaborate with other AI-capable plugins for custom automation |
+
+The reader’s API is designed for that.
+
+### Why no reading-duration dashboard?
+
+Conventional readers assume smooth, continuous reading and treat wall-clock cumulative time as the main metric. In Obsidian, pausing to write a note, or jumping back from a backlink to check a sentence and leaving again, is normal. Counting every stay as “how long you read” mixes lookup, note-writing, and real focused reading.
+
+Alternatives are enough:
+
+| Need | Capability |
+|---|---|
+| Focus rhythm | Pomodoro focus timer (accumulates real reading time), Er-03f |
+| How long for this chapter / book | Remaining reading time sticker, Er-03g |
+| Footprint review | Content-area bookshelf home **Stats** and activity heat |
+| Richer metrics | Dataview or official Bases |
+
+### Why no built-in audiobook or RSS?
+
+**Audiobook / full-text TTS** does not fit the “read → excerpt → note” main path: highlighting and writing thoughts while listening rarely mesh with selection and backlinks; shipping a TTS stack also pulls the reader toward a media player, away from focused body text and output. When needed, use system selection speech, export chapters as Markdown, or hand content to other TTS / audiobook plugins via the public API.
+
+**RSS** is about intake and subscription management—another product line from “open a book, immerse, write excerpts.” Stuffing feeds, unread queues, and push refresh into the reader dilutes the shelf and body experience, and is hard to do better than mature RSS tools. To read subscriptions in Obsidian, prefer dedicated plugins such as qiaomu AI RSS; for material you will deep-read, import into this reader or connect Incremental Reading.
+
+## Deliberately not built-in
+
+The boundary stays focused reading and excerpting; extension goes to better-suited tools.
+
+| Capability | Hand off to |
+|---|---|
+| Built-in dictionary | Finger and similar lookup plugins |
+| Deep PDF annotation | Obsidian’s built-in viewer or PDF++ (the shelf can still list PDFs) |
+| Separate skins and background colors | Obsidian themes and CSS snippets |
+| Duration and reading dashboards | Dataview, official Bases |
+| Audiobook / TTS | System speech, third-party TTS plugins (via API) |
+| RSS | qiaomu AI RSS and similar |
+
+The extension surface stays open: public API, Markdown export, collaboration with Canvas / Excalidraw / Weave Review / Incremental Reading. Re-implementing what the ecosystem already does—and often does better—is not the direction.
+
+---
+
+Previous: 00-Reader tutorial guide · Next: Er-01a Install and open the bookshelf

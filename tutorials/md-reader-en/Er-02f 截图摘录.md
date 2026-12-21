@@ -1,36 +1,58 @@
-Screenshot excerpts suit content you cannot cleanly select: illustrations, complex layout, cross-page tables, comic panels, and more. You can box a region on a page, turn pages to continue capturing, and save as an image file or embedded link. Details below:
+# Er-02f Screenshot excerpts
 
-## 1. Open the Screenshot Tool
+## Overview
+
+### What are screenshot excerpts?
+
+Screenshot excerpts cover content you cannot cleanly select as text: figures, complex layouts, cross-page tables, comic panels. Frame a region, continue across pages if needed, and choose saving as an image file or an embed link.
+
+### When screenshot vs text selection?
+
+| Method | Output | Best for |
+|---|---|---|
+| Text selection | Searchable text + backlink | Claims, quotable lines |
+| Screenshot | Image | When layout itself is the information |
+
+Both can carry book location so notes can return near the page. Screenshots do not replace text-highlight list entries; sidebar excerpts stay text-first.
+
+### How do screenshots work with Automation?
+
+Screenshot tools can follow Automation: when Automation is on, screenshot output follows current note or Canvas rules (destinations: Er-02a).
+
+## Steps
+
 1. Open a book.
-2. Open **Screenshot tool** from the top bar or menu.
-3. When enabled, drag a selection on the page.
-4. Turn it off again when done so normal text selection is unaffected.
+2. Open **Screenshot tool** from top controls or menu.
+3. Drag a selection on the page.
+4. Close it when done so normal text selection is not blocked.
 
-> Note: Screenshot tool works with auto insert: with automation on, results follow current note or Canvas rules.
+## Two save modes
 
-## 2. Save Mode
-**Save screenshot as image** appears in the menu or toolbar.
+Menu or control **Save screenshot as image** controls write mode.
 
-1. **Save as image file (on)**: Writes the screenshot to an image file in the Vault—reference in notes with `![]()`.
-2. **Save as embed link (off)**: Writes into the current note as an embed link; exact format follows insertion result.
-3. You can also copy the image to the clipboard and paste elsewhere.
+| State | Behavior | Best for |
+|---|---|---|
+| Save as image file (on) | Writes an image file in the vault; cite with `![]()` in notes | Long-term archive, reuse one image in many places |
+| Save as embed link (off) | Writes into the current note as an embed; trust the insert format | Image used once in that note |
 
-> Note: For long-term archive and reusing the same image in many places, saving as a standalone file is clearer.
+You can also copy the image to the clipboard and paste elsewhere.
 
-## 3. Continue Across Pages
-When one page is not enough, turn pages while capturing.
+## Continue across pages
 
-1. Box the needed region on the current page.
-2. Turn the page and box follow-up regions (per on-screen prompts).
-3. When finished, write to the note or save images together.
+When one page is not enough, turn pages during the screenshot flow.
 
-## 4. vs Text Selection Excerpts
-1. Text selection: Searchable text + trace links—good for ideas and quotes.
-2. Screenshot: Image—good when layout itself is the information.
-3. Both can carry book location to return near the page from notes.
-4. Screenshots do not replace every entry in the text highlight list; sidebar excerpts remain text-first.
+1. Frame the needed part of the current page.
+2. Turn the page and frame the rest (trust UI prompts).
+3. When finished, write into the note or save the image together.
 
-## 5. Common Prompts
-1. **Screenshot saved** includes the filename—confirm location in the Vault.
-2. If copy image fails, save as file and insert instead.
-3. If no active Markdown editor is found, open a note before capturing.
+## Common prompts
+
+| Prompt | Action |
+|---|---|
+| Screenshot saved | Includes a filename; confirm location in the vault |
+| Copy image failed | Save as file then insert instead |
+| No active Markdown editor | Open a note first, then capture |
+
+---
+
+Previous: Er-02e Canvas mind-map excerpts · Next: Er-02g Inline excerpt echo

@@ -1,77 +1,107 @@
-After opening a book, the reader occupies an Obsidian tab. The body text sits in the center, a sidebar holds the TOC, bookmarks, excerpts, and more, and the top bar carries reading-related actions. This layout suits everyday reading, chapter jumps, and switching between page-turn and continuous scroll. Details below:
+# Er-01b Reader UI and reading modes
 
-## 1. Open the Reading Interface
-1. Click a book in **My Bookshelf**.
-2. Or open a supported book file from the file list, then run **Open Weave Reader**.
-3. Once inside, the body renders in the current reading mode. First open may briefly unpack or build cache.
-4. If opening is slow, you may see a still-loading prompt; after a timeout, close, return to the bookshelf, refresh, and try again.
+## Overview
 
-## 2. Interface Layout
-The reader is roughly divided into several areas.
+### What makes up the reading UI?
 
-1. **Body area**: Shows the current chapter or page; you can select text for excerpts.
-2. **Sidebar**: Switch among TOC, bookmarks, excerpt summary, and more. Use **Toggle sidebar** from the menu to show or hide it.
-3. **Top actions**: Common toggles such as auto excerpt, screenshot, bookmarks, and tutorials. When there are many actions, the toolbar can expand or collapse.
-4. **Bottom**: In page-turn mode, previous/next screen, page status, and jump are common; you can also enable the reading progress scale (see `Er-03i 阅读进度刻度条`).
+After you open a book, the reader occupies an Obsidian tab: body in the middle, sidebar for TOC, bookmarks, and excerpts, top for reading-related controls.
 
-## 3. Page Turn and Continuous Scroll
-Reading mode determines how you turn content with touch or scroll wheel.
+| Area | Content |
+|---|---|
+| Body | Current chapter or page; select text to excerpt |
+| Sidebar | TOC, bookmarks, excerpt summary tabs; menu **Toggle sidebar** shows or hides |
+| Top controls | Automation, screenshot, bookmarks, tutorial toggles; expand or collapse the toolbar when crowded |
+| Bottom | In paginated mode: previous / next screen, page number and jump; optional reading progress scale (Er-03i) |
 
-1. **Page turn**: One screen per page—good for fixed layout, reading like a paper book.
-2. **Continuous scroll**: Scroll through the whole chapter—good for long text and phone portrait.
-3. In continuous scroll, you can enable **Continuous scroll side page keys** to tap the left/right edges to turn pages.
-4. The bottom may show previous/next screen, page status, and page jump.
+### How do reading modes work?
 
-## 4. Single Column and Two Columns
-On wide screens, two columns approximate an open book.
+Mode decides how wheel and finger advance content. Two modes cover two typical habits:
 
-1. Switch **Single column** or **Two columns** from the menu.
-2. Two columns suit large desktop windows; narrow panes or mobile usually read clearer in single column.
-3. Some vertical Japanese books can try **Force horizontal layout** when the format does not fit well.
+| Mode | Behavior | Best for |
+|---|---|---|
+| Paginated | One screen per page, fixed type area | Reading like a paper book |
+| Continuous scroll | Whole chapter scrolls vertically | Long text, phone portrait |
 
-## 5. Chapter Excerpt Marker Strip (Continuous Scroll)
-In **continuous scroll** within a chapter, if the chapter already has highlights, a clustered marker strip may appear beside the body.
+In continuous scroll you can enable **side page-turn keys** and tap the screen sides to turn. The bottom shows previous / next screen, page status, and jump-to-page.
 
-1. Colored marks roughly follow excerpt positions so you can see at a glance what you marked in this chapter.
-2. Hover or select a mark to preview the excerpt and jump back to the source.
-3. Many marks cluster into a browsable stack so they do not fill the screen.
+### Steps into the reading UI
 
-> Note: This is in-chapter location hinting—different from the sidebar **Excerpts** list and the full-bookshelf timeline. Full filter and export still happen in the sidebar. See `Er-02c 摘录汇总与时间线`.
+1. In **My Bookshelf** click a book; or open a supported book file in the file list, then run **Open Weave Reader**.
+2. The body renders in the current reading mode. First open may briefly unpack or build cache.
+3. If open is too slow, you may see a still-loading prompt; after timeout close the tab, refresh the shelf, and retry.
 
-## 6. TOC Navigation
-The sidebar TOC moves you by chapter.
+## Layout and typography
 
-1. Open the sidebar and switch to the TOC.
-2. Click a chapter name; the body jumps to that chapter.
-3. The current chapter is indicated. At the first or last chapter, continuing to turn pages prompts that you are already at the start or end.
-4. If the Incremental Reading plugin is installed, chapters can also be **Added to Incremental Reading** from the TOC. See `Er-04c 与 Weave Review 制卡、增量阅读、AI 联动`.
-5. The TOC can also generate a reading plan (Important schedule task lines). See `Er-03h 阅读计划`.
+### Single column vs dual column?
 
-## 7. Reading Typography
-**Reading typography** in the menu adjusts how the current session feels.
+- Menu switches **Single column** or **Dual column**. Dual is closer to a paper spread—good for large desktop windows; narrow panes and mobile are usually clearer in single column.
+- Some vertical Japanese books can try **Force horizontal** when layout does not fit.
 
-1. Adjust layout and typography-related options (as shown in the app).
-2. Font, size, and background follow Obsidian theme and appearance settings—the plugin does not ship its own skin.
-3. Advanced users can enable the **Paragraph reading ruler** (in-layout paragraph focus, with a 3-day trial) or **Regular reading translucency gradient**; see `Er-03a 段落阅读与沉浸式全屏`.
+### What can reading typography adjust?
 
-## 8. Other Sidebar Entries
-The same sidebar can switch to the bookshelf or excerpt timeline without closing the book.
+Menu **Reading typography** affects the current reading look.
 
-1. **My Bookshelf**: Return to organize books.
-2. This book’s **Excerpts** tab: View highlights and thoughts for the current book. See `Er-02c 摘录汇总与时间线`.
-3. **Full-bookshelf timeline**: View excerpts across books by date (premium).
+- Adjust layout and related typography parameters (trust in-app options).
+- Font, size, and background follow Obsidian theme and appearance; the plugin does not ship a separate skin.
+- Premium users can also open the **paragraph reading ruler** (stay in the original layout, focus by paragraph; includes a 3-day trial) or **regular reading translucent gradient**—see Er-03a.
 
-## 9. Progress Scale, Tomato, Remaining Time, and Reading Plan
-These have their own pages—entries only here:
+## Body selection and marks
 
-1. Reading progress scale: `Er-03i 阅读进度刻度条`
-2. Pomodoro focus timer: `Er-03f 番茄专注计时`
-3. Remaining reading-time sticker: `Er-03g 剩余阅读时间`
-4. Reading plan from TOC: `Er-03h 阅读计划`
+### How to continue a selection across pages in paginated mode?
 
-## 10. Reaching the End
-At the end of the book, you may be asked whether to mark it as finished.
+In paginated mode, drag the selection to the page-edge continue zone and pause briefly: the page turns automatically and the selection is kept; hold to keep expanding at page pace. On desktop you can also use the wheel while dragging to continue across pages.
 
-1. After confirming, bookshelf progress stays at 100% and status becomes **Finished**.
-2. After marking, resume position still follows bookmark and resume-pin rules—it is not automatically rewritten by the mark.
-3. You can remove the finished mark anytime from the bookshelf book menu.
+### What are chapter side highlight markers?
+
+In scrolled / single-page / dual-page modes, if this chapter already has highlight excerpts, the reader’s right edge can show a chapter highlight marker rail (Premium · 3-day trial).
+
+- Color ticks roughly follow excerpt positions in the chapter; color by highlight color or by source document.
+- Hover can preview the source note (needs Page Preview / Hover Editor); click jumps back to the original.
+- Full detail: Er-02h; sidebar list filter and export: Er-02c.
+
+## TOC and sidebar
+
+### What can TOC jump do?
+
+- Switch the sidebar to TOC and click a chapter name; the current chapter is indicated.
+- Turning past the first or last chapter prompts that you are already at the first or last.
+- With Incremental Reading installed, TOC can **Add to Incremental Reading** (Er-04c).
+- TOC can also generate reading-plan task lines (Er-03h).
+
+### What other sidebar entries exist?
+
+The sidebar can switch to the bookshelf or excerpt timeline without closing the book.
+
+| Entry | Role |
+|---|---|
+| My Bookshelf | Back to shelf organization |
+| This book’s **Excerpts** | Current book’s highlights and thoughts (Er-02c) |
+| Whole-shelf timeline | Excerpts across books by date (Premium) |
+
+Progress scale, pomodoro, remaining time, and reading plan each have their own article: Er-03i, Er-03f, Er-03g, Er-03h.
+
+## What happens at the end of a book?
+
+Reaching the end may ask whether to mark finished.
+
+- After confirm, shelf progress stays at 100% and status is Finished.
+- Marking does not change resume-position rules and does not rewrite bookmarks automatically.
+- You can undo the mark anytime from the book menu on the shelf.
+
+## FAQ
+
+**First open is slow or still loading?**
+
+First open may briefly unpack or build cache. After timeout close the tab, refresh the shelf, and retry.
+
+**Vertical Japanese book layout does not fit?**
+
+Try menu **Force horizontal**.
+
+**Want different fonts and background?**
+
+Font, size, and background follow Obsidian theme and appearance; the reader does not ship a separate skin (rationale: Er-00a).
+
+---
+
+Previous: Er-01a Install and open the bookshelf · Next: Er-01c Bookmarks, progress, and resume pins

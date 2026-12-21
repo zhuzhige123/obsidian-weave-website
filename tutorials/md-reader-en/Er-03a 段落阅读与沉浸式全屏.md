@@ -1,48 +1,92 @@
-Paragraph focus helps with close reading, difficult sentences, and chapters you want to slow down. Prefer the **paragraph reading ruler**: stay in the normal paginated layout and focus one paragraph at a time. Extract-style **paragraph mode** is being replaced by the ruler (planned deprecation). Immersive fullscreen hides Obsidian chrome and leaves only the body. Translucency gradient adds atmosphere to regular reading. These are mostly premium; the reading ruler also includes a **3-day trial from first use**. Details below:
+# Er-03a Paragraph reading and immersive fullscreen
 
-## 1. Paragraph reading ruler (recommended · premium · 3-day trial)
-1. Open a book and turn on **Paragraph reading ruler** from the reading submenu or left toolbar.
-2. The rest of the page dims so one visible paragraph stays clear (including headings, figures, and citations). You can still select, highlight, and turn pages.
-3. Move by paragraph with ↑↓ or J/K; at the end of a page, ↓ continues to the next page / chapter and resumes from its first paragraph.
-4. The float panel adjusts dim strength and can enable paragraph random roam to jump anywhere in the book.
-5. Tap to lock / unlock focus. Mutually exclusive with extract-style paragraph mode—enabling one turns the other off.
-6. Premium: free for 3 days from first real use, then Pro required.
+## Overview
 
-## 2. Paragraph reading mode (extract-style · planned deprecation)
-1. In reader settings, confirm **Enable paragraph reading mode** is on. When off, menu entries disappear.
-2. Open a book and turn on **Paragraph mode** from the menu or top bar.
-3. The UI pulls the current paragraph into a separate panel; you can turn screens within the paragraph and move to previous / next paragraph.
-4. You can fine-tune font size for this mode (per on-screen controls).
-5. Exit to return to page-turn or continuous scroll.
-6. Menus and the page show a **planned deprecation** tag; if you still prefer this feature, email detailed feedback.
+### What is paragraph reading?
 
-## 3. Paragraph interface style
-**Paragraph interface style** in the menu switches the look of extract-style paragraph mode.
+Paragraph reading keeps attention on the current paragraph—good for close reading, hard sentences, and chapters you need to slow down. Two implementations coexist: the **paragraph reading ruler** (recommended; stays in the original layout) and **extracted paragraph mode** (planned deprecation). Immersive fullscreen and translucent gradient handle overall atmosphere.
 
-1. **Focus halo**: Current paragraph stands out more.
-2. **Blend into background**: More restrained, less decoration.
-3. **Dashed border**: Outlines the current paragraph with a line frame.
+### Which of the two implementations?
 
-## 4. Paragraph transition effects
-**Paragraph transition effects** control motion between paragraphs in extract-style mode—e.g. steady, fade, light drop, horizontal slide, slide in, lift, drift, settle, expand, curtain, pulse, and more.
+| Implementation | Form | Status |
+|---|---|---|
+| Paragraph reading ruler | Stay in the original layout; dim the rest; focus one visible paragraph at a time | Recommended; includes 3-day trial |
+| Extracted paragraph mode | Pull the current paragraph into a separate panel | Planned deprecation |
 
-1. Pick an effect that does not make you dizzy or feel sluggish.
-2. For efficiency, **Steady** works well.
-3. **No paragraph to jump to** means chapter structure is not suitable for paragraph mode—exit and use normal reading or the paragraph reading ruler.
+They are mutually exclusive—turning one on turns the other off.
 
-## 5. Random paragraph
-Both extract-style paragraph mode and the reading-ruler float can offer **Random paragraph** to re-read one segment.
+### How does the paragraph reading ruler work?
 
-1. Good for review or breaking sequential reading habit.
-2. When no paragraph is available, you are told it cannot be used.
+When on, the rest dims and only one visible paragraph is clearly focused (including headings, figure blocks, and notes); you can still select, highlight, and turn pages. Use ↑ ↓ or J / K to move by paragraph; ↓ past the last paragraph on the page turns to the next page / chapter and continues from the first paragraph there.
 
-## 6. Immersive fullscreen
-1. Use **Enter immersive fullscreen**.
-2. Obsidian UI chrome hides for focus.
-3. **Exit immersive fullscreen** anytime to restore normal layout.
+## Paragraph reading ruler (recommended)
 
-## 7. Regular reading translucency gradient
-In non-fullscreen regular reading, you can overlay a translucency gradient on the chapter surface.
+1. Open a book; open **Paragraph reading ruler** from the reading submenu or left toolbar.
+2. When on, the rest dims and only one visible paragraph is clearly focused (including headings, figure blocks, and notes); you can still select, highlight, and turn pages.
+3. Use ↑ ↓ or J / K to move by paragraph; ↓ past the last paragraph on the page turns to the next page / chapter and continues from the first paragraph there.
+4. The floating panel adjusts dim strength; optional random paragraph roam jumps to any paragraph in the book and keeps focus.
+5. Tap to lock / unlock focus; mutually exclusive with extracted paragraph mode—turning one on turns the other off.
+6. Free for 3 days from first real use; then Pro is required.
 
-1. Toggle **Regular reading translucency gradient** in the menu.
-2. This is separate from immersive fullscreen—it affects regular reading atmosphere only.
+## Extracted paragraph mode (planned deprecation)
+
+1. In reader settings confirm **Enable paragraph reading mode**; when off the menu entry is hidden.
+2. Open a book; open **Paragraph mode** from menu or top.
+3. UI pulls the current paragraph into a separate panel; you can page inside the paragraph and switch previous / next paragraph.
+4. Font size in that mode can be tweaked (trust UI controls).
+5. Exit returns to paginated or continuous scroll.
+6. Entry and page labels say **planned deprecation**; if you still want it, email feedback with reasons.
+
+### Paragraph UI style
+
+Menu **Paragraph UI style** applies only to extracted paragraph mode.
+
+| Style | Look |
+|---|---|
+| Focus glow | Current paragraph more prominent |
+| Blend into background | More restrained, less decoration |
+| Dashed border | Frame marks the current paragraph |
+
+### Paragraph transition effects
+
+**Paragraph transition** controls transitions between paragraphs in extracted mode—options such as calm, fade, soft land, horizontal page, slide in, lift, drift, gather, expand, curtain, pulse, and more.
+
+- Pick one that does not dizzy you or feel sluggish; for efficiency use **Calm**.
+- Prompt **No paragraphs to jump to** means this chapter’s structure does not segment well—exit paragraph mode for normal reading or the paragraph reading ruler.
+
+### Random paragraph
+
+Both extracted mode and the ruler floating panel can offer **Random paragraph** for rereading a stretch.
+
+- Good for review, or breaking sequential habit.
+- Unavailable when there are no jumpable paragraphs.
+
+## Overall atmosphere
+
+### Immersive fullscreen
+
+**Enter immersive fullscreen** hides Obsidian chrome for focus; **Exit immersive fullscreen** returns to normal layout anytime.
+
+### Regular reading translucent gradient
+
+Outside fullscreen, the menu can toggle **Regular reading translucent gradient**—a gradient over chapter surfaces.
+
+Separate from immersive fullscreen; it only affects regular reading atmosphere.
+
+## FAQ
+
+**No Paragraph mode entry in the menu?**
+
+Confirm **Enable paragraph reading mode** in reader settings; when off the entry is hidden.
+
+**Prompt “No paragraphs to jump to”?**
+
+This chapter’s structure does not segment well—exit paragraph mode for normal reading or the paragraph reading ruler.
+
+**Can both paragraph modes run together?**
+
+No. They are mutually exclusive; turning one on turns the other off.
+
+---
+
+Previous: Er-02i Body vault wikilinks · Next: Er-03b Vocabulary marks

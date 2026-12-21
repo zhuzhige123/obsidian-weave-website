@@ -1,29 +1,59 @@
-The Pomodoro focus timer accumulates focus from **real reading time**—it does not count every backlink jump on a wall clock. A full tomato counts once; a partial one can continue later. The reader shows a tomato bar and stats. Mostly premium-related; follow settings and license. Details below:
+# Er-03f Pomodoro focus timer
 
-## 1. Enable and Disable
-1. Open reader settings and find **Enable focus Pomodoro timer**.
-2. On by default. Turning it off hides the top focus entry and the tomato bar.
-3. Turn it back on when you want focus rhythm; excerpts and progress data themselves are unchanged.
+## Overview
 
-> Note: Tomatoes serve “sit down and read” rhythm; they can align with tomato footprints on home stats / activity heatmap. Design: `Er-00a 设计理念下的一些考虑`.
+### What is the pomodoro focus timer?
 
-## 2. How Time Accumulates
-1. While you are reading, time fills the current tomato.
-2. When full, it counts as one completed tomato (a notice may appear).
-3. Leave mid-tomato: progress is kept and can continue next time—no forced reset to zero.
-4. Bookshelf activity heatmaps may also show tomato activity by day (premium / trial per UI).
+It accumulates **real reading time**, not every wall-clock pause from source jumps. One tomato completes when filled; unfinished progress carries over. The reader shows a tomato bar and stats.
 
-## 3. Display Mode
-**Focus tomato display** in settings:
+### Why not a plain countdown?
 
-1. **Expanded (row of tomatoes)**: completed tomatoes in a row—easy to count.
-2. **Summary (tomato + number)**: one tomato plus a count—more compact.
+In Obsidian, pausing to write notes or jump back to check the source is normal. A wall-clock countdown counts those pauses as “reading time.” Pomodoro serves the rhythm of sitting down to read, and can be compared with homepage stats and activity heat tomato footprints (see Er-00a).
 
-## 4. Bar Position
-1. Default is bottom-left of the reader, near page controls.
-2. Long-press the bar to drag it so it does not block body text or controls.
-3. Double-click the bar, or use **Reset tomato timer position** in settings, to restore the default.
-4. Reset is available only after you have dragged it at least once.
+### How does time accumulate?
 
-## 5. vs Remaining Reading Time
-Tomatoes answer “how long did I focus this session?” Remaining reading time answers “about how long left in the chapter / book?” Both can be on. See `Er-03g 剩余阅读时间`.
+- While you are reading, time fills the current tomato.
+- When full, it counts as one completed tomato and may show a completion cue.
+- Leave early and progress is kept—next open resumes, no reset to zero.
+- Bookshelf activity heat may also show tomato-related activity by day (Premium / trial per UI).
+
+## Toggle
+
+1. Open reader settings → **Enable focus pomodoro timer**.
+2. On by default. When off, the top focus entry and tomato bar hide together.
+3. Turn it on only when you want focus rhythm; excerpts and progress data are untouched.
+
+## Display modes
+
+| Mode | Form | Best for |
+|---|---|---|
+| Expanded (row of tomatoes) | Completed tomatoes laid out | Counting at a glance |
+| Stacked stats (tomato + number) | One tomato plus a number | Saving UI space |
+
+## Tomato bar placement
+
+- Default: bottom-left of the reader, near page controls.
+- Long-press and drag elsewhere so it does not cover body or controls.
+- Double-click the bar, or settings **Restore pomodoro timer position**, to reset; that button is only available after you have dragged it.
+
+## Split with remaining reading time
+
+Pomodoro answers “how long did I focus this session”; remaining reading time answers “how long left in this chapter / book.” Both can be on; they do not replace each other (Er-03g).
+
+## FAQ
+
+**Does leaving mid-tomato reset it?**
+
+No. Unfinished progress is kept and resumes next time.
+
+**Restore pomodoro timer position does nothing?**
+
+That button is only available after you have dragged the bar; otherwise it is already at the default.
+
+**Does turning pomodoro off drop excerpts or progress?**
+
+No. The toggle only affects the focus entry and tomato bar display.
+
+---
+
+Previous: Er-03e Footnotes and hidden text · Next: Er-03g Remaining reading time

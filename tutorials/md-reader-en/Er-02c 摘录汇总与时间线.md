@@ -1,55 +1,92 @@
-The reader sidebar can gather the current book’s excerpts into cards, or show a date-based timeline across the whole bookshelf. Lists suit organizing one book; timelines suit reviewing what you clipped across books in recent days. Details below:
+# Er-02c Excerpt summary and timeline
 
-## 1. Open This Book’s Excerpt List
+## Overview
+
+### What is excerpt summary?
+
+The sidebar can collect this book’s excerpts into a card list, or show the whole shelf’s excerpt trail by date. The list suits organizing one book; the timeline suits “what did I excerpt across books in the last few days.”
+
+### Where does summary data come from?
+
+The sidebar only aggregates vault excerpts it can index—entries written to Markdown (etc.) with book location info (Er-02a). Empty usually means nothing succeeded in writing, not that the reader forgot.
+
+### Which of the two views?
+
+| View | Form |
+|---|---|
+| List cards | Per-item cards for filter and batch actions |
+| Timeline view | Review this book’s excerpts by date |
+
+## Open this book’s excerpt list
+
 1. Open a book and show the sidebar.
-2. Switch to the **Excerpts** tab.
-3. The list loads indexed highlights and thoughts for this book.
-4. With no excerpts yet, you are prompted: select text while reading and review it here later.
+2. Switch to the **Excerpts** tab to load indexed highlights and thoughts.
+3. When empty: select text while reading to review here later.
 
-## 2. What Each List Card Can Do
-Each excerpt card typically lets you:
+## What can a card do?
 
-1. View excerpt body and thought.
-2. Click to locate the original text in the book.
-3. **Jump to note**—open the Markdown (or other) file that holds the entry.
-4. Delete a single excerpt (with confirmation as prompted).
+| Action | Result |
+|---|---|
+| View | Excerpt body and thoughts |
+| Click card | Locate original in the book |
+| Jump to note | Open the Markdown (etc.) that holds it |
+| Delete | Delete one excerpt; follow confirm prompts |
 
-## 3. Filter and Search
-When excerpts pile up, use sidebar search.
+## Filter and search
 
-1. Type keywords to match excerpt content.
-2. You can also use property prefixes, e.g. `tag:`, `source:`, `comment:`, `type:`, `color:`, `chapter:`.
-3. Narrow by thought status, note type, highlight color, and more.
-4. With no matches, you are prompted to adjust conditions.
+Type keywords to match excerpt content, or narrow with property prefixes:
 
-## 4. Sort
-When excerpts show as **list cards**, you can change sort order.
+| Prefix | Role |
+|---|---|
+| `tag:` | By tag |
+| `source:` | By source |
+| `comment:` | By thought |
+| `type:` | By note type |
+| `color:` | By highlight color |
+| `chapter:` | By chapter |
 
-1. Position in book: front to back, or back to front.
-2. Created time: newest first, or oldest first.
+Also narrow by thought state, note type, highlight color. No matches: adjust those conditions.
 
-> Note: Sort by position suits chapter-order review; sort by time suits **what I highlighted yesterday**.
+## Sort
 
-## 5. List vs Timeline View
-This book’s excerpt area can switch between two displays.
+When excerpts show as **list cards**, switch sort.
 
-1. **List cards**: One card per entry—good for filtering and batch actions.
-2. **Timeline view**: Review this book’s excerpts by date.
+| Sort | Direction | Best for |
+|---|---|---|
+| Position in book | Front to back / back to front | Review by chapter order |
+| Created time | Newest first / oldest first | “What did I mark yesterday” |
 
-## 6. Batch Select, Export, and Delete
-In list view you can enter batch selection.
+## Batch select, export, delete
 
-1. Open **Batch select** from the menu and check multiple items.
+1. Menu **Batch select**, then check multiple items.
 2. **Select all current results** or **Clear selection**.
-3. **Export selected excerpts** or **Export current filter results**. Export details in `Er-04a 导出笔记与模板`.
+3. **Export selected excerpts** or **Export current filter results**—formats in Er-04a.
 4. **Delete selected excerpts** confirms the count first.
 
-> Note: Deleting excerpts may also affect re-highlight in the book. Confirm a copy remains in notes for important content.
+Note: deleting excerpts may also affect body echo. For important content, confirm the note still has a copy.
 
-## 7. Full-Bookshelf Timeline
-Run **Full-bookshelf timeline** from the command palette, or open the matching view in the sidebar.
+## Whole-shelf timeline
 
-1. Browse excerpts from bookshelf books by date.
-2. Good for reviewing a stretch of reading without opening each book.
-3. Click an entry to try jumping back to the original text.
-4. Without premium, you are told this is an advanced feature.
+Command palette **Whole-shelf timeline**, or open the matching sidebar view.
+
+- Browse excerpts across shelf books by date—review a stretch of reading without opening each book.
+- Click an item to try jumping to the original.
+- Locked builds prompt that this is Premium.
+
+## FAQ
+
+**Why is the excerpt list empty?**
+
+The sidebar only aggregates vault excerpts it can index. First confirm successful write via Er-02a’s switch table.
+
+**No results after filtering?**
+
+Adjust thought state, note type, highlight color, etc., or clear property prefixes and retry.
+
+**Does batch delete remove content in notes?**
+
+Deleting excerpts may also affect body echo; for important content confirm the note still has a copy before deleting.
+
+---
+
+Previous: Er-02b Highlights, thoughts, and styles · Next: Er-02d Bidirectional tracing and body echo

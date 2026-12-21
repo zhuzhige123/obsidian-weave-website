@@ -1,76 +1,113 @@
-Excerpts only become syncable, backlinkable notes when they land in Vault files. The reader uses those backlinks to re-highlight the book. Details below:
+# Er-02a Excerpt workflow
 
-## 1. Where Excerpts Can Go
-Pick by scenario:
+## Overview
 
-1. **Per-book excerpt Markdown (default)**: Created or appended on highlight—see the next section.
-2. **A Markdown note you choose**: Open a `.md`, place the cursor, then turn on top **Auto insert**.
-3. **Canvas**: After binding a canvas, excerpts become nodes. See `Er-02e Canvas 脑图摘录`.
-4. **Weave Review decks**: With Weave Review installed, fill memory cards. See `Er-04c 与 Weave Review 制卡、增量阅读、AI 联动`.
+### What is the excerpt workflow?
 
-> Note: The reader does not treat invisible plugin cache as formal notes. Long-term keep requires Vault files.
+In the reader body, select text and tap Highlight on the toolbar; the excerpt is saved into the Markdown file you chose. Body echo uses the backlink info in the excerpt annotation block. The loop is:
 
-## 2. Auto-Write Book Excerpt Notes on Highlight
-**Auto-write book excerpt notes on highlight** is on by default and is separate from top **Auto insert**.
+**Select → choose destination → write file → echo → sync**.
 
-1. With **Auto insert off**: Highlighting creates a Markdown excerpt named after the book in Obsidian’s **default new-note folder** (or appends if that book already has one).
-2. The note carries book backlinks and frontmatter so body re-highlight and the sidebar excerpt list can index it.
-3. Turn the setting off if you do not want automatic per-book notes; **Auto insert** and Canvas are unaffected.
-4. Design trade-offs: `Er-00a 设计理念下的一些考虑`.
+Read this article fully to see how destinations are decided and how echo works; before troubleshooting “highlight disappeared,” check the switch-combination table below.
 
-> Note: This is the default “mark and it sticks” path. To write into a specific note you are editing, use Auto insert below.
+### Where can excerpts land?
 
-## 3. Auto Insert: Current Note or Canvas
-Top **Auto insert** decides whether highlights write into the **current workflow**.
+| Place | Action | Best for |
+|---|---|---|
+| Book excerpt note (md, default) | Setting **Highlights auto-write to book excerpt note** | Highlight first, organize later |
+| A Markdown note you choose | Top **Automation** | Writing into one note while reading |
+| Canvas board | Menu **Canvas mind map** binding | Marginote-style mind maps |
+| Weave Review deck | Selection bar **Create card** | FSRS6 review of important excerpts |
 
-1. **On (insert)**: Excerpts go to the current Markdown cursor or a bound Canvas—good for a chosen file while reading.
-2. **Off**: No insert into the open note; if **Auto-write book excerpt notes on highlight** is still on, highlights still go to the per-book excerpt Markdown.
-3. Toolbar **Copy** still puts content on the clipboard for other apps.
+### How do the two switches decide destination?
 
-## 4. Recommended Flow (Write into a Specific Note)
-First time writing into one note while reading:
+**Highlights auto-write to book excerpt note** is in reader settings (on by default); **Automation** is on the reader top bar (off by default). They are independent; results combine into one table:
 
-1. Create or open a Markdown note as this book’s reading journal.
-2. Place the cursor where excerpts should land.
-3. Open the book and turn on top **Auto insert**.
-4. Select text in the body and create a highlight or excerpt from the selection toolbar.
-5. Switch back to the note; confirm the excerpt and a clickable book backlink.
-6. Click the book icon or link; you should jump back to the matching place in the book.
+| Auto-write to book excerpt note | Automation | Excerpt lands in |
+|---|---|---|
+| On | Off | Book excerpt note—create or append by book title |
+| On | On | Cursor in current Markdown, or bound Canvas (Automation wins) |
+| Off | Off | No destination—highlights do not persist |
+| Off | On | Cursor in current Markdown, or bound Canvas |
 
-> Note: Auto insert fails if there is no active Markdown editor. Keep the note tab open with the cursor in the editor. If you only want the automatic per-book excerpt note, leave Auto insert off.
+Turning off the first does not affect Automation insert or Canvas; turning off Automation does not affect the first. Selection-bar **Copy** is always available—content goes to the clipboard for other apps.
 
-## 5. Selection Toolbar
-After selecting body text, common actions include:
+Book excerpt notes carry book backlinks and frontmatter ids for body echo and sidebar index. Why two switches: Er-00a.
 
-1. Pick highlight color.
-2. Insert excerpt (into the current note when Auto insert is on) or copy.
-3. Add a thought.
-4. Copy plain text.
-5. Create a card (needs Weave Review).
-6. Add to vocabulary (see `Er-03b 生词标注与词汇表`).
+## Workflow examples
 
-## 6. Why a Highlight Disappears
-Usually nothing landed in a Vault file.
+#### Example 1: Highlight first, organize later (default)
 
-1. **Auto-write book excerpt notes** is off, Auto insert is off, and no Canvas is bound—nowhere to write.
-2. Auto insert is on, but no usable Markdown / Canvas is open—insert fails.
-3. Inserted content lacks a backlink, so the reader cannot re-highlight.
-4. The source note was deleted, moved out of the Vault, or the path broke.
+Keep **Highlights auto-write to book excerpt note** on and top **Automation** off—that is the default; no extra setup. Select text and highlight while reading; excerpts create or append a Markdown named after the book in Obsidian’s default new-note folder, with book backlinks and body echo.
 
-> Note: The sidebar **Excerpts** list indexes Vault excerpts it can find. An empty list usually means nothing was written successfully.
+#### Example 2: Write into one note while reading
 
-## 7. How Body Re-Highlight Works
-After notes are written, the reader scans book location data in those excerpts and paints the matching sentences.
+1. Create or open a Markdown as this book’s reading note.
+2. Place the cursor where excerpts should insert.
+3. Open the book and turn on top **Automation**.
+4. Select body text and create a highlight or excerpt from the selection bar.
+5. Switch back to the note and confirm insert with a clickable book backlink.
+6. Click the book icon or link in the note to jump to the matching place in the book.
 
-1. Color changes and thoughts on the same excerpt update the re-highlight when possible.
-2. Clicking the book icon in a note or Canvas jumps back (precise locate may need premium—see `Er-02d 双向溯源与正文回显`).
-3. Deleting that excerpt in the note removes the re-highlight in the book.
+Note: Automation insert fails if there is no active Markdown editor. Keep the note tab open and the cursor in the edit area before inserting.
 
-> Note: Re-highlight depends on note content—not a separate highlight store. Editing the note edits the book’s marks.
+#### Example 3: Lay excerpts out as a mind map
 
-## 8. Mobile and Multi-Device
-Excerpts live in Vault files and follow your sync.
+In menu **Canvas mind map**, bind a canvas; excerpts become board nodes. Full flow: Er-02e.
 
-1. Sync the whole Vault (official Sync, iCloud, cloud Vault sync, etc.).
-2. Do not force-sync cache under `.obsidian/plugins/weave-epub-reader/`.
-3. On a new device, open notes to confirm excerpts exist, then open the book for re-highlight.
+## Selection toolbar
+
+| Action | Result |
+|---|---|
+| Choose color | Five-color highlights (Er-02b) |
+| Insert excerpt | Writes into the current note when Automation is on |
+| Copy | Clipboard; may include link formats |
+| Add thought | Short comment attached to that excerpt |
+| Copy plain text | No styles or links |
+| Create card | Fills Weave Review’s create flow (plugin required) |
+| Add to vocabulary | Needs related capability (Er-03b) |
+
+## Echo: how notes and body point at each other
+
+After writing a note, the reader scans book location info in excerpts and paints highlights on matching sentences in the original.
+
+- Same excerpt: color changes and thoughts update echo when possible.
+- In notes or Canvas, click the book icon to jump back (precise location may need Premium—Er-02d).
+- Delete that excerpt in the note and body echo disappears with it.
+
+Echo depends on note content—there is no separate unrelated highlight library. **Editing the note is editing this book’s marks.**
+
+## Multi-device
+
+Excerpts live in vault files and stay consistent across devices via whatever sync you use.
+
+- Sync the whole vault: official Sync, iCloud, cloud sync of the vault, etc.
+- You need not force-sync cache under `.obsidian/plugins/weave-epub-reader/`.
+- On a new device, open notes first to confirm excerpts, then open the book to check echo.
+
+Full sync scope: Er-04b.
+
+## FAQ
+
+### Why do highlights vanish quickly?
+
+There is only one direction of cause: they never landed in a vault file.
+
+| Symptom | Cause |
+|---|---|
+| Vanish soon after marking | Both switches are in “don’t write,” and no Canvas bound |
+| Automation on but nothing written | No usable Markdown / Canvas open; insert failed |
+| Written but no echo | Inserted content lacks backlink; reader cannot echo from it |
+| Used to exist, then gone | Source note deleted, moved out of vault, or path broken |
+
+### Why is the sidebar Excerpts list empty?
+
+The sidebar only aggregates vault excerpts it can index. Empty usually means nothing succeeded in writing—check destinations in the table above, not “the reader forgot.”
+
+### I only want per-book auto notes—do I need Automation?
+
+No. Keep the first switch on and Automation off—that is the default.
+
+---
+
+Previous: Er-01d Bookshelf playlists · Next: Er-02b Highlights, thoughts, and styles

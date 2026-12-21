@@ -1,26 +1,50 @@
-Academic books and textbooks often have footnotes and endnotes. The reader can pop a floating panel when you tap a reference number, or jump to the note location. Strikethrough and hidden text help close reading by temporarily hiding rejected sentences. Footnote popover preview is mostly premium support. Details below:
+# Er-03e Footnotes and hidden text
 
-## 1. Tap Footnote Reference
-**Tap footnote reference** in the menu decides what happens when you click a number.
+## Overview
 
-1. **Show footnote popover**: Read the note without leaving the body.
-2. **Jump to footnote location**: Scroll to end-of-chapter or where the note lives.
-3. Popover title may distinguish **Footnote** vs **Endnote**.
+### What does this article cover?
 
-## 2. Popover vs Jump
-1. Quick source check or skim the note: use popover.
-2. Long note you also want to select from: jump to footnote location.
-3. If neither finds content, the book may use plain parentheses instead of standard footnote structure.
+Academic books and textbooks often have footnotes and endnotes. The reader can show a popover when you tap a marker, or jump to the note location. Strikethrough and hidden text help tuck away rejected sentences during close reading.
 
-## 3. Hide Strikethrough Text
-If strikethrough means **this passage is void**, the body looks messy.
+### What happens when I tap a footnote marker?
 
-1. Turn on **Hide strikethrough text** or related **Hide text** options.
-2. When checking the original, enable **Show hidden text and strikethrough in sidebar**.
-3. Display may be inline, right column, etc.—per menu.
+Menu **Click footnote marker** decides what a number tap does.
 
-## 4. Top Badge
-Resume position can use a top badge, with optional **Sticker shake effect**.
+| Option | Behavior |
+|---|---|
+| Show footnote popover | Stay in the body and read the note first; the popover title may distinguish footnote vs endnote |
+| Jump to footnote location | Scroll to chapter end or where the note lives |
 
-1. Turn off shake if it distracts; keep the position hint.
-2. Badges are unrelated to footnotes—they share reading decoration settings.
+### When popover vs jump?
+
+| Scenario | Choose |
+|---|---|
+| Quick check of a citation or skim a note | Popover |
+| Long notes, or you want to select inside the note | Jump to footnote location |
+| Neither finds content | The book may use plain parentheses instead of a real footnote structure |
+
+## Hide strikethrough text
+
+Strikethrough for “this is void” can clutter the page.
+
+1. Enable **Hide strikethrough text** (or the related option).
+2. When you need the original wording, enable **Show hidden text and strikethrough in the sidebar**.
+3. Placement may be on the line, a right column, etc.—follow the menu.
+
+## Top badge
+
+The resume-reading position can use a top badge, with optional **Sticker shake**. Turn shake off if it distracts; the position cue remains. The badge is unrelated to footnotes—it just lives among reading decoration settings.
+
+## FAQ
+
+**Tapping a footnote marker does nothing / note not found?**
+
+The book may use plain parentheses instead of a real footnote structure; neither popover nor jump can recognize that.
+
+**Can I recover hidden sentences?**
+
+Yes. Enable **Show hidden text and strikethrough in the sidebar** to compare with the original. Hiding only affects display; it does not delete content.
+
+---
+
+Previous: Er-03c TOC marks and whole-book map · Next: Er-03f Pomodoro focus timer
