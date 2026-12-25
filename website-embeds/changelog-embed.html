@@ -623,9 +623,135 @@
             github: "https://github.com/zhuzhige123/obsidian---Weave/releases",
             entries: [
               {
+                version: "1.3.10",
+                date: "2026-12-22",
+                latest: true,
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：Obsidian 左侧功能栏可显示「新建卡片」入口，并可在基础设置中开关",
+                        "新增：卡片管理看板密度增加「瀑布流」，用现有卡片展示完整内容、高度随内容伸缩",
+                      ],
+                      en: [
+                        "Added: Optional left-ribbon “New card” button; toggle it in Basic settings",
+                        "Added: Card Management kanban density option “Waterfall” — same cards, full content, height follows content",
+                      ],
+                    }
+                  },
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：卡片详情改为官方模态壳与侧边色条；悬停提示、记忆曲线控件与空状态更清晰，文案可随界面语言切换",
+                        "优化：「转为 Markdown」改为官方弹窗；导出普通笔记时去掉插件机读字段，成功后打开笔记，菜单与弹窗用词统一",
+                        "优化：记忆学习侧栏悬停提示改用 Obsidian 官方样式",
+                        "优化：侧栏「查看信息」改用信息图标，避免与编辑预览的眼睛图标混淆",
+                        "优化：侧栏「更多设置」可切换紧凑模式；紧凑时按钮更密，栏宽仍贴齐右侧",
+                        "优化：编辑卡片侧栏隐藏学习会话专属选项（计时、媒体、出牌顺序等）",
+                        "优化：学习结算「知道了」改为扁平无边框按钮",
+                        "优化：关联卡片模式以单卡为锚，按 @_ 引用与父子家族筛选邻域；提示数量与管理列表所见一致",
+                        "优化：关联卡片模式按钮改用 Obsidian 官方悬停提示",
+                        "优化：卡片管理瀑布流的已显示数量固定在左下角，并以更清晰的数字层次展示",
+                        "优化：卡片管理看板列底显示「已显示 x/y」；加载更多改为扁平按钮；悬停提示改用官方样式",
+                        "优化：看板按优先级分组时与 YAML 优先级口径一致，避免只写在 frontmatter 时落错列",
+                        "优化：看板列头统计只计算当前可见列，大库时更轻",
+                      ],
+                      en: [
+                        "Improved: Card details uses the official modal shell and side accent bar; tooltips, memory-curve controls, and empty states are clearer and follow the UI language",
+                        "Improved: Convert to Markdown uses the official modal; exports strip plugin machine-readable fields, opens the note after success, and matches menu/dialog wording",
+                        "Improved: Study sidebar hover tips now use Obsidian’s official tooltip style",
+                        "Improved: Sidebar “View info” uses an info icon so it no longer clashes with the edit/preview eye icon",
+                        "Improved: Compact mode can be switched in More settings; buttons pack denser while the column still fills the right edge",
+                        "Improved: Edit Card sidebar hides study-session-only options (timers, media, card order, etc.)",
+                        "Improved: Celebration “Got it” is a flat, borderless button",
+                        "Improved: Related Cards mode anchors on one card and filters its @_ / family neighborhood; the notice count matches what the management list shows",
+                        "Improved: Related Cards mode button uses Obsidian’s official tooltip",
+                        "Improved: Card Management masonry “shown count” stays pinned bottom-left with clearer number hierarchy",
+                        "Improved: Kanban columns show “Showing x/y”, use a flat Load more control, and official tooltips",
+                        "Improved: Priority grouping on kanban matches YAML priority so frontmatter-only values no longer land in the wrong column",
+                        "Improved: Kanban column header stats only scan currently visible columns",
+                      ],
+                    }
+                  },
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：切换到表格等不可点选视图时，自动关闭关联卡片模式",
+                        "调整：关联卡片相关说明改为邻域描述，与「当前文档筛选」区分",
+                        "调整：以题库 Markdown 为来源时，看板仅展示数据，不再支持拖拽改写",
+                        "调整：移动端看板关闭 HTML5 拖拽改属性（桌面端仍可用）",
+                      ],
+                      en: [
+                        "Changed: Leaving grid/kanban for non-clickable views (e.g. table) turns Related Cards mode off",
+                        "Changed: Related Cards copy describes a neighborhood, distinct from Active Document Filter",
+                        "Changed: Exam Markdown as a Card Management source is display-only on kanban — drag no longer rewrites data",
+                        "Changed: Mobile kanban disables HTML5 drag-to-edit (desktop unchanged)",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：「转为 Markdown」勾选删除原卡片时增加二次确认",
+                        "修复：卡片管理时间线在部分主题或英文界面下轴线偶发显示成双线",
+                        "修复：主菜单「牌组分组」缺少图标",
+                        "修复：紧急优先级在侧栏正确显示四个感叹号",
+                        "修复：源块复制失败提示可按界面语言显示",
+                        "修复：侧栏切到紧凑模式后右侧不再多出一条空白",
+                        "修复：文档筛选状态栏关闭按钮不再被主题做成凸起边框",
+                      ],
+                      en: [
+                        "Fixed: Convert to Markdown asks for confirmation before deleting the original card",
+                        "Fixed: Card Management timeline axis no longer doubles under some themes or English UI",
+                        "Fixed: Main menu “Deck groups” shows its icon again",
+                        "Fixed: Urgent priority shows four bangs correctly in the sidebar",
+                        "Fixed: Source-block copy-failure notice follows the UI language",
+                        "Fixed: Compact sidebar no longer leaves a blank strip along the right edge",
+                        "Fixed: Document-filter status bar close button no longer picks up a raised theme border",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.3.9",
+                date: "2026-12-19",
+                groups: [
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：激活授权闸门次级操作改为四链导航（功能对比 · 分享兑换 · 领取体验码 · 购买），与 Weave Reader 对齐",
+                        "优化：领取体验码可展开 QQ 群与开发者邮件入口，便于申请体验激活码",
+                        "优化：设置授权区对比入口支持仅打开功能对比面板",
+                      ],
+                      en: [
+                        "Improved: License gate secondary actions now use a four-link nav (Compare · Redeem · Trial code · Buy), aligned with Weave Reader",
+                        "Improved: Trial code expands QQ group and developer-email contacts to request an experience activation code",
+                        "Improved: Settings license compare entry can open the compare panel only",
+                      ],
+                    }
+                  },
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：移除旧版三按钮激活弹窗实现，统一为浮层闸门交互",
+                      ],
+                      en: [
+                        "Changed: Removed the legacy three-button activation modal; activation uses the unified floating gate",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "1.3.8",
                 date: "2026-12-16",
-                latest: true,
                 groups: [
                   {
                     type: "improved",
@@ -2032,9 +2158,409 @@
             github: "https://github.com/zhuzhige123/obsidian-weave-reader/releases",
             entries: [
               {
+                version: "1.4.1",
+                date: "2026-12-25",
+                latest: true,
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：定义文件夹设置可显示是否正在跟随 Note Definitions，以及实际解析到的路径；自定义路径时可一键清除并改回跟随",
+                      ],
+                      en: [
+                        "Added: Definitions folder setting shows whether Weave is following Note Definitions and which path was resolved; clear a custom path in one click to follow again",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：留空跟随 Note Definitions 时，正确读取该插件的定义文件夹配置（含已保存的 data.json），不再读错位置导致找不到定义",
+                        "修复：设置页定义文件夹输入框输入时不再被整页重绘打断焦点",
+                        "修复：在 Note Definitions 中更改定义文件夹后，重新打开 Weave 设置即可看到新路径，无需重启 Obsidian",
+                      ],
+                      en: [
+                        "Fixed: Leaving the definitions folder empty now correctly follows the Note Definitions plugin folder (including its saved data.json), instead of reading the wrong place and missing definitions",
+                        "Fixed: Typing in the definitions folder field on the settings page no longer loses focus from a full panel remount",
+                        "Fixed: After changing the definitions folder in Note Definitions, reopening Weave settings shows the new path without restarting Obsidian",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.4.0",
+                date: "2026-12-25",
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：支持将阅读摘录写入 Excalidraw 脑图——与现有 Canvas 脑图并列，可按书绑定绘图并自动落成卡片节点",
+                        "新增：摘录卡片沿用当前 Excalidraw 画笔（描边、填充、圆角、线宽等），外观与手动绘制一致",
+                        "新增：卡片含正文摘录、书名/章节·页码出处，并带可点击溯源链接，跳回阅读器对应位置",
+                        "新增：Excalidraw 摘录可回显为阅读器正文高亮（含 Drawing 压缩时仍可从 Element Links 恢复）",
+                        "新增：支持向下 / 向右 / 向上 / 向左延伸；链式续写时卡片共轴对齐，箭头贴边中点接入（非穿入卡片中心）",
+                        "新增：可选固定锚点或从选中元素分支；未选中时自动续写上一节点",
+                        "新增：脑图延伸方向会按绑定绘图持久化，重启 Obsidian 后仍沿用上次方向",
+                        "新增：阅读器工具栏可绑定 / 切换 Excalidraw 绘图，并与 Canvas 脑图互斥切换",
+                      ],
+                      en: [
+                        "Added: Send reading excerpts into Excalidraw mind maps—alongside existing Canvas mind maps—with per-book drawing binding and automatic card nodes",
+                        "Added: Excerpt cards follow the current Excalidraw brush (stroke, fill, roundness, line width, and more) so they match shapes you draw by hand",
+                        "Added: Cards include the quote, book/chapter·page citation, and a clickable deep link back to the matching place in the reader",
+                        "Added: Excalidraw excerpts echo as in-reader highlights (recoverable via Element Links even when Drawing JSON is compressed)",
+                        "Added: Extend down / right / up / left; chain inserts stay co-axial with edge-midpoint arrows (tips on the border, not through the card center)",
+                        "Added: Optional pinned anchor or branch from a selected element; with no selection, continue from the previous node",
+                        "Added: Layout direction persists per bound drawing and survives Obsidian restarts",
+                        "Added: Reader toolbar can bind / switch an Excalidraw drawing, mutually exclusive with Canvas mind maps",
+                      ],
+                    }
+                  },
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：摘录卡片间距按脑图亲子级留白加宽，横向与竖向链不易挤在一起",
+                        "优化：章节出处标签与阅读器当前位置对齐，多章节同文件时减少页码/章节错标",
+                      ],
+                      en: [
+                        "Improved: Wider parent–child spacing between excerpt cards so horizontal and vertical chains are less cramped",
+                        "Improved: Chapter citation labels track the reader’s current place more reliably when multiple chapters share one file",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：平板端阅读视图更多菜单可切换单栏 / 双栏；此前仅桌面顶栏有入口，且移动端设置会强制单页导致平板无法进入双页阅读",
+                        "修复：从上一正常包回收被发版 `i18n:prepare` 冲掉的多语言文案，并改为以现有 overlays 为种子增量重建，避免再次缩水成英韩混杂",
+                        "修复：为 Excalidraw 脑图相关界面补全日/韩/俄/德/西/法/阿译文",
+                        "修复：国际化默认语言改为英文，避免插件初始化前短暂或残留显示中文，造成韩语等界面中英/中韩混杂",
+                      ],
+                      en: [
+                        "Fixed: Tablet reader more-menu can switch single / double column; previously only the desktop toolbar exposed it, and mobile settings forced single-page so tablets could not enter dual-page reading",
+                        "Fixed: Restored locale strings that release `i18n:prepare` had wiped, and made overlay rebuild additive (seed from existing overlays) so packs no longer shrink into mixed EN/KO UI",
+                        "Fixed: Completed Excalidraw mind-map UI strings for ja/ko/ru/de/es/fr/ar",
+                        "Fixed: Default i18n language is English instead of Chinese, preventing Chinese from briefly or permanently leaking into Korean and other non-Chinese UIs before init",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.3.11",
+                date: "2026-12-24",
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：移动端分页阅读支持点按翻页（左右区翻页、中间区唤出界面），菜单可开关",
+                        "新增：移动端侧边目录可关闭书籍信息卡；关闭后不在原位保留恢复按钮，恢复仍走目录长按菜单",
+                      ],
+                      en: [
+                        "Added: Mobile paginated reading supports tap-to-turn (side zones turn pages; center reveals chrome), with a menu toggle",
+                        "Added: Mobile sidebar table of contents can hide the book info card; no restore control left in place—restore via the TOC long-press menu",
+                      ],
+                    }
+                  },
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：选区与高亮工具条的显示与关闭逻辑，点击非高亮正文等场景下关闭更顺手",
+                      ],
+                      en: [
+                        "Improved: Selection and highlight toolbar show/dismiss behavior, including closing when tapping non-highlighted body text",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：移动端阅读左右滑动时不易误开 Obsidian 侧边栏",
+                        "修复：移动端排版设置滑块在新版 Obsidian 上不再显示为异常竖条",
+                        "修复：侧边目录搜索框右侧边框不再被裁切",
+                        "修复：移动端侧栏搜索唤出键盘时底部不再出现多余空白",
+                        "修复：从笔记摘录跳回阅读时底部不再闪一下空白",
+                      ],
+                      en: [
+                        "Fixed: Horizontal swipes while reading on mobile are less likely to open Obsidian side drawers",
+                        "Fixed: Layout-settings sliders on mobile no longer render as oversized vertical thumbs under newer Obsidian",
+                        "Fixed: Sidebar TOC search field right edge is no longer clipped",
+                        "Fixed: Focusing the sidebar search field on mobile no longer leaves a large blank band above the bottom chrome",
+                        "Fixed: Jumping back from a note excerpt no longer flashes a blank band at the bottom of the reader",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.3.10",
+                date: "2026-12-23",
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：阅读进度刻度条支持首次使用起 3 天高级试用",
+                      ],
+                      en: [
+                        "Added: Reading progress scale now includes a 3-day Premium trial from first use",
+                      ],
+                    }
+                  },
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：移除阅读器内置使用教程弹窗；原「使用教程」入口改为打开官网阅读器教程页",
+                      ],
+                      en: [
+                        "Changed: Removed the in-reader tutorial popup; the Tutorial control now opens the official reader tutorial page on the website",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：将正文阅读标签页移到独立窗口后，选中文字不再不显示选区工具条",
+                        "修复：独立窗口中点击正文高亮后的工具条，外侧点击与窗口缩放时关闭更可靠",
+                        "修复：桌面端拖选页尾正文时不再轻易触发跨页自动翻页；移动端续选区与停顿翻页行为保持不变，桌面仍可用滚轮在拖选中跨页续选",
+                      ],
+                      en: [
+                        "Fixed: After moving the reading tab to a pop-out window, selecting text again shows the selection toolbar",
+                        "Fixed: In pop-out windows, the highlight toolbar dismisses more reliably on outside click and window resize",
+                        "Fixed: Desktop drag-select near page-end text no longer auto-turns the page too easily; mobile continue-zone dwell is unchanged, and desktop can still extend a selection across pages with the wheel while dragging",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.3.9",
+                date: "2026-12-23",
+                groups: [
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：各语言翻译改为单文件维护，发版时自动重建语言包，降低漏译与重复碎片导致的回归风险",
+                      ],
+                      en: [
+                        "Improved: Per-locale translations are consolidated into one manual file each, and language packs are rebuilt during release verification to reduce missing strings and fragment-driven regressions",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：日语、韩语等界面再次出现英文或中文混杂的问题；安装包内语言包与校对文案重新对齐",
+                      ],
+                      en: [
+                        "Fixed: Japanese, Korean, and other UI locales again showing mixed English or Chinese; release language packs are realigned with the curated translations",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.3.8",
+                date: "2026-12-23",
+                groups: [
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：高亮摘录积累较多时，新增摘录偶发清空书籍数据页中全部已有摘录的问题；解析失败或并发写入时会保留原文，不再整页覆盖丢失",
+                      ],
+                      en: [
+                        "Fixed: When many highlights had accumulated, adding a new excerpt could occasionally wipe all existing excerpts on the book data note; unparseable notes and concurrent writes now keep the on-disk callouts instead of rewriting the whole file empty",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.3.7",
+                date: "2026-12-22",
+                groups: [
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：正文中以图片代替的生僻字不再被当成整块插图放大换行，会按约一字大小跟正文排在一起",
+                        "修复：长目录侧栏不再反复强制滚到当前章或其它位置；浏览目录时不会被阅读进度拽回去",
+                      ],
+                      en: [
+                        "Fixed: Rare characters embedded as images in the body no longer render as oversized block figures; they stay inline at about one character size with the surrounding text",
+                        "Fixed: Long table-of-contents sidebars no longer keep forcing scroll to the current chapter or another spot; browsing the TOC is not yanked back by reading progress",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.3.6",
+                date: "2026-12-21",
+                groups: [
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：桌面端拖选页尾正文时不再轻易触发跨页自动翻页；移动端续选区与停顿翻页行为保持不变，桌面仍可用滚轮在拖选中跨页续选",
+                      ],
+                      en: [
+                        "Fixed: Desktop drag-select near page-end text no longer auto-turns the page too easily; mobile continue-zone dwell is unchanged, and desktop can still extend a selection across pages with the wheel while dragging",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.3.5",
+                date: "2026-12-20",
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：分页模式下支持选区跨页续选——将选区拖至页缘续选区并稍停即可自动翻页，选区保留，按住可按页节奏继续扩选",
+                      ],
+                      en: [
+                        "Added: Cross-page text selection in paginated mode — dwell near the page-edge continue zone to turn the page while keeping the selection, with paced turns if you keep holding",
+                      ],
+                    }
+                  },
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：移动端沉浸阅读改为轻点空白唤出 Obsidian 与插件底栏，翻页或再点后收回，不再依赖超时自动隐藏",
+                        "优化：沉浸阅读显隐顶栏 / 底栏时正文版式不再跟着跳动",
+                        "优化：关闭翻页键时，沉浸态底栏留白更贴合安全区，减少多余空白",
+                      ],
+                      en: [
+                        "Improved: Mobile immersive reading shows Obsidian and plugin chrome on a blank tap and hides it on page turn or another tap, without auto-hide timeouts",
+                        "Improved: Toggling immersive chrome no longer reflows the reading layout",
+                        "Improved: Immersive bottom spacing stays tighter when page-turn buttons are hidden, following the safe area instead of leaving a large gap",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.3.3",
+                date: "2026-12-19",
+                groups: [
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：阅读界面侧边摘录聚合条贴齐面板右缘，不再随正文栏留白漂在中间空白处",
+                      ],
+                      en: [
+                        "Fixed: chapter highlight marker rail docks to the reading pane’s right edge instead of floating in the margin beside a narrower text column",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.3.2",
+                date: "2026-12-19",
+                groups: [
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：正文选区工具条颜色按钮与高亮工具条一致，采用扁平可点样式，减少移动端主题把色点渲成凸起按钮",
+                      ],
+                      en: [
+                        "Improved: selection toolbar color chips match the highlight toolbar flat clickable style, so mobile themes are less likely to render raised buttons",
+                      ],
+                    }
+                  },
+                  {
+                    type: "fixed",
+                    items: {
+                      zh: [
+                        "修复：分离窗口中选区工具条随滚动/缩放重定位更可靠",
+                        "修复：选区工具条外侧点击关闭不再重复绑定监听",
+                      ],
+                      en: [
+                        "Fixed: selection toolbar repositions more reliably on scroll and resize in pop-out windows",
+                        "Fixed: outside-click dismiss no longer registers duplicate listeners on the selection toolbar",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.3.1",
+                date: "2026-12-19",
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：正文仓库双链——按仓库笔记文件名与别名匹配正文用词并点亮；单击打开（已开标签则复用），与高亮叠压时可从工具条更多菜单跳转",
+                        "新增：设置中可开关正文仓库双链（高级功能；首次使用起 3 天内可免费试用）",
+                      ],
+                      en: [
+                        "Added: body vault wikilinks—match bare chapter text to vault note names and aliases, then highlight; click to open (reuse an open tab), or open from the toolbar More menu when overlapping a highlight",
+                        "Added: settings toggle for body vault wikilinks (premium; free for 3 days from first use)",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
+                version: "1.3.0",
+                date: "2026-12-18",
+                groups: [
+                  {
+                    type: "added",
+                    items: {
+                      zh: [
+                        "新增：兼容 Note Definitions——正文点线标注与单击浮窗查看定义；可从选区更多菜单添加词卡并写入定义文件",
+                        "新增：设置中可开关 Note Definitions 正文标注，并指定定义文件夹（可跟随该插件设置）",
+                        "新增：自动记住上次阅读位置（本地缓存）；换书再打开回到实际停读处，与手动接着读钉点、书架进度分开",
+                      ],
+                      en: [
+                        "Added: Note Definitions compatibility—dotted body marks and single-click definition popovers; add cards from the selection More menu into definition files",
+                        "Added: settings to toggle Note Definitions body marks and set the definitions folder (can follow that plugin’s setting)",
+                        "Added: auto last-reading position in local cache; reopening after switching books returns to where you left off, separate from the manual resume pin and shelf progress",
+                      ],
+                    }
+                  },
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：Note Definitions 词卡兼容列入基础功能清单（免费）",
+                        "调整：阅读器 AI 快捷指令列入高级功能清单；需激活高级支持，并安装 Weave Review 配置 AI",
+                        "调整：教程「联动插件」补充 Note Definitions 说明",
+                      ],
+                      en: [
+                        "Changed: Note Definitions compatibility is listed under free/basic features",
+                        "Changed: Reader AI shortcuts are listed as a premium feature; activate Premium support and install Weave Review with AI configured",
+                        "Changed: tutorial Collab tab documents Note Definitions",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "1.2.7",
                 date: "2026-12-17",
-                latest: true,
                 groups: [
                   {
                     type: "added",
@@ -3961,9 +4487,41 @@
             github: "https://github.com/zhuzhige123/Obsidian-Weave-incremental-reading/releases",
             entries: [
               {
+                version: "0.7.7",
+                date: "2026-12-19",
+                latest: true,
+                groups: [
+                  {
+                    type: "improved",
+                    items: {
+                      zh: [
+                        "优化：激活授权闸门次级操作改为四链导航（功能对比 · 分享兑换 · 领取体验码 · 购买），与 Weave Reader 对齐",
+                        "优化：领取体验码可展开 QQ 群与开发者邮件入口，便于申请体验激活码",
+                        "优化：功能对比标题使用统一侧边颜色条样式",
+                      ],
+                      en: [
+                        "Improved: License gate secondary actions now use a four-link nav (Compare · Redeem · Trial code · Buy), aligned with Weave Reader",
+                        "Improved: Trial code expands QQ group and developer-email contacts to request an experience activation code",
+                        "Improved: Feature-compare title uses the shared accent-bar style",
+                      ],
+                    }
+                  },
+                  {
+                    type: "changed",
+                    items: {
+                      zh: [
+                        "调整：公开交流群链接与系列其它插件统一；清理旧激活弹窗样式残留",
+                      ],
+                      en: [
+                        "Changed: Public QQ group URL aligned with the rest of the Weave series; removed leftover activation-modal styles",
+                      ],
+                    }
+                  }
+                ]
+              },
+              {
                 version: "0.7.6",
                 date: "2026-12-16",
-                latest: true,
                 groups: [
                   {
                     type: "changed",
